@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskBazaar — 3-in-1 Rewards & Microtask Platform</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  body { -webkit-tap-highlight-color: transparent; }
+  .field { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.75rem; padding: 0.55rem 0.75rem; font-size: 0.9rem; background: #fff; outline: none; }
+  .field:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.18); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: .75rem; font-weight: 600; font-size: .85rem; padding: .55rem .9rem; transition: filter .15s; }
+  .btn:hover { filter: brightness(.95); }
+  .btn-primary { background: #4f46e5; color: #fff; }
+  .btn-green { background: #059669; color: #fff; }
+  .btn-red { background: #dc2626; color: #fff; }
+  .btn-light { background: #f1f5f9; color: #334155; }
+  .btn-amber { background: #f59e0b; color: #fff; }
+  .tab-on { background: #4f46e5; color: #fff; }
+  .tab-off { background: #fff; color: #475569; border: 1px solid #e2e8f0; }
+  .scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+  .scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+<div class="sticky top-0 z-40">
+  <div id="errBanner" class="hidden bg-red-600 text-white text-xs sm:text-sm px-3 py-2">
+    <div class="max-w-6xl mx-auto flex items-start gap-2">
+      <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
+      <div id="errText" class="flex-1 break-words"></div>
+      <button type="button" onclick="app.dismissError()" class="shrink-0 px-2" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+
+  <header class="bg-white/95 backdrop-blur border-b shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center gap-2">
+      <div class="flex items-center gap-2 mr-auto">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-fuchsia-500 text-white flex items-center justify-center"><i class="fa-solid fa-bag-shopping"></i></span>
+        <div class="leading-tight">
+          <div class="font-extrabold text-lg text-slate-900">TaskBazaar</div>
+          <div class="text-[10px] text-slate-500">Earn daily · रोज़ कमाओ</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 order-3 sm:order-none w-full sm:w-auto justify-between sm:justify-start">
+        <div class="flex items-center gap-2">
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-2.5 py-1 leading-tight">
+            <div class="text-[10px] text-emerald-700 font-medium">Available (INR)</div>
+            <div id="balAvail" class="text-sm font-bold text-emerald-700">₹0.00</div>
+          </div>
+          <div class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-1 leading-tight">
+            <div class="text-[10px] text-amber-700 font-medium">Pending (INR)</div>
+            <div id="balPend" class="text-sm font-bold text-amber-700">₹0.00</div>
+          </div>
+        </div>
+        <button type="button" onclick="app.openWithdraw()" class="btn btn-green"><i class="fa-solid fa-money-bill-transfer"></i><span>Withdraw (UPI)</span></button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="app.openHistory()" class="btn btn-light" title="History"><i class="fa-solid fa-clock-rotate-left"></i><span class="hidden sm:inline">History</span></button>
+        <button type="button" id="adminBtn" onclick="app.toggleAdmin()" class="btn btn-amber hidden" title="Admin Panel"><i class="fa-solid fa-user-shield"></i><span class="hidden sm:inline">Admin Panel</span></button>
+        <button type="button" id="authBtn" onclick="app.authBtn()" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i><span>Sign In</span></button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main class="max-w-6xl mx-auto px-3 py-4 space-y-5">
+
+  <section class="rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white p-5 shadow">
+    <h1 class="text-xl sm:text-2xl font-extrabold">Complete tasks. Earn real rewards. <span class="text-yellow-300 font-bold">रोज़ कमाओ</span></h1>
+    <p class="text-sm text-white/85 mt-1">Games &amp; Apps, Bank &amp; Demat offers, AI photo microtasks and partner offerwalls — all in one place.</p>
+  </section>
+
+  <section id="refBox" class="rounded-2xl bg-white border p-4 shadow-sm"></section>
+
+  <section>
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-3">
+      <div class="relative flex-1">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input id="searchInput" type="text" autocomplete="off" placeholder="Search tasks, games, bank offers, photo tasks…" oninput="app.search(this.value)" class="field pl-9 pr-9">
+        <button type="button" id="searchClear" onclick="app.clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full text-slate-500 hover:bg-slate-100" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <span class="inline-flex items-center gap-2 self-start sm:self-auto rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 text-sm font-semibold">
+        <i class="fa-solid fa-list-check"></i> Total Tasks: <span id="totalTasks">0</span>
+      </span>
+    </div>
+
+    <div id="aiStats" class="hidden mb-3 flex flex-wrap gap-2 text-xs sm:text-sm"></div>
+
+    <div id="feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+  </section>
+
+  <section class="rounded-2xl bg-white border p-4 shadow-sm">
+    <h2 class="font-bold text-lg mb-1"><i class="fa-solid fa-handshake text-indigo-600 mr-1"></i> Partner Offerwalls</h2>
+    <p class="text-xs text-slate-500 mb-3">Complete offers from our partners. Rewards are credited automatically by the partner postback.</p>
+    <div id="wallTabs" class="flex gap-2 overflow-x-auto scroll-thin pb-2"></div>
+    <div id="wallBody" class="mt-2"></div>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section id="adminPanel" class="hidden rounded-2xl bg-white border-2 border-amber-300 p-4 shadow-sm">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-bold text-lg"><i class="fa-solid fa-user-shield text-amber-500 mr-1"></i> Admin Panel</h2>
+      <button type="button" onclick="app.toggleAdmin()" class="btn btn-light"><i class="fa-solid fa-xmark"></i> Close</button>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2 mb-4">
+      <div class="rounded-xl bg-indigo-50 p-3 text-center"><div class="text-[11px] text-indigo-700">Total Tasks</div><div id="kpiTasks" class="text-xl font-extrabold text-indigo-700">0</div></div>
+      <div class="rounded-xl bg-amber-50 p-3 text-center"><div class="text-[11px] text-amber-700">Pending Proofs</div><div id="kpiProofs" class="text-xl font-extrabold text-amber-700">0</div></div>
+      <div class="rounded-xl bg-emerald-50 p-3 text-center"><div class="text-[11px] text-emerald-700">Pending Withdrawals</div><div id="kpiWd" class="text-xl font-extrabold text-emerald-700">0</div></div>
+    </div>
+
+    <div class="flex gap-2 mb-4">
+      <button type="button" id="admTabA" onclick="app.setAdminTab('A')" class="btn tab-on flex-1">Tasks</button>
+      <button type="button" id="admTabB" onclick="app.setAdminTab('B')" class="btn tab-off flex-1">Proofs</button>
+      <button type="button" id="admTabC" onclick="app.setAdminTab('C')" class="btn tab-off flex-1">Withdrawals</button>
+    </div>
+
+    <div id="admA" class="space-y-4">
+      <div class="grid lg:grid-cols-3 gap-3">
+        <form id="fGame" onsubmit="app.publish(event,'game')" class="rounded-xl border p-3 space-y-2">
+          <h3 class="font-semibold text-sm"><i class="fa-solid fa-gamepad text-indigo-600"></i> Publish Game / App</h3>
+          <input name="title" class="field" placeholder="Title" required maxlength="120">
+          <input name="reward" type="number" step="0.01" min="0.01" class="field" placeholder="Reward (₹)" required>
+          <input name="url" type="url" class="field" placeholder="Tracking URL (https://…)" required>
+          <input name="img" type="url" class="field" placeholder="Image URL (optional)">
+          <textarea name="desc" rows="2" class="field" placeholder="Description / steps" maxlength="600"></textarea>
+          <button type="submit" class="btn btn-primary w-full">Publish</button>
+        </form>
+        <form id="fFin" onsubmit="app.publish(event,'finance')" class="rounded-xl border p-3 space-y-2">
+          <h3 class="font-semibold text-sm"><i class="fa-solid fa-building-columns text-emerald-600"></i> Publish Bank / Demat</h3>
+          <input name="title" class="field" placeholder="Title" required maxlength="120">
+          <input name="reward" type="number" step="0.01" min="0.01" class="field" placeholder="Reward (₹)" required>
+          <input name="url" type="url" class="field" placeholder="Tracking URL (https://…)" required>
+          <input name="img" type="url" class="field" placeholder="Image URL (optional)">
+          <input name="payoutTime" class="field" placeholder="Payout time e.g. 24-48 hrs" maxlength="40">
+          <textarea name="desc" rows="2" class="field" placeholder="Description / steps" maxlength="600"></textarea>
+          <button type="submit" class="btn btn-primary w-full">Publish</button>
+        </form>
+        <form id="fPhoto" onsubmit="app.publish(event,'photo')" class="rounded-xl border p-3 space-y-2">
+          <h3 class="font-semibold text-sm"><i class="fa-solid fa-image text-fuchsia-600"></i> Publish AI Photo Task</h3>
+          <input name="title" class="field" placeholder="Title" required maxlength="120">
+          <input name="reward" type="number" step="0.01" min="0.01" class="field" placeholder="Reward (₹)" required>
+          <input name="img" type="url" class="field" placeholder="Image URL (https://…)" required>
+          <input name="question" class="field" placeholder="Question" required maxlength="300">
+          <textarea name="options" rows="3" class="field" placeholder="Options — one per line (min 2)" required></textarea>
+          <input name="correctAnswer" class="field" placeholder="Correct answer (optional, must match an option)" maxlength="120">
+          <button type="submit" class="btn btn-primary w-full">Publish</button>
+        </form>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm mb-2">All Tasks</h3>
+        <div id="admTaskList" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <div id="admB" class="hidden">
+      <div id="admProofList" class="space-y-2"></div>
+    </div>
+
+    <div id="admC" class="hidden">
+      <div id="admWdList" class="space-y-2"></div>
+    </div>
+  </section>
+
+  <footer class="text-center text-xs text-slate-400 py-4">
+    TaskBazaar · Rewards are subject to partner verification. · <span id="yr"></span>
+  </footer>
+</main>
+
+<!-- MODAL ROOT -->
+<div id="modalRoot" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4" onclick="if(event.target===this)app.closeModal()">
+  <div id="modalBox" class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl max-h-[92vh] overflow-y-auto shadow-xl"></div>
+</div>
+
+<!-- HISTORY DRAWER -->
+<div id="drawerRoot" class="hidden fixed inset-0 z-50">
+  <div class="absolute inset-0 bg-black/50" onclick="app.closeHistory()"></div>
+  <aside id="drawerPanel" class="absolute right-0 top-0 h-full w-full sm:w-96 bg-white shadow-xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between px-4 py-3 border-b">
+      <h3 class="font-bold">Transaction History <span class="text-indigo-600 text-sm">· लेन-देन का इतिहास</span></h3>
+      <button type="button" onclick="app.closeHistory()" class="w-8 h-8 rounded-full hover:bg-slate-100" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="drawerBody" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+  </aside>
+</div>
+
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-[90vw] bg-slate-900 text-white text-sm px-4 py-2 rounded-xl shadow-lg"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============ CONFIG ============ */
+  var ADMIN_EMAIL = "healthguru046@gmail.com";
+  var firebaseConfig = {
+    apiKey: "AIzaSyCHImlZq39h8k_IsArYqrK7EloT6-a7HDM",
+    authDomain: "dream-319e5.firebaseapp.com",
+    projectId: "dream-319e5",
+    storageBucket: "dream-319e5.firebasestorage.app",
+    messagingSenderId: "127347908288",
+    appId: "1:127347908288:web:2d0b70e3cb27a2ebac1725"
+  };
+  var OFFERWALL_KEYS = {
+    bitlabs: "YOUR_BITLABS_TOKEN",
+    cpx: "YOUR_CPX_APP_ID",
+    ayet: "YOUR_AYET_ADSLOT_ID",
+    timewall: "YOUR_TIMEWALL_SITE_ID"
+  };
+  var FB_BASE = "https://www.gstatic.com/firebasejs/10.12.2/";
+
+  var WALLS = {
+    bitlabs: { name: "BitLabs", url: function (k, u) { return "https://web.bitlabs.ai/?token=" + encodeURIComponent(k) + "&uid=" + encodeURIComponent(u); } },
+    cpx: { name: "CPX Research", url: function (k, u) { return "https://offers.cpx-research.com/index.php?app_id=" + encodeURIComponent(k) + "&ext_user_id=" + encodeURIComponent(u); } },
+    ayet: { name: "AyeT-Studios", url: function (k, u) { return "https://www.ayetstudios.com/offers/web_offerwall/" + encodeURIComponent(k) + "?external_identifier=" + encodeURIComponent(u); } },
+    timewall: { name: "TimeWall", url: function (k, u) { return "https://timewall.io/users/login?oid=" + encodeURIComponent(k) + "&uid=" + encodeURIComponent(u); } }
+  };
+
+  var KIND = {
+    game: { label: "Games & Apps", icon: "fa-solid fa-gamepad", grad: "from-indigo-500 to-violet-600", badge: "bg-indigo-50 text-indigo-700", col: "offers_games", key: "games" },
+    finance: { label: "Bank & Demat", icon: "fa-solid fa-building-columns", grad: "from-emerald-500 to-teal-600", badge: "bg-emerald-50 text-emerald-700", col: "offers_finance", key: "finance" },
+    photo: { label: "AI Photo", icon: "fa-solid fa-image", grad: "from-fuchsia-500 to-pink-600", badge: "bg-fuchsia-50 text-fuchsia-700", col: "microtasks_photo", key: "photo" }
+  };
+
+  /* ============ STATE ============ */
+  var FB = null; // { A: authModule, F: firestoreModule, auth, db }
+  var S = {
+    user: null, profile: null, isAdmin: false, adminOpen: false, adminTab: "A",
+    tasks: { games: [], finance: [], photo: [] },
+    txns: [], search: "", wall: "bitlabs", authTab: "signin", signupName: "",
+    adm: { proofs: [], micro: [], wd: [] }
+  };
+  var subs = { global: [], user: [], admin: [] };
+
+  /* ============ HELPERS ============ */
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v === null || v === undefined ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function safeUrl(u) {
+    if (!u || typeof u !== "string") return "";
+    var s = u.trim();
+    if (!/^https?:\/\//i.test(s)) return "";
+    try { var p = new URL(s); return (p.protocol === "http:" || p.protocol === "https:") ? p.href : ""; } catch (e) { return ""; }
+  }
+  function safeId(v) { return String(v === null || v === undefined ? "" : v).replace(/[^A-Za-z0-9_-]/g, ""); }
+  function r2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+  function money(n) { return "₹" + (Number(n) || 0).toFixed(2); }
+  function ms(ts) { return ts && typeof ts.toMillis === "function" ? ts.toMillis() : 0; }
+  function fmtDate(ts) { return ts && typeof ts.toDate === "function" ? ts.toDate().toLocaleString() : "just now"; }
+  function UErr(msg) { this.name = "UErr"; this.message = msg; }
+  UErr.prototype = Object.create(Error.prototype);
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 2800);
+  }
+  function showError(msg) {
+    var b = $("errBanner");
+    $("errText").textContent = String(msg);
+    b.classList.remove("hidden");
+    try { console.error("[TaskBazaar]", msg); } catch (e) {}
+  }
+  function fmtErr(e) {
+    if (!e) return "Unknown error";
+    var code = e.code ? "[" + e.code + "] " : "";
+    return code + (e.message || String(e));
+  }
+  function handleErr(e) {
+    if (e instanceof UErr || (e && e.name === "UErr")) { toast(e.message); return; }
+    showError(fmtErr(e));
+    toast("Something went wrong — see the red banner.");
+  }
+  window.addEventListener("error", function (ev) {
+    showError("JS error: " + (ev.message || "unknown") + (ev.filename ? " (" + ev.filename.split("/").pop() + ":" + ev.lineno + ")" : ""));
+  });
+  window.addEventListener("unhandledrejection", function (ev) {
+    showError("Unhandled promise rejection: " + fmtErr(ev.reason));
+  });
+
+  async function withBtn(btn, fn) {
+    if (btn && btn.dataset && btn.dataset.busy === "1") return;
+    var oldHtml = btn ? btn.innerHTML : "";
+    if (btn) {
+      btn.dataset.busy = "1"; btn.disabled = true;
+      btn.classList.add("opacity-60", "cursor-not-allowed");
+    }
+    try { await fn(); }
+    catch (e) { handleErr(e); }
+    finally {
+      if (btn && btn.isConnected) {
+        btn.dataset.busy = "0"; btn.disabled = false;
+        btn.classList.remove("opacity-60", "cursor-not-allowed");
+        if (btn.innerHTML !== oldHtml && btn.dataset.keep !== "1") btn.innerHTML = oldHtml;
+      }
+    }
+  }
+  function submitBtn(e) { return e && e.target ? e.target.querySelector('button[type="submit"]') : null; }
+  function needFB() { if (!FB) throw new UErr("Still connecting to Firebase… please try again in a moment."); }
+  function needUser() { needFB(); if (!S.user) { app.openAuth(); throw new UErr("Please sign in first."); } }
+  function needAdmin() { needUser(); if (!S.isAdmin) throw new UErr("Admin only."); }
+  function unsubAll(list) { while (list.length) { try { list.pop()(); } catch (e) {} } }
+  function snapErr(label) { return function (err) { showError("Firestore (" + label + "): " + fmtErr(err)); }; }
+
+  /* ============ REFERRAL CAPTURE ============ */
+  try {
+    var refParam = new URLSearchParams(window.location.search).get("ref");
+    if (refParam && /^[A-Za-z0-9]{10,40}$/.test(refParam)) localStorage.setItem("tb_ref", refParam);
+  } catch (e) {}
+  $("yr").textContent = "© " + new Date().getFullYear();
+
+  /* ============ MODAL / DRAWER ============ */
+  function openModal(html) {
+    $("modalBox").innerHTML = html;
+    $("modalRoot").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal() {
+    $("modalRoot").classList.add("hidden");
+    $("modalBox").innerHTML = "";
+    document.body.style.overflow = "";
+  }
+  function modalHead(title, sub) {
+    return '<div class="flex items-start justify-between gap-2 px-5 pt-4 pb-2 sticky top-0 bg-white border-b">' +
+      '<div><h3 class="font-bold text-lg leading-tight">' + esc(title) + '</h3>' + (sub ? '<div class="text-xs text-slate-500">' + esc(sub) + '</div>' : '') + '</div>' +
+      '<button type="button" onclick="app.closeModal()" class="w-8 h-8 shrink-0 rounded-full hover:bg-slate-100" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>';
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeModal(); app.closeHistory(); }
+  });
+
+  /* ============ RENDER ============ */
+  function renderNav() {
+    var p = S.profile;
+    $("balAvail").textContent = money(p ? p.availableBalance : 0);
+    $("balPend").textContent = money(p ? p.pendingBalance : 0);
+    $("adminBtn").classList.toggle("hidden", !S.isAdmin);
+    var ab = $("authBtn");
+    if (S.user) {
+      ab.className = "btn btn-light";
+      ab.innerHTML = '<i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>';
+    } else {
+      ab.className = "btn btn-primary";
+      ab.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Sign In</span>';
+    }
+  }
+
+  function referralUrl() {
+    return window.location.origin + window.location.pathname + "?ref=" + encodeURIComponent(S.user ? S.user.uid : "");
+  }
+  function renderRef() {
+    var box = $("refBox");
+    var head = '<div class="flex items-center gap-2 mb-2"><span class="w-8 h-8 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center"><i class="fa-solid fa-gift"></i></span>' +
+      '<div class="font-bold">Refer &amp; Earn <span class="text-pink-600 text-sm">· दोस्तों को बुलाओ, कमाओ</span></div></div>';
+    if (!S.user) {
+      box.innerHTML = head + '<p class="text-sm text-slate-500">Sign in to get your personal referral link and invite friends.</p>' +
+        '<button type="button" onclick="app.openAuth()" class="btn btn-primary mt-2">Sign In</button>';
+      return;
+    }
+    var url = referralUrl();
+    box.innerHTML = head +
+      '<div class="flex flex-col sm:flex-row gap-2">' +
+      '<input readonly value="' + esc(url) + '" class="field text-xs sm:text-sm" onclick="this.select()">' +
+      '<button type="button" onclick="app.copyRef()" class="btn btn-primary shrink-0"><i class="fa-regular fa-copy"></i> Copy</button></div>';
+  }
+
+  function allTasks() {
+    var out = [];
+    ["game", "finance", "photo"].forEach(function (k) {
+      S.tasks[KIND[k].key].forEach(function (t) {
+        if (t.active === false) return;
+        var c = {}; for (var p in t) c[p] = t[p];
+        c.kind = k; out.push(c);
+      });
+    });
+    out.sort(function (a, b) { return ms(b.createdAt) - ms(a.createdAt); });
+    return out;
+  }
+  function findTask(kind, id) {
+    if (!KIND[kind]) return null;
+    var list = S.tasks[KIND[kind].key];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) { var c = {}; for (var p in list[i]) c[p] = list[i][p]; c.kind = kind; return c; }
+    return null;
+  }
+  function renderStats() {
+    var el = $("aiStats");
+    var hasPhoto = S.tasks.photo.some(function (t) { return t.active !== false; });
+    if (!hasPhoto) { el.classList.add("hidden"); return; }
+    var c = S.profile ? Number(S.profile.aiCompleted) || 0 : 0;
+    var k = S.profile ? Number(S.profile.aiCorrect) || 0 : 0;
+    var acc = c ? Math.round((k / c) * 100) : 0;
+    el.classList.remove("hidden");
+    el.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-lg bg-fuchsia-50 text-fuchsia-700 px-2.5 py-1"><i class="fa-solid fa-image"></i> AI Photo Completed: <b>' + c + '</b></span>' +
+      '<span class="inline-flex items-center gap-1.5 rounded-lg bg-fuchsia-50 text-fuchsia-700 px-2.5 py-1"><i class="fa-solid fa-bullseye"></i> Accuracy: <b>' + acc + '%</b></span>';
+  }
+  function renderFeed() {
+    var q = S.search.trim().toLowerCase();
+    var list = allTasks().filter(function (t) {
+      if (!q) return true;
+      var hay = [t.title, t.desc, t.question, KIND[t.kind].label].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    $("totalTasks").textContent = String(list.length);
+    $("searchClear").classList.toggle("hidden", !S.search);
+    renderStats();
+    var feed = $("feed");
+    if (!list.length) {
+      feed.innerHTML = '<div class="col-span-full text-center text-slate-400 py-10"><i class="fa-regular fa-face-meh text-3xl mb-2"></i><div>' +
+        (q ? "No tasks match your search." : "No tasks published yet. Check back soon!") + '</div></div>';
+      return;
+    }
+    feed.innerHTML = list.map(cardHtml).join("");
+  }
+  function cardHtml(t) {
+    var meta = KIND[t.kind];
+    var img = safeUrl(t.img);
+    var media = img
+      ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" class="w-full h-32 object-cover" onerror="this.style.display=\'none\'">'
+      : '<div class="h-32 flex items-center justify-center text-4xl text-white bg-gradient-to-br ' + meta.grad + '"><i class="' + meta.icon + '"></i></div>';
+    var desc = t.kind === "photo" ? t.question : t.desc;
+    return '<div class="bg-white rounded-2xl border shadow-sm overflow-hidden flex flex-col">' + media +
+      '<div class="p-3 flex flex-col gap-2 flex-1">' +
+      '<div class="flex items-center justify-between gap-2"><span class="text-[11px] font-semibold rounded-full px-2 py-0.5 ' + meta.badge + '">' + esc(meta.label) + '</span>' +
+      '<span class="font-bold text-emerald-600">' + money(t.reward) + '</span></div>' +
+      '<h3 class="font-semibold leading-snug">' + esc(t.title) + '</h3>' +
+      '<p class="text-sm text-slate-500 line-clamp-2">' + esc(desc || "") + '</p>' +
+      '<button type="button" onclick="app.openTask(\'' + t.kind + '\',\'' + safeId(t.id) + '\')" class="btn btn-primary mt-auto w-full">Start Task</button>' +
+      '</div></div>';
+  }
+
+  function renderWall() {
+    var tabs = Object.keys(WALLS).map(function (k) {
+      return '<button type="button" onclick="app.setWall(\'' + k + '\')" class="btn shrink-0 ' + (S.wall === k ? "tab-on" : "tab-off") + '">' + esc(WALLS[k].name) + '</button>';
+    }).join("");
+    $("wallTabs").innerHTML = tabs;
+    var body = $("wallBody");
+    if (!S.user) {
+      body.innerHTML = '<div class="rounded-xl border border-dashed p-6 text-center text-slate-500"><i class="fa-solid fa-lock text-2xl mb-2"></i>' +
+        '<div class="mb-3">Sign in to open the ' + esc(WALLS[S.wall].name) + ' offerwall.</div>' +
+        '<button type="button" onclick="app.openAuth()" class="btn btn-primary">Sign In</button></div>';
+      return;
+    }
+    var key = OFFERWALL_KEYS[S.wall];
+    if (!key || /^YOUR_/.test(key)) {
+      body.innerHTML = '<div class="rounded-xl border border-dashed border-indigo-300 bg-indigo-50/50 p-5 text-center">' +
+        '<div class="font-semibold text-indigo-700 mb-1"><i class="fa-solid fa-plug"></i> Ready — add publisher key</div>' +
+        '<div class="text-xs text-slate-500 mb-3">Set your ' + esc(WALLS[S.wall].name) + ' key in <code>OFFERWALL_KEYS</code> inside index.html.</div>' +
+        '<div class="text-xs text-slate-500">Your user ID (UID):</div>' +
+        '<div class="inline-flex items-center gap-2 mt-1"><code class="bg-white border rounded-lg px-2 py-1 text-xs break-all">' + esc(S.user.uid) + '</code>' +
+        '<button type="button" onclick="app.copyText(\'' + safeId(S.user.uid) + '\')" class="btn btn-light"><i class="fa-regular fa-copy"></i></button></div></div>';
+      return;
+    }
+    var url = safeUrl(WALLS[S.wall].url(key, S.user.uid));
+    if (!url) { body.innerHTML = '<div class="text-sm text-red-600">Invalid offerwall URL.</div>'; return; }
+    body.innerHTML = '<iframe src="' + esc(url) + '" title="' + esc(WALLS[S.wall].name) + '" class="w-full h-[700px] rounded-xl border" loading="lazy"></iframe>';
+  }
+
+  function txnAmt(t) {
+    var a = Number(t.amount) || 0;
+    if (t.bucket === "info") return { txt: money(Math.abs(a)), cls: "text-slate-500" };
+    if (t.bucket === "pending") return { txt: "+" + money(a), cls: "text-amber-600" };
+    return a < 0 ? { txt: "-" + money(Math.abs(a)), cls: "text-red-600" } : { txt: "+" + money(a), cls: "text-emerald-600" };
+  }
+  function renderHistory() {
+    var body = $("drawerBody");
+    if (!S.user) { body.innerHTML = '<div class="text-center text-slate-400 py-10">Sign in to see your history.</div>'; return; }
+    if (!S.txns.length) { body.innerHTML = '<div class="text-center text-slate-400 py-10">No transactions yet.</div>'; return; }
+    body.innerHTML = S.txns.map(function (t) {
+      var a = txnAmt(t);
+      return '<div class="rounded-xl border p-3 flex items-start justify-between gap-3">' +
+        '<div class="min-w-0"><div class="font-medium text-sm break-words">' + esc(t.title) + '</div>' +
+        '<div class="text-[11px] text-slate-400">' + esc(fmtDate(t.createdAt)) + '</div>' +
+        '<div class="text-[11px] uppercase tracking-wide text-slate-500 mt-0.5">' + esc(t.status || "") + '</div></div>' +
+        '<div class="font-bold whitespace-nowrap ' + a.cls + '">' + esc(a.txt) + '</div></div>';
+    }).join("");
+  }
+
+  function renderAdmin() {
+    if (!S.isAdmin) return;
+    var total = S.tasks.games.length + S.tasks.finance.length + S.tasks.photo.length;
+    $("kpiTasks").textContent = String(total);
+    $("kpiProofs").textContent = String(S.adm.proofs.length + S.adm.micro.length);
+    $("kpiWd").textContent = String(S.adm.wd.length);
+
+    var rows = [];
+    ["game", "finance", "photo"].forEach(function (k) {
+      S.tasks[KIND[k].key].forEach(function (t) { rows.push({ k: k, t: t }); });
+    });
+    rows.sort(function (a, b) { return ms(b.t.createdAt) - ms(a.t.createdAt); });
+    $("admTaskList").innerHTML = rows.length ? rows.map(function (r) {
+      return '<div class="rounded-xl border p-2.5 flex items-center justify-between gap-2">' +
+        '<div class="min-w-0"><div class="text-sm font-medium truncate">' + esc(r.t.title) + '</div>' +
+        '<div class="text-[11px] text-slate-500">' + esc(KIND[r.k].label) + ' · ' + money(r.t.reward) + (r.t.active === false ? ' · inactive' : '') + '</div></div>' +
+        '<button type="button" onclick="app.delTask(\'' + r.k + '\',\'' + safeId(r.t.id) + '\',this)" class="btn btn-red shrink-0"><i class="fa-solid fa-trash"></i> Delete</button></div>';
+    }).join("") : '<div class="text-sm text-slate-400">No tasks yet.</div>';
+
+var items = [];
+    S.adm.proofs.forEach(function (p) { items.push({ type: "proof", d: p }); });
+    S.adm.micro.forEach(function (p) { items.push({ type: "micro", d: p }); });
+    items.sort(function (a, b) { return ms(a.d.createdAt) - ms(b.d.createdAt); });
+    $("admProofList").innerHTML = items.length ? items.map(function (it) {
+      var d = it.d, isP = it.type === "proof";
+      var link = isP && safeUrl(d.proofUrl) ? '<a class="text-indigo-600 underline text-xs" target="_blank" rel="noopener noreferrer" href="' + esc(safeUrl(d.proofUrl)) + '">View proof</a>' : "";
+      var detail = isP
+        ? '<div class="text-xs text-slate-600 break-words">Note: ' + esc(d.proofNote) + '</div>' + link
+        : '<div class="text-xs text-slate-600">Selected: <b>' + esc(d.selectedAnswer) + '</b>' + (d.expectedAnswer ? ' · Expected: <b>' + esc(d.expectedAnswer) + '</b>' : '') + '</div>';
+      var id = safeId(d.id);
+      return '<div class="rounded-xl border p-3 space-y-1">' +
+        '<div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="font-medium text-sm">' + esc(isP ? d.offerTitle : d.taskTitle) + '</div>' +
+        '<div class="text-[11px] text-slate-500">' + esc(d.userEmail) + ' · ' + esc(isP ? (KIND[d.offerType] ? KIND[d.offerType].label : d.offerType) : "AI Photo") + ' · ' + esc(fmtDate(d.createdAt)) + '</div></div>' +
+        '<div class="font-bold text-emerald-600">' + money(d.reward) + '</div></div>' + detail +
+        '<div class="flex gap-2 pt-1"><button type="button" onclick="app.review(\'' + it.type + '\',\'approve\',\'' + id + '\',this)" class="btn btn-green"><i class="fa-solid fa-check"></i> Approve</button>' +
+        '<button type="button" onclick="app.review(\'' + it.type + '\',\'reject\',\'' + id + '\',this)" class="btn btn-red"><i class="fa-solid fa-xmark"></i> Reject</button></div></div>';
+    }).join("") : '<div class="text-sm text-slate-400">No pending proofs.</div>';
+
+    $("admWdList").innerHTML = S.adm.wd.length ? S.adm.wd.map(function (w) {
+      var id = safeId(w.id);
+      return '<div class="rounded-xl border p-3 space-y-1">' +
+        '<div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="font-medium text-sm break-all">' + esc(w.upiId) + '</div>' +
+        '<div class="text-[11px] text-slate-500">' + esc(w.userEmail) + ' · ' + esc(fmtDate(w.createdAt)) + '</div></div>' +
+        '<div class="font-bold text-emerald-600">' + money(w.amount) + '</div></div>' +
+        '<div class="flex gap-2 pt-1"><button type="button" onclick="app.wd(\'paid\',\'' + id + '\',this)" class="btn btn-green"><i class="fa-solid fa-check"></i> Mark Paid</button>' +
+        '<button type="button" onclick="app.wd(\'reject\',\'' + id + '\',this)" class="btn btn-red"><i class="fa-solid fa-rotate-left"></i> Reject &amp; Refund</button></div></div>';
+    }).join("") : '<div class="text-sm text-slate-400">No pending withdrawals.</div>';
+  }
+
+  function renderAll() { renderNav(); renderRef(); renderFeed(); renderWall(); renderHistory(); renderAdmin(); }
+
+  /* ============ CLIPBOARD ============ */
+  function copyText(text) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      toast(ok ? "Copied!" : "Copy failed — long-press to copy manually.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("Copied!"); }, fallback);
+    } else { fallback(); }
+  }
+
+  /* ============ AUTH ============ */
+  function authMsg(e) {
+    var m = {
+      "auth/unauthorized-domain": "This domain is not authorized for sign-in. Add healthguru046-bot.github.io under Firebase Console → Authentication → Settings → Authorized domains.",
+      "auth/operation-not-allowed": "This sign-in method is not enabled. Enable it in Firebase Console → Authentication → Sign-in method.",
+      "auth/popup-blocked": "The sign-in pop-up was blocked. Please allow pop-ups for this site, or use Email/Password on mobile.",
+      "auth/popup-closed-by-user": "The sign-in window was closed before finishing. Please try again.",
+      "auth/cancelled-popup-request": "Another sign-in pop-up is already open. Please finish or close it.",
+      "auth/invalid-credential": "Incorrect email or password.",
+      "auth/email-already-in-use": "This email is already registered. Try signing in instead.",
+      "auth/weak-password": "Password is too weak — use at least 6 characters.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/user-not-found": "No account found for this email.",
+      "auth/too-many-requests": "Too many attempts. Please wait a bit and try again.",
+      "auth/network-request-failed": "Network error. Check your connection and try again."
+    };
+    var c = e && e.code ? e.code : "";
+    return m[c] || (e && e.message) || "Something went wrong.";
+  }
+  function authErr(msg, ok) {
+    var el = $("authErr");
+    if (!el) return;
+    el.textContent = msg;
+    el.className = "text-sm rounded-lg px-3 py-2 " + (ok ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700");
+    el.classList.toggle("hidden", !msg);
+  }
+  function renderAuthModal() {
+    var up = S.authTab === "signup";
+    openModal(modalHead("Welcome to TaskBazaar", "Earn daily · रोज़ कमाओ") +
+      '<div class="p-5 space-y-3">' +
+      '<div class="flex gap-2"><button type="button" onclick="app.setAuthTab(\'signin\')" class="btn flex-1 ' + (!up ? "tab-on" : "tab-off") + '">Sign In</button>' +
+      '<button type="button" onclick="app.setAuthTab(\'signup\')" class="btn flex-1 ' + (up ? "tab-on" : "tab-off") + '">Create Account</button></div>' +
+      '<div id="authErr" class="hidden"></div>' +
+      '<form id="authForm" onsubmit="app.submitAuth(event)" class="space-y-2">' +
+      (up ? '<input id="authName" class="field" placeholder="Your name" maxlength="60" autocomplete="name">' : '') +
+      '<input id="authEmail" type="email" class="field" placeholder="Email" required autocomplete="email">' +
+      '<input id="authPass" type="password" class="field" placeholder="Password" required minlength="6" autocomplete="' + (up ? "new-password" : "current-password") + '">' +
+      '<button type="submit" class="btn btn-primary w-full">' + (up ? "Create Account" : "Sign In") + '</button></form>' +
+      (!up ? '<button type="button" onclick="app.forgot(this)" class="text-xs text-indigo-600 underline">Forgot password?</button>' : '') +
+      '<div class="flex items-center gap-2 text-xs text-slate-400"><div class="flex-1 h-px bg-slate-200"></div>or<div class="flex-1 h-px bg-slate-200"></div></div>' +
+      '<button type="button" onclick="app.google(this)" class="btn btn-light w-full border"><i class="fa-brands fa-google text-red-500"></i> Continue with Google</button>' +
+      '</div>');
+  }
+
+  async function ensureProfile(user) {
+    var ref = FB.F.doc(FB.db, "users", user.uid);
+    await FB.F.runTransaction(FB.db, async function (tx) {
+      var snap = await tx.get(ref);
+      if (snap.exists()) return;
+      var refBy = null;
+      try { var r = localStorage.getItem("tb_ref"); if (r && r !== user.uid) refBy = r; } catch (e) {}
+      var email = user.email || "";
+      tx.set(ref, {
+        uid: user.uid, email: email,
+        displayName: user.displayName || S.signupName || email.split("@")[0] || "User",
+        availableBalance: 0, pendingBalance: 0, aiCompleted: 0, aiCorrect: 0,
+        referredBy: refBy, createdAt: FB.F.serverTimestamp()
+      });
+    });
+  }
+
+  function subscribeUser(user) {
+    var F = FB.F, db = FB.db;
+    subs.user.push(F.onSnapshot(F.doc(db, "users", user.uid), function (snap) {
+      S.profile = snap.exists() ? snap.data() : null;
+      renderNav(); renderStats();
+    }, snapErr("profile")));
+    subs.user.push(F.onSnapshot(F.query(F.collection(db, "transactions"), F.where("uid", "==", user.uid)), function (snap) {
+      var arr = [];
+      snap.forEach(function (d) { var x = d.data(); x.id = d.id; arr.push(x); });
+      arr.sort(function (a, b) { return ms(b.createdAt) - ms(a.createdAt); });
+      S.txns = arr; renderHistory();
+    }, snapErr("transactions")));
+  }
+  function subscribeAdmin() {
+    var F = FB.F, db = FB.db;
+    function sub(col, key, label) {
+      subs.admin.push(F.onSnapshot(F.query(F.collection(db, col), F.where("status", "==", "pending")), function (snap) {
+        var arr = [];
+        snap.forEach(function (d) { var x = d.data(); x.id = d.id; arr.push(x); });
+        S.adm[key] = arr; renderAdmin();
+      }, snapErr(label)));
+    }
+    sub("proof_submissions", "proofs", "proofs");
+    sub("microtask_submissions", "micro", "photo submissions");
+    sub("withdrawals", "wd", "withdrawals");
+  }
+
+  async function onAuth(user) {
+    unsubAll(subs.user); unsubAll(subs.admin);
+    S.user = user; S.profile = null; S.txns = []; S.adm = { proofs: [], micro: [], wd: [] };
+    var emailMatch = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
+    S.isAdmin = emailMatch && user.emailVerified === true;
+    if (!S.isAdmin) { S.adminOpen = false; $("adminPanel").classList.add("hidden"); }
+    if (user) {
+      try { await ensureProfile(user); } catch (e) { showError("Could not create your profile: " + fmtErr(e)); }
+      subscribeUser(user);
+      if (S.isAdmin) subscribeAdmin();
+      else if (emailMatch) toast("Verify your email to unlock the Admin Panel.");
+      if (!$("modalRoot").classList.contains("hidden") && $("authForm")) closeModal();
+    }
+    renderAll();
+  }
+
+  /* ============ FIREBASE LOAD ============ */
+  async function initFirebase() {
+    try {
+      var mods = await Promise.all([
+        import(FB_BASE + "firebase-app.js"),
+        import(FB_BASE + "firebase-auth.js"),
+        import(FB_BASE + "firebase-firestore.js")
+      ]);
+      var app0 = mods[0].initializeApp(firebaseConfig);
+      FB = { A: mods[1], F: mods[2], auth: mods[1].getAuth(app0), db: mods[2].getFirestore(app0) };
+
+      ["game", "finance", "photo"].forEach(function (k) {
+        var meta = KIND[k];
+        subs.global.push(FB.F.onSnapshot(FB.F.collection(FB.db, meta.col), function (snap) {
+          var arr = [];
+          snap.forEach(function (d) { var x = d.data(); x.id = d.id; arr.push(x); });
+          S.tasks[meta.key] = arr;
+          renderFeed(); renderAdmin();
+        }, snapErr(meta.col)));
+      });
+
+      FB.A.onAuthStateChanged(FB.auth, function (u) {
+        onAuth(u).catch(function (e) { showError("Auth state error: " + fmtErr(e)); });
+      }, function (e) { showError("Auth error: " + fmtErr(e)); });
+    } catch (e) {
+      showError("Firebase failed to load: " + fmtErr(e) + " — buttons still work, but sign-in and data need Firebase. Check your connection / ad-blocker and reload.");
+    }
+  }
+
+  /* ============ APP HANDLERS (attached immediately) ============ */
+  var app = {
+    dismissError: function () { $("errBanner").classList.add("hidden"); },
+    closeModal: closeModal,
+    copyText: function (t) { copyText(t); },
+    copyRef: function () { if (!S.user) { app.openAuth(); return; } copyText(referralUrl()); },
+
+    /* --- auth --- */
+    openAuth: function () { S.authTab = "signin"; renderAuthModal(); },
+    setAuthTab: function (t) { S.authTab = t; renderAuthModal(); },
+    authBtn: function () { if (S.user) app.logout(); else app.openAuth(); },
+    submitAuth: function (e) {
+      e.preventDefault();
+      withBtn(submitBtn(e), async function () {
+        needFB();
+        var email = $("authEmail").value.trim();
+        var pass = $("authPass").value;
+        authErr("");
+        try {
+          if (S.authTab === "signup") {
+            var nm = $("authName") ? $("authName").value.trim() : "";
+            S.signupName = nm;
+            var cred = await FB.A.createUserWithEmailAndPassword(FB.auth, email, pass);
+            if (nm) { try { await FB.A.updateProfile(cred.user, { displayName: nm }); } catch (x) {} }
+            try { await FB.A.sendEmailVerification(cred.user); } catch (x) {}
+            toast("Account created! Verification email sent.");
+          } else {
+            await FB.A.signInWithEmailAndPassword(FB.auth, email, pass);
+          }
+        } catch (err) { authErr(authMsg(err)); }
+      });
+    },
+    google: function (btn) {
+      withBtn(btn, async function () {
+        needFB();
+        authErr("");
+        try { await FB.A.signInWithPopup(FB.auth, new FB.A.GoogleAuthProvider()); }
+        catch (err) { authErr(authMsg(err)); }
+      });
+    },
+    forgot: function (btn) {
+      withBtn(btn, async function () {
+        needFB();
+        var email = $("authEmail") ? $("authEmail").value.trim() : "";
+        if (!email) { authErr("Enter your email above first, then tap Forgot password."); return; }
+        try { await FB.A.sendPasswordResetEmail(FB.auth, email); authErr("Password reset email sent. Check your inbox (and spam).", true); }
+        catch (err) { authErr(authMsg(err)); }
+      });
+    },
+    logout: function () {
+      if (!FB) return;
+      FB.A.signOut(FB.auth).then(function () { toast("Logged out."); }, handleErr);
+    },
+
+    /* --- search / walls --- */
+    search: function (v) { S.search = String(v || ""); renderFeed(); },
+    clearSearch: function () { S.search = ""; $("searchInput").value = ""; renderFeed(); },
+    setWall: function (k) { if (WALLS[k]) { S.wall = k; renderWall(); } },
+
+    /* --- history --- */
+    openHistory: function () {
+      renderHistory();
+      var root = $("drawerRoot"), panel = $("drawerPanel");
+      root.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(function () { requestAnimationFrame(function () { panel.classList.remove("translate-x-full"); }); });
+    },
+    closeHistory: function () {
+      var root = $("drawerRoot");
+      if (root.classList.contains("hidden")) return;
+      $("drawerPanel").classList.add("translate-x-full");
+      document.body.style.overflow = "";
+      setTimeout(function () { root.classList.add("hidden"); }, 300);
+    },
+
+    /* --- withdraw --- */
+    openWithdraw: function () {
+      if (!S.user) { app.openAuth(); toast("Please sign in first."); return; }
+      var bal = S.profile ? S.profile.availableBalance : 0;
+      openModal(modalHead("Withdraw to UPI", "Minimum ₹10") +
+        '<form onsubmit="app.submitWithdraw(event)" class="p-5 space-y-3">' +
+        '<div class="rounded-xl bg-emerald-50 text-emerald-700 px-3 py-2 text-sm">Available balance: <b>' + money(bal) + '</b></div>' +
+        '<input id="wdAmount" type="number" step="0.01" min="10" class="field" placeholder="Amount (₹)" required>' +
+        '<input id="wdUpi" class="field" placeholder="UPI ID (e.g. name@bank)" required maxlength="80" autocomplete="off">' +
+        '<button type="submit" class="btn btn-green w-full">Request Withdrawal</button></form>');
+    },
+    submitWithdraw: function (e) {
+      e.preventDefault();
+      withBtn(submitBtn(e), async function () {
+        needUser();
+        var amt = r2($("wdAmount").value);
+        var upi = $("wdUpi").value.trim();
+        if (!(amt >= 10)) throw new UErr("Minimum withdrawal is ₹10.");
+        if (upi.indexOf("@") < 1 || upi.length < 5 || /\s/.test(upi)) throw new UErr("Enter a valid UPI ID (must contain @).");
+        var F = FB.F, db = FB.db, user = S.user;
+        var uref = F.doc(db, "users", user.uid);
+        var wref = F.doc(F.collection(db, "withdrawals"));
+        var tref = F.doc(F.collection(db, "transactions"));
+        await F.runTransaction(db, async function (tx) {
+          var us = await tx.get(uref);
+          if (!us.exists()) throw new UErr("Profile not found.");
+          var bal = Number(us.data().availableBalance) || 0;
+          if (bal < amt) throw new UErr("Insufficient available balance.");
+          tx.update(uref, { availableBalance: r2(bal - amt) });
+          tx.set(wref, { uid: user.uid, userEmail: user.email || "", amount: amt, upiId: upi, status: "pending", createdAt: F.serverTimestamp() });
+          tx.set(tref, { uid: user.uid, title: "Withdrawal to " + upi, amount: -amt, bucket: "available", status: "pending", createdAt: F.serverTimestamp() });
+        });
+        closeModal();
+        toast("Withdrawal requested!");
+      });
+    },
+
+    /* --- tasks --- */
+    openTask: function (kind, id) {
+      var t = findTask(kind, id);
+      if (!t) { toast("Task not found."); return; }
+      if (!S.user) { app.openAuth(); toast("Please sign in to start tasks."); return; }
+      if (kind === "photo") openPhoto(t); else openOffer(t);
+    },
+    submitProof: function (e, kind, id) {
+      e.preventDefault();
+      withBtn(submitBtn(e), async function () {
+        needUser();
+        var t = findTask(kind, id);
+        if (!t || kind === "photo") throw new UErr("Task not found.");
+        var note = $("proofNote").value.trim();
+        var pu = $("proofUrl").value.trim();
+        if (note.length < 3) throw new UErr("Please enter your registered mobile number or email.");
+        if (pu && !safeUrl(pu)) throw new UErr("Screenshot link must start with http:// or https://");
+        var reward = r2(t.reward);
+        var F = FB.F, db = FB.db, user = S.user;
+        var dup = await F.getDocs(F.query(F.collection(db, "proof_submissions"), F.where("uid", "==", user.uid), F.where("offerId", "==", t.id), F.limit(1)));
+        if (!dup.empty) throw new UErr("You have already submitted proof for this offer.");
+        var uref = F.doc(db, "users", user.uid);
+        var pref = F.doc(F.collection(db, "proof_submissions"));
+        var tref = F.doc(F.collection(db, "transactions"));
+        await F.runTransaction(db, async function (tx) {
+          var us = await tx.get(uref);
+          if (!us.exists()) throw new UErr("Profile not found.");
+          tx.update(uref, { pendingBalance: r2((Number(us.data().pendingBalance) || 0) + reward) });
+          tx.set(pref, {
+            uid: user.uid, userEmail: user.email || "", offerId: t.id, offerType: kind, offerTitle: String(t.title || ""),
+            reward: reward, proofUrl: safeUrl(pu), proofNote: note.slice(0, 500), status: "pending", createdAt: F.serverTimestamp()
+          });
+          tx.set(tref, { uid: user.uid, title: "Proof submitted: " + String(t.title || ""), amount: reward, bucket: "pending", status: "pending", createdAt: F.serverTimestamp() });
+        });
+        closeModal();
+        toast("Proof submitted! Reward is pending review.");
+      });
+    },
+    submitMicro: function (e, id) {
+      e.preventDefault();
+      withBtn(submitBtn(e), async function () {
+        needUser();
+        var t = findTask("photo", id);
+        if (!t) throw new UErr("Task not found.");
+        var sel = e.target.querySelector('input[name="opt"]:checked');
+        if (!sel) throw new UErr("Please choose an answer.");
+        var opts = Array.isArray(t.options) ? t.options : [];
+        var idx = parseInt(sel.value, 10);
+        if (!(idx >= 0 && idx < opts.length)) throw new UErr("Invalid option.");
+        var answer = String(opts[idx]);
+        var reward = r2(t.reward);
+        var F = FB.F, db = FB.db, user = S.user;
+        var dup = await F.getDocs(F.query(F.collection(db, "microtask_submissions"), F.where("uid", "==", user.uid), F.where("taskId", "==", t.id), F.limit(1)));
+        if (!dup.empty) throw new UErr("You have already completed this task.");
+        var uref = F.doc(db, "users", user.uid);
+        var sref = F.doc(F.collection(db, "microtask_submissions"));
+        var tref = F.doc(F.collection(db, "transactions"));
+        await F.runTransaction(db, async function (tx) {
+          var us = await tx.get(uref);
+          if (!us.exists()) throw new UErr("Profile not found.");
+          tx.update(uref, { pendingBalance: r2((Number(us.data().pendingBalance) || 0) + reward) });
+          tx.set(sref, {
+            uid: user.uid, userEmail: user.email || "", taskId: t.id, taskTitle: String(t.title || ""), reward: reward,
+            selectedAnswer: answer, expectedAnswer: String(t.correctAnswer || ""), status: "pending", createdAt: F.serverTimestamp()
+          });
+          tx.set(tref, { uid: user.uid, title: "AI photo task: " + String(t.title || ""), amount: reward, bucket: "pending", status: "pending", createdAt: F.serverTimestamp() });
+        });
+        closeModal();
+        toast("Answer submitted! Reward is pending review.");
+      });
+    },
+
+    /* --- admin --- */
+    toggleAdmin: function () {
+      if (!S.isAdmin) return;
+      S.adminOpen = !S.adminOpen;
+      $("adminPanel").classList.toggle("hidden", !S.adminOpen);
+      if (S.adminOpen) { renderAdmin(); $("adminPanel").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    },
+    setAdminTab: function (t) {
+      S.adminTab = t;
+      ["A", "B", "C"].forEach(function (k) {
+        $("adm" + k).classList.toggle("hidden", k !== t);
+        $("admTab" + k).className = "btn flex-1 " + (k === t ? "tab-on" : "tab-off");
+      });
+    },
+    publish: function (e, kind) {
+      e.preventDefault();
+      var form = e.target;
+      withBtn(submitBtn(e), async function () {
+        needAdmin();
+        var fd = new FormData(form);
+        var title = String(fd.get("title") || "").trim();
+        var reward = r2(fd.get("reward"));
+        var img = String(fd.get("img") || "").trim();
+        if (!title) throw new UErr("Title is required.");
+        if (!(reward > 0)) throw new UErr("Reward must be greater than 0.");
+        if (img && !safeUrl(img)) throw new UErr("Image URL must start with http:// or https://");
+        var data = { title: title, reward: reward, img: safeUrl(img), active: true, createdAt: FB.F.serverTimestamp() };
+        if (kind === "game" || kind === "finance") {
+          var url = safeUrl(String(fd.get("url") || "").trim());
+          if (!url) throw new UErr("Tracking URL must start with http:// or https://");
+          data.url = url;
+          data.desc = String(fd.get("desc") || "").trim();
+          if (kind === "finance") data.payoutTime = String(fd.get("payoutTime") || "").trim() || "24-48 hrs";
+        } else {
+          if (!data.img) throw new UErr("Image URL is required for photo tasks.");
+          data.question = String(fd.get("question") || "").trim();
+          var opts = String(fd.get("options") || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+          if (!data.question) throw new UErr("Question is required.");
+          if (opts.length < 2) throw new UErr("Add at least 2 options (one per line).");
+          var ca = String(fd.get("correctAnswer") || "").trim();
+          if (ca && opts.indexOf(ca) === -1) throw new UErr("Correct answer must exactly match one option.");
+          data.options = opts; data.correctAnswer = ca;
+        }
+        await FB.F.addDoc(FB.F.collection(FB.db, KIND[kind].col), data);
+        form.reset();
+        toast("Task published!");
+      });
+    },
+    delTask: function (kind, id, btn) {
+      withBtn(btn, async function () {
+        needAdmin();
+        if (!KIND[kind]) return;
+        if (!window.confirm("Delete this task permanently?")) return;
+        await FB.F.deleteDoc(FB.F.doc(FB.db, KIND[kind].col, id));
+        toast("Task deleted.");
+      });
+    },
+    review: function (type, action, id, btn) {
+      withBtn(btn, async function () {
+        needAdmin();
+        if (type !== "proof" && type !== "micro") return;
+        var approve = action === "approve";
+        var F = FB.F, db = FB.db;
+        var col = type === "proof" ? "proof_submissions" : "microtask_submissions";
+        var sref = F.doc(db, col, id);
+        var tref = F.doc(F.collection(db, "transactions"));
+        await F.runTransaction(db, async function (tx) {
+          var ss = await tx.get(sref);
+          if (!ss.exists()) throw new UErr("Submission not found.");
+          var s = ss.data();
+          if (s.status !== "pending") throw new UErr("Already reviewed.");
+          var uref = F.doc(db, "users", s.uid);
+          var us = await tx.get(uref);
+          if (!us.exists()) throw new UErr("User not found.");
+          var u = us.data();
+          var reward = r2(s.reward);
+          var title = type === "proof" ? s.offerTitle : s.taskTitle;
+          var upd = { pendingBalance: r2(Math.max(0, (Number(u.pendingBalance) || 0) - reward)) };
+          if (approve) {
+            upd.availableBalance = r2((Number(u.availableBalance) || 0) + reward);
+            if (type === "micro") {
+              upd.aiCompleted = (Number(u.aiCompleted) || 0) + 1;
+              var ok = s.expectedAnswer ? s.selectedAnswer === s.expectedAnswer : true;
+              if (ok) upd.aiCorrect = (Number(u.aiCorrect) || 0) + 1;
+            }
+          }
+          tx.update(uref, upd);
+          tx.update(sref, { status: approve ? "approved" : "rejected" });
+          tx.set(tref, {
+            uid: s.uid, title: (approve ? "Reward approved: " : "Submission rejected: ") + String(title || ""),
+            amount: reward, bucket: approve ? "available" : "info", status: approve ? "approved" : "rejected",
+            createdAt: F.serverTimestamp()
+          });
+        });
+        toast(approve ? "Approved." : "Rejected.");
+      });
+    },
+    wd: function (action, id, btn) {
+      withBtn(btn, async function () {
+        needAdmin();
+        var paid = action === "paid";
+        var F = FB.F, db = FB.db;
+        var wref = F.doc(db, "withdrawals", id);
+        var tref = F.doc(F.collection(db, "transactions"));
+        await F.runTransaction(db, async function (tx) {
+          var ws = await tx.get(wref);
+          if (!ws.exists()) throw new UErr("Withdrawal not found.");
+          var w = ws.data();
+          if (w.status !== "pending") throw new UErr("Already processed.");
+          var amt = r2(w.amount);
+          if (paid) {
+            tx.update(wref, { status: "paid" });
+            tx.set(tref, { uid: w.uid, title: "Withdrawal paid to " + w.upiId, amount: amt, bucket: "info", status: "paid", createdAt: F.serverTimestamp() });
+          } else {
+            var uref = F.doc(db, "users", w.uid);
+            var us = await tx.get(uref);
+            if (!us.exists()) throw new UErr("User not found.");
+            tx.update(uref, { availableBalance: r2((Number(us.data().availableBalance) || 0) + amt) });
+            tx.update(wref, { status: "rejected" });
+            tx.set(tref, { uid: w.uid, title: "Withdrawal rejected — refunded", amount: amt, bucket: "available", status: "refunded", createdAt: F.serverTimestamp() });
+          }
+        });
+        toast(paid ? "Marked as paid." : "Rejected & refunded.");
+      });
+    }
+  };
+  window.app = app;
+
+  /* ============ TASK MODALS ============ */
+  function openOffer(t) {
+    var isFin = t.kind === "finance";
+    var url = safeUrl(t.url);
+    var track = isFin ? (t.payoutTime || "24-48 hrs") : "Usually within 24 hrs";
+    var img = safeUrl(t.img);
+    openModal(modalHead(t.title, KIND[t.kind].label) +
+      '<div class="p-5 space-y-3">' +
+      (img ? '<img src="' + esc(img) + '" alt="" referrerpolicy="no-referrer" class="w-full max-h-44 object-cover rounded-xl" onerror="this.style.display=\'none\'">' : '') +
+      '<div class="flex flex-wrap gap-2 text-sm">' +
+      '<span class="rounded-full bg-emerald-50 text-emerald-700 font-bold px-3 py-1">Reward ' + money(t.reward) + '</span>' +
+      '<span class="rounded-full bg-slate-100 text-slate-600 px-3 py-1"><i class="fa-regular fa-clock"></i> Tracking: ' + esc(track) + '</span></div>' +
+      (t.desc ? '<p class="text-sm text-slate-600 whitespace-pre-line">' + esc(t.desc) + '</p>' : '') +
+      '<ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1">' +
+      '<li>Tap <b>Open Offer</b> and complete the ' + (isFin ? 'sign-up / account opening' : 'install and required level') + ' using the details you enter below.</li>' +
+      '<li>Wait for tracking (' + esc(track) + ').</li>' +
+      '<li>Submit your proof below — reward is credited after review.</li></ol>' +
+      (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Offer</a>'
+           : '<div class="text-sm text-red-600">This offer has no valid link.</div>') +
+      '<form onsubmit="app.submitProof(event,\'' + t.kind + '\',\'' + safeId(t.id) + '\')" class="space-y-2 border-t pt-3">' +
+      '<div class="font-semibold text-sm">Submit Proof</div>' +
+      '<input id="proofUrl" type="url" class="field" placeholder="Screenshot link (optional, https://…)">' +
+      '<input id="proofNote" class="field" placeholder="Registered mobile number / email (required)" required maxlength="300">' +
+      '<button type="submit" class="btn btn-green w-full">Submit Proof</button></form></div>');
+  }
+  function openPhoto(t) {
+    var img = safeUrl(t.img);
+    var opts = Array.isArray(t.options) ? t.options : [];
+    openModal(modalHead(t.title, "AI Photo Task") +
+      '<form onsubmit="app.submitMicro(event,\'' + safeId(t.id) + '\')" class="p-5 space-y-3">' +
+      (img ? '<img src="' + esc(img) + '" alt="Task image" referrerpolicy="no-referrer" class="w-full max-h-72 object-contain rounded-xl bg-slate-100">' : '') +
+      '<div class="rounded-full bg-emerald-50 text-emerald-700 font-bold px-3 py-1 inline-block text-sm">Reward ' + money(t.reward) + '</div>' +
+      '<div class="font-semibold">' + esc(t.question) + '</div>' +
+      '<div class="space-y-2">' + opts.map(function (o, i) {
+        return '<label class="flex items-center gap-2 rounded-xl border px-3 py-2 cursor-pointer hover:bg-slate-50"><input type="radio" name="opt" value="' + i + '" class="accent-indigo-600"><span class="text-sm">' + esc(o) + '</span></label>';
+      }).join("") + '</div>' +
+      '<button type="submit" class="btn btn-primary w-full">Submit Answer</button></form>');
+  }
+
+  /* ============ BOOT ============ */
+  renderAll();
+  app.setAdminTab("A");
+  initFirebase();
+})();
+</script>
+</body>
+</html>
