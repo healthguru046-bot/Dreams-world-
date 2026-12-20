@@ -3,21 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TaskBazaar — 3-in-1 Rewards & Microtask Platform</title>
+<title>Imaginary World — Earn Daily Rewards & Microtasks</title>
+<meta name="description" content="Imaginary World — complete simple tasks, games, bank offers and AI photo microtasks and earn daily rewards.">
+<link rel="icon" type="image/png" href="./logo.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>
+  /* Logo fallback is defined first so a missing logo.png never shows a broken image icon */
+  window.__logoFb = function (img) {
+    try {
+      img.onerror = null;
+      var p = img.parentNode;
+      if (!p) return;
+      p.innerHTML = '<svg viewBox="0 0 48 48" width="100%" height="100%" aria-label="Imaginary World">' +
+        '<defs><linearGradient id="iwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8429e"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#56c2f6"/></linearGradient></defs>' +
+        '<rect width="48" height="48" fill="url(#iwg)"/>' +
+        '<text x="24" y="31" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="20" fill="#fff">IW</text></svg>';
+    } catch (e) {}
+  };
+</script>
 <style>
+  :root { --iw-grad: linear-gradient(90deg, #c8429e, #8b5cf6, #56c2f6); }
   body { -webkit-tap-highlight-color: transparent; }
+  .iw-grad { background-image: var(--iw-grad); }
+  .iw-text { background-image: var(--iw-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .logo-wrap { display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; background: #fff; flex-shrink: 0; }
+  .logo-wrap img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
   .field { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.75rem; padding: 0.55rem 0.75rem; font-size: 0.9rem; background: #fff; outline: none; }
-  .field:focus { border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.18); }
+  .field:focus { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,.2); }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: .75rem; font-weight: 600; font-size: .85rem; padding: .55rem .9rem; transition: filter .15s; }
   .btn:hover { filter: brightness(.95); }
-  .btn-primary { background: #4f46e5; color: #fff; }
+  .btn-primary { background-image: var(--iw-grad); color: #fff; }
   .btn-green { background: #059669; color: #fff; }
   .btn-red { background: #dc2626; color: #fff; }
   .btn-light { background: #f1f5f9; color: #334155; }
   .btn-amber { background: #f59e0b; color: #fff; }
-  .tab-on { background: #4f46e5; color: #fff; }
+  .tab-on { background-image: var(--iw-grad); color: #fff; }
   .tab-off { background: #fff; color: #475569; border: 1px solid #e2e8f0; }
   .scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; }
   .scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
@@ -37,10 +58,10 @@
   <header class="bg-white/95 backdrop-blur border-b shadow-sm">
     <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center gap-2">
       <div class="flex items-center gap-2 mr-auto">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-fuchsia-500 text-white flex items-center justify-center"><i class="fa-solid fa-bag-shopping"></i></span>
+        <span class="logo-wrap" style="width:40px;height:40px"><img src="./logo.png" alt="Imaginary World" onerror="window.__logoFb(this)"></span>
         <div class="leading-tight">
-          <div class="font-extrabold text-lg text-slate-900">TaskBazaar</div>
-          <div class="text-[10px] text-slate-500">Earn daily · रोज़ कमाओ</div>
+          <div class="font-extrabold text-lg iw-text">Imaginary World</div>
+          <div class="text-[10px] text-slate-500">Earn daily</div>
         </div>
       </div>
 
@@ -69,9 +90,9 @@
 
 <main class="max-w-6xl mx-auto px-3 py-4 space-y-5">
 
-  <section class="rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white p-5 shadow">
-    <h1 class="text-xl sm:text-2xl font-extrabold">Complete tasks. Earn real rewards. <span class="text-yellow-300 font-bold">रोज़ कमाओ</span></h1>
-    <p class="text-sm text-white/85 mt-1">Games &amp; Apps, Bank &amp; Demat offers, AI photo microtasks and partner offerwalls — all in one place.</p>
+  <section class="rounded-2xl iw-grad text-white p-5 shadow">
+    <h1 class="text-xl sm:text-2xl font-extrabold">Complete tasks. Earn real rewards.</h1>
+    <p class="text-sm text-white/90 mt-1">Games &amp; Apps, Bank &amp; Demat offers and AI photo microtasks — all in one place.</p>
   </section>
 
   <section id="refBox" class="rounded-2xl bg-white border p-4 shadow-sm"></section>
@@ -83,7 +104,7 @@
         <input id="searchInput" type="text" autocomplete="off" placeholder="Search tasks, games, bank offers, photo tasks…" oninput="app.search(this.value)" class="field pl-9 pr-9">
         <button type="button" id="searchClear" onclick="app.clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full text-slate-500 hover:bg-slate-100" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <span class="inline-flex items-center gap-2 self-start sm:self-auto rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 text-sm font-semibold">
+      <span class="inline-flex items-center gap-2 self-start sm:self-auto rounded-full bg-violet-50 text-violet-700 border border-violet-200 px-3 py-1.5 text-sm font-semibold">
         <i class="fa-solid fa-list-check"></i> Total Tasks: <span id="totalTasks">0</span>
       </span>
     </div>
@@ -91,13 +112,6 @@
     <div id="aiStats" class="hidden mb-3 flex flex-wrap gap-2 text-xs sm:text-sm"></div>
 
     <div id="feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-  </section>
-
-  <section class="rounded-2xl bg-white border p-4 shadow-sm">
-    <h2 class="font-bold text-lg mb-1"><i class="fa-solid fa-handshake text-indigo-600 mr-1"></i> Partner Offerwalls</h2>
-    <p class="text-xs text-slate-500 mb-3">Complete offers from our partners. Rewards are credited automatically by the partner postback.</p>
-    <div id="wallTabs" class="flex gap-2 overflow-x-auto scroll-thin pb-2"></div>
-    <div id="wallBody" class="mt-2"></div>
   </section>
 
   <!-- ADMIN PANEL -->
@@ -108,7 +122,7 @@
     </div>
 
     <div class="grid grid-cols-3 gap-2 mb-4">
-      <div class="rounded-xl bg-indigo-50 p-3 text-center"><div class="text-[11px] text-indigo-700">Total Tasks</div><div id="kpiTasks" class="text-xl font-extrabold text-indigo-700">0</div></div>
+      <div class="rounded-xl bg-violet-50 p-3 text-center"><div class="text-[11px] text-violet-700">Total Tasks</div><div id="kpiTasks" class="text-xl font-extrabold text-violet-700">0</div></div>
       <div class="rounded-xl bg-amber-50 p-3 text-center"><div class="text-[11px] text-amber-700">Pending Proofs</div><div id="kpiProofs" class="text-xl font-extrabold text-amber-700">0</div></div>
       <div class="rounded-xl bg-emerald-50 p-3 text-center"><div class="text-[11px] text-emerald-700">Pending Withdrawals</div><div id="kpiWd" class="text-xl font-extrabold text-emerald-700">0</div></div>
     </div>
@@ -122,37 +136,40 @@
     <div id="admA" class="space-y-4">
       <div class="grid lg:grid-cols-3 gap-3">
         <form id="fGame" onsubmit="app.publish(event,'game')" class="rounded-xl border p-3 space-y-2">
-          <h3 class="font-semibold text-sm"><i class="fa-solid fa-gamepad text-indigo-600"></i> Publish Game / App</h3>
+          <h3 class="font-semibold text-sm"><i class="fa-solid fa-gamepad text-fuchsia-600"></i> Add Game / App</h3>
           <input name="title" class="field" placeholder="Title" required maxlength="120">
           <input name="reward" type="number" step="0.01" min="0.01" class="field" placeholder="Reward (₹)" required>
           <input name="url" type="url" class="field" placeholder="Tracking URL (https://…)" required>
           <input name="img" type="url" class="field" placeholder="Image URL (optional)">
           <textarea name="desc" rows="2" class="field" placeholder="Description / steps" maxlength="600"></textarea>
+          <div data-limit></div>
           <button type="submit" class="btn btn-primary w-full">Publish</button>
         </form>
         <form id="fFin" onsubmit="app.publish(event,'finance')" class="rounded-xl border p-3 space-y-2">
-          <h3 class="font-semibold text-sm"><i class="fa-solid fa-building-columns text-emerald-600"></i> Publish Bank / Demat</h3>
+          <h3 class="font-semibold text-sm"><i class="fa-solid fa-building-columns text-violet-600"></i> Add Bank / Demat</h3>
           <input name="title" class="field" placeholder="Title" required maxlength="120">
           <input name="reward" type="number" step="0.01" min="0.01" class="field" placeholder="Reward (₹)" required>
           <input name="url" type="url" class="field" placeholder="Tracking URL (https://…)" required>
           <input name="img" type="url" class="field" placeholder="Image URL (optional)">
           <input name="payoutTime" class="field" placeholder="Payout time e.g. 24-48 hrs" maxlength="40">
           <textarea name="desc" rows="2" class="field" placeholder="Description / steps" maxlength="600"></textarea>
+          <div data-limit></div>
           <button type="submit" class="btn btn-primary w-full">Publish</button>
         </form>
         <form id="fPhoto" onsubmit="app.publish(event,'photo')" class="rounded-xl border p-3 space-y-2">
-          <h3 class="font-semibold text-sm"><i class="fa-solid fa-image text-fuchsia-600"></i> Publish AI Photo Task</h3>
+          <h3 class="font-semibold text-sm"><i class="fa-solid fa-image text-sky-600"></i> Add AI Photo Task</h3>
           <input name="title" class="field" placeholder="Title" required maxlength="120">
           <input name="reward" type="number" step="0.01" min="0.01" class="field" placeholder="Reward (₹)" required>
           <input name="img" type="url" class="field" placeholder="Image URL (https://…)" required>
           <input name="question" class="field" placeholder="Question" required maxlength="300">
           <textarea name="options" rows="3" class="field" placeholder="Options — one per line (min 2)" required></textarea>
           <input name="correctAnswer" class="field" placeholder="Correct answer (optional, must match an option)" maxlength="120">
+          <div data-limit></div>
           <button type="submit" class="btn btn-primary w-full">Publish</button>
         </form>
       </div>
       <div>
-        <h3 class="font-semibold text-sm mb-2">All Tasks</h3>
+        <h3 class="font-semibold text-sm mb-2">Manage Tasks</h3>
         <div id="admTaskList" class="space-y-2"></div>
       </div>
     </div>
@@ -165,9 +182,14 @@
       <div id="admWdList" class="space-y-2"></div>
     </div>
   </section>
-
-  <footer class="text-center text-xs text-slate-400 py-4">
-    TaskBazaar · Rewards are subject to partner verification. · <span id="yr"></span>
+  
+  footer class="text-center text-xs text-slate-500 py-4 space-y-2">
+    <div class="flex items-center justify-center gap-4">
+      <button type="button" onclick="app.openInfo('privacy')" class="hover:underline">Privacy Policy</button>
+      <button type="button" onclick="app.openInfo('terms')" class="hover:underline">Terms</button>
+      <button type="button" onclick="app.openInfo('contact')" class="hover:underline">Contact</button>
+    </div>
+    <div class="text-slate-400">© 2026 Imaginary World</div>
   </footer>
 </main>
 
@@ -181,9 +203,10 @@
   <div class="absolute inset-0 bg-black/50" onclick="app.closeHistory()"></div>
   <aside id="drawerPanel" class="absolute right-0 top-0 h-full w-full sm:w-96 bg-white shadow-xl translate-x-full transition-transform duration-300 flex flex-col">
     <div class="flex items-center justify-between px-4 py-3 border-b">
-      <h3 class="font-bold">Transaction History <span class="text-indigo-600 text-sm">· लेन-देन का इतिहास</span></h3>
+      <h3 class="font-bold">Transaction History <span class="text-fuchsia-600 text-sm">· लेन-देन का इतिहास</span></h3>
       <button type="button" onclick="app.closeHistory()" class="w-8 h-8 rounded-full hover:bg-slate-100" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     </div>
+    <div id="drawerUid" class="px-4 py-2 border-b bg-slate-50 text-xs"></div>
     <div id="drawerBody" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
   </aside>
 </div>
@@ -195,7 +218,8 @@
   "use strict";
 
   /* ============ CONFIG ============ */
-  var ADMIN_EMAIL = "healthguru046@gmail.com";
+  var ADMIN_UID = "LJ8CGIti3AX7JYQ7EBwT1pLMnkD3";   /* healthguru046@gmail.com */
+  var MIN_WITHDRAW = 50;                             /* minimum UPI withdrawal in INR */
   var firebaseConfig = {
     apiKey: "AIzaSyCHImlZq39h8k_IsArYqrK7EloT6-a7HDM",
     authDomain: "dream-319e5.firebaseapp.com",
@@ -204,33 +228,30 @@
     messagingSenderId: "127347908288",
     appId: "1:127347908288:web:2d0b70e3cb27a2ebac1725"
   };
-  var OFFERWALL_KEYS = {
-    bitlabs: "YOUR_BITLABS_TOKEN",
-    cpx: "YOUR_CPX_APP_ID",
-    ayet: "YOUR_AYET_ADSLOT_ID",
-    timewall: "YOUR_TIMEWALL_SITE_ID"
-  };
   var FB_BASE = "https://www.gstatic.com/firebasejs/10.12.2/";
 
-  var WALLS = {
-    bitlabs: { name: "BitLabs", url: function (k, u) { return "https://web.bitlabs.ai/?token=" + encodeURIComponent(k) + "&uid=" + encodeURIComponent(u); } },
-    cpx: { name: "CPX Research", url: function (k, u) { return "https://offers.cpx-research.com/index.php?app_id=" + encodeURIComponent(k) + "&ext_user_id=" + encodeURIComponent(u); } },
-    ayet: { name: "AyeT-Studios", url: function (k, u) { return "https://www.ayetstudios.com/offers/web_offerwall/" + encodeURIComponent(k) + "?external_identifier=" + encodeURIComponent(u); } },
-    timewall: { name: "TimeWall", url: function (k, u) { return "https://timewall.io/users/login?oid=" + encodeURIComponent(k) + "&uid=" + encodeURIComponent(u); } }
+  var KIND = {
+    game: { label: "Games & Apps", icon: "fa-solid fa-gamepad", grad: "from-fuchsia-500 to-violet-500", badge: "bg-fuchsia-50 text-fuchsia-700", col: "offers_games", key: "games" },
+    finance: { label: "Bank & Demat", icon: "fa-solid fa-building-columns", grad: "from-violet-500 to-sky-500", badge: "bg-violet-50 text-violet-700", col: "offers_finance", key: "finance" },
+    photo: { label: "AI Photo", icon: "fa-solid fa-image", grad: "from-sky-400 to-fuchsia-500", badge: "bg-sky-50 text-sky-700", col: "microtasks_photo", key: "photo" }
   };
 
-  var KIND = {
-    game: { label: "Games & Apps", icon: "fa-solid fa-gamepad", grad: "from-indigo-500 to-violet-600", badge: "bg-indigo-50 text-indigo-700", col: "offers_games", key: "games" },
-    finance: { label: "Bank & Demat", icon: "fa-solid fa-building-columns", grad: "from-emerald-500 to-teal-600", badge: "bg-emerald-50 text-emerald-700", col: "offers_finance", key: "finance" },
-    photo: { label: "AI Photo", icon: "fa-solid fa-image", grad: "from-fuchsia-500 to-pink-600", badge: "bg-fuchsia-50 text-fuchsia-700", col: "microtasks_photo", key: "photo" }
-  };
+  var LIMIT_HTML =
+    '<div class="rounded-lg bg-slate-50 border p-2 space-y-1.5">' +
+    '<label class="block text-[11px] font-semibold text-slate-600">Max Completions / Limit (0 = unlimited)</label>' +
+    '<input name="maxSlots" type="number" min="0" step="1" value="0" class="field">' +
+    '<p class="text-[11px] text-slate-500">Task apne aap band ho jayega jab itne log ise submit/complete kar lenge.</p>' +
+    '<label class="block text-[11px] font-semibold text-slate-600">Expiry Date &amp; Time (optional)</label>' +
+    '<input name="expiresAt" type="datetime-local" class="field">' +
+    '<p class="text-[11px] text-slate-500">Khali chhodo to task kabhi expire nahi hoga.</p></div>';
 
   /* ============ STATE ============ */
-  var FB = null; // { A: authModule, F: firestoreModule, auth, db }
+  var FB = null; // { A, F, auth, db }
   var S = {
     user: null, profile: null, isAdmin: false, adminOpen: false, adminTab: "A",
     tasks: { games: [], finance: [], photo: [] },
-    txns: [], search: "", wall: "bitlabs", authTab: "signin", signupName: "",
+    txns: [], search: "", authTab: "signin", signupName: "",
+    pend: { proof: 0, micro: 0 },
     adm: { proofs: [], micro: [], wd: [] }
   };
   var subs = { global: [], user: [], admin: [] };
@@ -253,8 +274,17 @@
   function money(n) { return "₹" + (Number(n) || 0).toFixed(2); }
   function ms(ts) { return ts && typeof ts.toMillis === "function" ? ts.toMillis() : 0; }
   function fmtDate(ts) { return ts && typeof ts.toDate === "function" ? ts.toDate().toLocaleString() : "just now"; }
+  function toLocalInput(millis) {
+    if (!millis) return "";
+    var d = new Date(millis - new Date(millis).getTimezoneOffset() * 60000);
+    return d.toISOString().slice(0, 16);
+  }
   function UErr(msg) { this.name = "UErr"; this.message = msg; }
   UErr.prototype = Object.create(Error.prototype);
+
+  function logoHtml(px) {
+    return '<span class="logo-wrap" style="width:' + px + 'px;height:' + px + 'px"><img src="./logo.png" alt="Imaginary World" onerror="window.__logoFb(this)"></span>';
+  }
 
   var toastTimer = null;
   function toast(msg) {
@@ -265,10 +295,9 @@
     toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 2800);
   }
   function showError(msg) {
-    var b = $("errBanner");
     $("errText").textContent = String(msg);
-    b.classList.remove("hidden");
-    try { console.error("[TaskBazaar]", msg); } catch (e) {}
+    $("errBanner").classList.remove("hidden");
+    try { console.error("[Imaginary World]", msg); } catch (e) {}
   }
   function fmtErr(e) {
     if (!e) return "Unknown error";
@@ -300,7 +329,7 @@
       if (btn && btn.isConnected) {
         btn.dataset.busy = "0"; btn.disabled = false;
         btn.classList.remove("opacity-60", "cursor-not-allowed");
-        if (btn.innerHTML !== oldHtml && btn.dataset.keep !== "1") btn.innerHTML = oldHtml;
+        if (btn.innerHTML !== oldHtml) btn.innerHTML = oldHtml;
       }
     }
   }
@@ -311,12 +340,25 @@
   function unsubAll(list) { while (list.length) { try { list.pop()(); } catch (e) {} } }
   function snapErr(label) { return function (err) { showError("Firestore (" + label + "): " + fmtErr(err)); }; }
 
+  /* Task state: handles older tasks that are missing maxSlots / usedSlots / expiresAt */
+  function taskState(t) {
+    if (t.active === false) return "paused";
+    var exp = ms(t.expiresAt);
+    if (exp && exp <= Date.now()) return "expired";
+    var max = Number(t.maxSlots) || 0, used = Number(t.usedSlots) || 0;
+    if (max > 0 && used >= max) return "full";
+    return "active";
+  }
+  function slotText(t) {
+    var max = Number(t.maxSlots) || 0, used = Number(t.usedSlots) || 0;
+    return used + " / " + (max > 0 ? max : "Unlimited") + " completed";
+  }
+
   /* ============ REFERRAL CAPTURE ============ */
   try {
     var refParam = new URLSearchParams(window.location.search).get("ref");
     if (refParam && /^[A-Za-z0-9]{10,40}$/.test(refParam)) localStorage.setItem("tb_ref", refParam);
   } catch (e) {}
-  $("yr").textContent = "© " + new Date().getFullYear();
 
   /* ============ MODAL / DRAWER ============ */
   function openModal(html) {
@@ -339,10 +381,13 @@
   });
 
   /* ============ RENDER ============ */
+  function pendingTotal() {
+    var legacy = S.profile ? Math.max(0, Number(S.profile.pendingBalance) || 0) : 0;
+    return r2(legacy + S.pend.proof + S.pend.micro);
+  }
   function renderNav() {
-    var p = S.profile;
-    $("balAvail").textContent = money(p ? p.availableBalance : 0);
-    $("balPend").textContent = money(p ? p.pendingBalance : 0);
+    $("balAvail").textContent = money(S.profile ? S.profile.availableBalance : 0);
+    $("balPend").textContent = money(S.user ? pendingTotal() : 0);
     $("adminBtn").classList.toggle("hidden", !S.isAdmin);
     var ab = $("authBtn");
     if (S.user) {
@@ -359,25 +404,24 @@
   }
   function renderRef() {
     var box = $("refBox");
-    var head = '<div class="flex items-center gap-2 mb-2"><span class="w-8 h-8 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center"><i class="fa-solid fa-gift"></i></span>' +
-      '<div class="font-bold">Refer &amp; Earn <span class="text-pink-600 text-sm">· दोस्तों को बुलाओ, कमाओ</span></div></div>';
+    var head = '<div class="flex items-center gap-2 mb-2"><span class="w-8 h-8 rounded-lg bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center"><i class="fa-solid fa-gift"></i></span>' +
+      '<div class="font-bold">Refer &amp; Earn <span class="text-fuchsia-600 text-sm">· दोस्तों को बुलाओ, कमाओ</span></div></div>';
     if (!S.user) {
       box.innerHTML = head + '<p class="text-sm text-slate-500">Sign in to get your personal referral link and invite friends.</p>' +
         '<button type="button" onclick="app.openAuth()" class="btn btn-primary mt-2">Sign In</button>';
       return;
     }
-    var url = referralUrl();
     box.innerHTML = head +
       '<div class="flex flex-col sm:flex-row gap-2">' +
-      '<input readonly value="' + esc(url) + '" class="field text-xs sm:text-sm" onclick="this.select()">' +
+      '<input readonly value="' + esc(referralUrl()) + '" class="field text-xs sm:text-sm" onclick="this.select()">' +
       '<button type="button" onclick="app.copyRef()" class="btn btn-primary shrink-0"><i class="fa-regular fa-copy"></i> Copy</button></div>';
   }
 
-  function allTasks() {
+  function allTasks(onlyAvailable) {
     var out = [];
     ["game", "finance", "photo"].forEach(function (k) {
       S.tasks[KIND[k].key].forEach(function (t) {
-        if (t.active === false) return;
+        if (onlyAvailable && taskState(t) !== "active") return;
         var c = {}; for (var p in t) c[p] = t[p];
         c.kind = k; out.push(c);
       });
@@ -393,18 +437,18 @@
   }
   function renderStats() {
     var el = $("aiStats");
-    var hasPhoto = S.tasks.photo.some(function (t) { return t.active !== false; });
+    var hasPhoto = S.tasks.photo.some(function (t) { return taskState(t) === "active"; });
     if (!hasPhoto) { el.classList.add("hidden"); return; }
     var c = S.profile ? Number(S.profile.aiCompleted) || 0 : 0;
     var k = S.profile ? Number(S.profile.aiCorrect) || 0 : 0;
     var acc = c ? Math.round((k / c) * 100) : 0;
     el.classList.remove("hidden");
-    el.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-lg bg-fuchsia-50 text-fuchsia-700 px-2.5 py-1"><i class="fa-solid fa-image"></i> AI Photo Completed: <b>' + c + '</b></span>' +
-      '<span class="inline-flex items-center gap-1.5 rounded-lg bg-fuchsia-50 text-fuchsia-700 px-2.5 py-1"><i class="fa-solid fa-bullseye"></i> Accuracy: <b>' + acc + '%</b></span>';
+    el.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 text-sky-700 px-2.5 py-1"><i class="fa-solid fa-image"></i> AI Photo Completed: <b>' + c + '</b></span>' +
+      '<span class="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 text-sky-700 px-2.5 py-1"><i class="fa-solid fa-bullseye"></i> Accuracy: <b>' + acc + '%</b></span>';
   }
   function renderFeed() {
     var q = S.search.trim().toLowerCase();
-    var list = allTasks().filter(function (t) {
+    var list = allTasks(true).filter(function (t) {
       if (!q) return true;
       var hay = [t.title, t.desc, t.question, KIND[t.kind].label].join(" ").toLowerCase();
       return hay.indexOf(q) !== -1;
@@ -415,7 +459,7 @@
     var feed = $("feed");
     if (!list.length) {
       feed.innerHTML = '<div class="col-span-full text-center text-slate-400 py-10"><i class="fa-regular fa-face-meh text-3xl mb-2"></i><div>' +
-        (q ? "No tasks match your search." : "No tasks published yet. Check back soon!") + '</div></div>';
+        (q ? "No tasks match your search." : "No tasks available right now. Check back soon!") + '</div></div>';
       return;
     }
     feed.innerHTML = list.map(cardHtml).join("");
@@ -427,41 +471,16 @@
       ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" class="w-full h-32 object-cover" onerror="this.style.display=\'none\'">'
       : '<div class="h-32 flex items-center justify-center text-4xl text-white bg-gradient-to-br ' + meta.grad + '"><i class="' + meta.icon + '"></i></div>';
     var desc = t.kind === "photo" ? t.question : t.desc;
+    var max = Number(t.maxSlots) || 0, used = Number(t.usedSlots) || 0;
+    var left = max > 0 ? '<span class="text-[11px] font-semibold rounded-full px-2 py-0.5 bg-amber-50 text-amber-700"><i class="fa-solid fa-hourglass-half"></i> ' + (max - used) + ' slot' + ((max - used) === 1 ? "" : "s") + ' left</span>' : "";
     return '<div class="bg-white rounded-2xl border shadow-sm overflow-hidden flex flex-col">' + media +
       '<div class="p-3 flex flex-col gap-2 flex-1">' +
-      '<div class="flex items-center justify-between gap-2"><span class="text-[11px] font-semibold rounded-full px-2 py-0.5 ' + meta.badge + '">' + esc(meta.label) + '</span>' +
+      '<div class="flex items-center justify-between gap-2"><div class="flex flex-wrap gap-1"><span class="text-[11px] font-semibold rounded-full px-2 py-0.5 ' + meta.badge + '">' + esc(meta.label) + '</span>' + left + '</div>' +
       '<span class="font-bold text-emerald-600">' + money(t.reward) + '</span></div>' +
       '<h3 class="font-semibold leading-snug">' + esc(t.title) + '</h3>' +
       '<p class="text-sm text-slate-500 line-clamp-2">' + esc(desc || "") + '</p>' +
       '<button type="button" onclick="app.openTask(\'' + t.kind + '\',\'' + safeId(t.id) + '\')" class="btn btn-primary mt-auto w-full">Start Task</button>' +
       '</div></div>';
-  }
-
-  function renderWall() {
-    var tabs = Object.keys(WALLS).map(function (k) {
-      return '<button type="button" onclick="app.setWall(\'' + k + '\')" class="btn shrink-0 ' + (S.wall === k ? "tab-on" : "tab-off") + '">' + esc(WALLS[k].name) + '</button>';
-    }).join("");
-    $("wallTabs").innerHTML = tabs;
-    var body = $("wallBody");
-    if (!S.user) {
-      body.innerHTML = '<div class="rounded-xl border border-dashed p-6 text-center text-slate-500"><i class="fa-solid fa-lock text-2xl mb-2"></i>' +
-        '<div class="mb-3">Sign in to open the ' + esc(WALLS[S.wall].name) + ' offerwall.</div>' +
-        '<button type="button" onclick="app.openAuth()" class="btn btn-primary">Sign In</button></div>';
-      return;
-    }
-    var key = OFFERWALL_KEYS[S.wall];
-    if (!key || /^YOUR_/.test(key)) {
-      body.innerHTML = '<div class="rounded-xl border border-dashed border-indigo-300 bg-indigo-50/50 p-5 text-center">' +
-        '<div class="font-semibold text-indigo-700 mb-1"><i class="fa-solid fa-plug"></i> Ready — add publisher key</div>' +
-        '<div class="text-xs text-slate-500 mb-3">Set your ' + esc(WALLS[S.wall].name) + ' key in <code>OFFERWALL_KEYS</code> inside index.html.</div>' +
-        '<div class="text-xs text-slate-500">Your user ID (UID):</div>' +
-        '<div class="inline-flex items-center gap-2 mt-1"><code class="bg-white border rounded-lg px-2 py-1 text-xs break-all">' + esc(S.user.uid) + '</code>' +
-        '<button type="button" onclick="app.copyText(\'' + safeId(S.user.uid) + '\')" class="btn btn-light"><i class="fa-regular fa-copy"></i></button></div></div>';
-      return;
-    }
-    var url = safeUrl(WALLS[S.wall].url(key, S.user.uid));
-    if (!url) { body.innerHTML = '<div class="text-sm text-red-600">Invalid offerwall URL.</div>'; return; }
-    body.innerHTML = '<iframe src="' + esc(url) + '" title="' + esc(WALLS[S.wall].name) + '" class="w-full h-[700px] rounded-xl border" loading="lazy"></iframe>';
   }
 
   function txnAmt(t) {
@@ -471,6 +490,12 @@
     return a < 0 ? { txt: "-" + money(Math.abs(a)), cls: "text-red-600" } : { txt: "+" + money(a), cls: "text-emerald-600" };
   }
   function renderHistory() {
+    var u = $("drawerUid");
+    if (S.user) {
+      u.innerHTML = '<div class="flex items-center justify-between gap-2"><div class="min-w-0"><span class="text-slate-500">Your UID (for support):</span> ' +
+        '<code class="text-[11px] break-all">' + esc(S.user.uid) + '</code></div>' +
+        '<button type="button" onclick="app.copyText(\'' + safeId(S.user.uid) + '\')" class="btn btn-light shrink-0" style="padding:.25rem .5rem" aria-label="Copy UID"><i class="fa-regular fa-copy"></i></button></div>';
+    } else { u.innerHTML = '<span class="text-slate-400">Sign in to see your UID.</span>'; }
     var body = $("drawerBody");
     if (!S.user) { body.innerHTML = '<div class="text-center text-slate-400 py-10">Sign in to see your history.</div>'; return; }
     if (!S.txns.length) { body.innerHTML = '<div class="text-center text-slate-400 py-10">No transactions yet.</div>'; return; }
@@ -483,7 +508,13 @@
         '<div class="font-bold whitespace-nowrap ' + a.cls + '">' + esc(a.txt) + '</div></div>';
     }).join("");
   }
-
+  
+var STATE_BADGE = {
+    active: '<span class="rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold px-2 py-0.5">Active</span>',
+    paused: '<span class="rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold px-2 py-0.5">Paused</span>',
+    full: '<span class="rounded-full bg-amber-50 text-amber-700 text-[11px] font-semibold px-2 py-0.5">Full</span>',
+    expired: '<span class="rounded-full bg-red-50 text-red-700 text-[11px] font-semibold px-2 py-0.5">Expired</span>'
+  };
   function renderAdmin() {
     if (!S.isAdmin) return;
     var total = S.tasks.games.length + S.tasks.finance.length + S.tasks.photo.length;
@@ -497,19 +528,26 @@
     });
     rows.sort(function (a, b) { return ms(b.t.createdAt) - ms(a.t.createdAt); });
     $("admTaskList").innerHTML = rows.length ? rows.map(function (r) {
-      return '<div class="rounded-xl border p-2.5 flex items-center justify-between gap-2">' +
-        '<div class="min-w-0"><div class="text-sm font-medium truncate">' + esc(r.t.title) + '</div>' +
-        '<div class="text-[11px] text-slate-500">' + esc(KIND[r.k].label) + ' · ' + money(r.t.reward) + (r.t.active === false ? ' · inactive' : '') + '</div></div>' +
-        '<button type="button" onclick="app.delTask(\'' + r.k + '\',\'' + safeId(r.t.id) + '\',this)" class="btn btn-red shrink-0"><i class="fa-solid fa-trash"></i> Delete</button></div>';
+      var t = r.t, st = taskState(t), id = safeId(t.id);
+      var exp = ms(t.expiresAt);
+      var paused = t.active === false;
+      return '<div class="rounded-xl border p-3 space-y-2">' +
+        '<div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-sm font-semibold break-words">' + esc(t.title) + '</div>' +
+        '<div class="text-[11px] text-slate-500">' + esc(KIND[r.k].label) + ' · ' + money(t.reward) + '</div></div>' + STATE_BADGE[st] + '</div>' +
+        '<div class="text-xs text-slate-600"><b>' + esc(slotText(t)) + '</b>' + (exp ? ' · Expires: ' + esc(new Date(exp).toLocaleString()) : ' · No expiry') + '</div>' +
+        '<div class="flex flex-wrap gap-2">' +
+        '<button type="button" onclick="app.toggleTask(\'' + r.k + '\',\'' + id + '\',this)" class="btn btn-light"><i class="fa-solid ' + (paused ? "fa-play" : "fa-pause") + '"></i> ' + (paused ? "Resume" : "Pause") + '</button>' +
+        '<button type="button" onclick="app.editLimit(\'' + r.k + '\',\'' + id + '\')" class="btn btn-light"><i class="fa-solid fa-sliders"></i> Edit Limit</button>' +
+        '<button type="button" onclick="app.delTask(\'' + r.k + '\',\'' + id + '\',this)" class="btn btn-red"><i class="fa-solid fa-trash"></i> Delete</button></div></div>';
     }).join("") : '<div class="text-sm text-slate-400">No tasks yet.</div>';
 
-var items = [];
+    var items = [];
     S.adm.proofs.forEach(function (p) { items.push({ type: "proof", d: p }); });
     S.adm.micro.forEach(function (p) { items.push({ type: "micro", d: p }); });
     items.sort(function (a, b) { return ms(a.d.createdAt) - ms(b.d.createdAt); });
     $("admProofList").innerHTML = items.length ? items.map(function (it) {
       var d = it.d, isP = it.type === "proof";
-      var link = isP && safeUrl(d.proofUrl) ? '<a class="text-indigo-600 underline text-xs" target="_blank" rel="noopener noreferrer" href="' + esc(safeUrl(d.proofUrl)) + '">View proof</a>' : "";
+      var link = isP && safeUrl(d.proofUrl) ? '<a class="text-violet-600 underline text-xs" target="_blank" rel="noopener noreferrer" href="' + esc(safeUrl(d.proofUrl)) + '">View proof</a>' : "";
       var detail = isP
         ? '<div class="text-xs text-slate-600 break-words">Note: ' + esc(d.proofNote) + '</div>' + link
         : '<div class="text-xs text-slate-600">Selected: <b>' + esc(d.selectedAnswer) + '</b>' + (d.expectedAnswer ? ' · Expected: <b>' + esc(d.expectedAnswer) + '</b>' : '') + '</div>';
@@ -533,7 +571,7 @@ var items = [];
     }).join("") : '<div class="text-sm text-slate-400">No pending withdrawals.</div>';
   }
 
-  function renderAll() { renderNav(); renderRef(); renderFeed(); renderWall(); renderHistory(); renderAdmin(); }
+  function renderAll() { renderNav(); renderRef(); renderFeed(); renderHistory(); renderAdmin(); }
 
   /* ============ CLIPBOARD ============ */
   function copyText(text) {
@@ -579,8 +617,9 @@ var items = [];
   }
   function renderAuthModal() {
     var up = S.authTab === "signup";
-    openModal(modalHead("Welcome to TaskBazaar", "Earn daily · रोज़ कमाओ") +
+    openModal(modalHead("Welcome to Imaginary World", "Earn daily") +
       '<div class="p-5 space-y-3">' +
+      '<div class="flex justify-center">' + logoHtml(72) + '</div>' +
       '<div class="flex gap-2"><button type="button" onclick="app.setAuthTab(\'signin\')" class="btn flex-1 ' + (!up ? "tab-on" : "tab-off") + '">Sign In</button>' +
       '<button type="button" onclick="app.setAuthTab(\'signup\')" class="btn flex-1 ' + (up ? "tab-on" : "tab-off") + '">Create Account</button></div>' +
       '<div id="authErr" class="hidden"></div>' +
@@ -589,12 +628,13 @@ var items = [];
       '<input id="authEmail" type="email" class="field" placeholder="Email" required autocomplete="email">' +
       '<input id="authPass" type="password" class="field" placeholder="Password" required minlength="6" autocomplete="' + (up ? "new-password" : "current-password") + '">' +
       '<button type="submit" class="btn btn-primary w-full">' + (up ? "Create Account" : "Sign In") + '</button></form>' +
-      (!up ? '<button type="button" onclick="app.forgot(this)" class="text-xs text-indigo-600 underline">Forgot password?</button>' : '') +
+      (!up ? '<button type="button" onclick="app.forgot(this)" class="text-xs text-violet-600 underline">Forgot password?</button>' : '') +
       '<div class="flex items-center gap-2 text-xs text-slate-400"><div class="flex-1 h-px bg-slate-200"></div>or<div class="flex-1 h-px bg-slate-200"></div></div>' +
       '<button type="button" onclick="app.google(this)" class="btn btn-light w-full border"><i class="fa-brands fa-google text-red-500"></i> Continue with Google</button>' +
       '</div>');
   }
 
+  /* Creates users/{uid} ONLY if it does not exist — existing balances are never touched */
   async function ensureProfile(user) {
     var ref = FB.F.doc(FB.db, "users", user.uid);
     await FB.F.runTransaction(FB.db, async function (tx) {
@@ -612,6 +652,11 @@ var items = [];
     });
   }
 
+  function sumReward(snap) {
+    var t = 0;
+    snap.forEach(function (d) { t += Number(d.data().reward) || 0; });
+    return r2(t);
+  }
   function subscribeUser(user) {
     var F = FB.F, db = FB.db;
     subs.user.push(F.onSnapshot(F.doc(db, "users", user.uid), function (snap) {
@@ -624,6 +669,13 @@ var items = [];
       arr.sort(function (a, b) { return ms(b.createdAt) - ms(a.createdAt); });
       S.txns = arr; renderHistory();
     }, snapErr("transactions")));
+    /* Live Pending balance = sum of the user's pending submissions */
+    subs.user.push(F.onSnapshot(F.query(F.collection(db, "proof_submissions"), F.where("uid", "==", user.uid), F.where("status", "==", "pending")), function (snap) {
+      S.pend.proof = sumReward(snap); renderNav();
+    }, snapErr("pending proofs")));
+    subs.user.push(F.onSnapshot(F.query(F.collection(db, "microtask_submissions"), F.where("uid", "==", user.uid), F.where("status", "==", "pending")), function (snap) {
+      S.pend.micro = sumReward(snap); renderNav();
+    }, snapErr("pending photo tasks")));
   }
   function subscribeAdmin() {
     var F = FB.F, db = FB.db;
@@ -641,15 +693,15 @@ var items = [];
 
   async function onAuth(user) {
     unsubAll(subs.user); unsubAll(subs.admin);
-    S.user = user; S.profile = null; S.txns = []; S.adm = { proofs: [], micro: [], wd: [] };
-    var emailMatch = !!(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL);
-    S.isAdmin = emailMatch && user.emailVerified === true;
+    S.user = user; S.profile = null; S.txns = [];
+    S.pend = { proof: 0, micro: 0 };
+    S.adm = { proofs: [], micro: [], wd: [] };
+    S.isAdmin = !!(user && user.uid === ADMIN_UID);
     if (!S.isAdmin) { S.adminOpen = false; $("adminPanel").classList.add("hidden"); }
     if (user) {
       try { await ensureProfile(user); } catch (e) { showError("Could not create your profile: " + fmtErr(e)); }
       subscribeUser(user);
       if (S.isAdmin) subscribeAdmin();
-      else if (emailMatch) toast("Verify your email to unlock the Admin Panel.");
       if (!$("modalRoot").classList.contains("hidden") && $("authForm")) closeModal();
     }
     renderAll();
@@ -684,12 +736,39 @@ var items = [];
     }
   }
 
+  /* ============ INFO MODALS ============ */
+  var INFO = {
+    privacy: {
+      title: "Privacy Policy",
+      html: '<p>Imaginary World collects only what is needed to run the service: your email, display name, task submissions, withdrawal requests and balance history.</p>' +
+        '<p>Authentication and data storage are provided by Google Firebase. We do not sell your personal information. Proof links and notes you submit are visible only to you and the site administrator for verification.</p>' +
+        '<p>You can ask us to delete your account and data at any time by contacting us.</p>'
+    },
+    terms: {
+      title: "Terms",
+      html: '<p>By using Imaginary World you agree to complete tasks honestly. One submission is allowed per task per user.</p>' +
+        '<p>Rewards are credited only after a submission is verified. Fake, duplicate or fraudulent submissions will be rejected and the account may be suspended.</p>' +
+        '<p>Tasks may be paused, closed or expire at any time, including when the completion limit is reached. Withdrawals are paid by UPI after review; the minimum withdrawal is ₹' + MIN_WITHDRAW + '.</p>'
+    },
+    contact: {
+      title: "Contact",
+      html: '<p>Questions, support or data requests? Email us:</p>' +
+        '<p><a class="text-violet-600 underline font-medium" href="mailto:healthguru046@gmail.com">healthguru046@gmail.com</a></p>' +
+        '<p class="text-slate-500">Please include your UID (found in History) so we can help faster.</p>'
+    }
+  };
+
   /* ============ APP HANDLERS (attached immediately) ============ */
   var app = {
     dismissError: function () { $("errBanner").classList.add("hidden"); },
     closeModal: closeModal,
     copyText: function (t) { copyText(t); },
     copyRef: function () { if (!S.user) { app.openAuth(); return; } copyText(referralUrl()); },
+    openInfo: function (k) {
+      var i = INFO[k]; if (!i) return;
+      openModal(modalHead(i.title, "Imaginary World") +
+        '<div class="p-5 space-y-3 text-sm text-slate-700">' + i.html + '<div class="text-xs text-slate-400 pt-2">© 2026 Imaginary World</div></div>');
+    },
 
     /* --- auth --- */
     openAuth: function () { S.authTab = "signin"; renderAuthModal(); },
@@ -738,10 +817,9 @@ var items = [];
       FB.A.signOut(FB.auth).then(function () { toast("Logged out."); }, handleErr);
     },
 
-    /* --- search / walls --- */
+    /* --- search --- */
     search: function (v) { S.search = String(v || ""); renderFeed(); },
     clearSearch: function () { S.search = ""; $("searchInput").value = ""; renderFeed(); },
-    setWall: function (k) { if (WALLS[k]) { S.wall = k; renderWall(); } },
 
     /* --- history --- */
     openHistory: function () {
@@ -763,10 +841,10 @@ var items = [];
     openWithdraw: function () {
       if (!S.user) { app.openAuth(); toast("Please sign in first."); return; }
       var bal = S.profile ? S.profile.availableBalance : 0;
-      openModal(modalHead("Withdraw to UPI", "Minimum ₹10") +
+      openModal(modalHead("Withdraw to UPI", "Minimum ₹" + MIN_WITHDRAW) +
         '<form onsubmit="app.submitWithdraw(event)" class="p-5 space-y-3">' +
         '<div class="rounded-xl bg-emerald-50 text-emerald-700 px-3 py-2 text-sm">Available balance: <b>' + money(bal) + '</b></div>' +
-        '<input id="wdAmount" type="number" step="0.01" min="10" class="field" placeholder="Amount (₹)" required>' +
+        '<input id="wdAmount" type="number" step="0.01" min="' + MIN_WITHDRAW + '" class="field" placeholder="Amount (₹)" required>' +
         '<input id="wdUpi" class="field" placeholder="UPI ID (e.g. name@bank)" required maxlength="80" autocomplete="off">' +
         '<button type="submit" class="btn btn-green w-full">Request Withdrawal</button></form>');
     },
@@ -776,7 +854,7 @@ var items = [];
         needUser();
         var amt = r2($("wdAmount").value);
         var upi = $("wdUpi").value.trim();
-        if (!(amt >= 10)) throw new UErr("Minimum withdrawal is ₹10.");
+        if (!(amt >= MIN_WITHDRAW)) throw new UErr("Minimum withdrawal is ₹" + MIN_WITHDRAW + ".");
         if (upi.indexOf("@") < 1 || upi.length < 5 || /\s/.test(upi)) throw new UErr("Enter a valid UPI ID (must contain @).");
         var F = FB.F, db = FB.db, user = S.user;
         var uref = F.doc(db, "users", user.uid);
@@ -796,39 +874,49 @@ var items = [];
       });
     },
 
-    /* --- tasks --- */
+    /* --- tasks (user) --- */
     openTask: function (kind, id) {
       var t = findTask(kind, id);
       if (!t) { toast("Task not found."); return; }
       if (!S.user) { app.openAuth(); toast("Please sign in to start tasks."); return; }
+      var st = taskState(t);
+      if (st !== "active") { toast(st === "full" ? "This task is full." : st === "expired" ? "This task has expired." : "This task is paused."); return; }
       if (kind === "photo") openPhoto(t); else openOffer(t);
     },
     submitProof: function (e, kind, id) {
       e.preventDefault();
       withBtn(submitBtn(e), async function () {
         needUser();
-        var t = findTask(kind, id);
-        if (!t || kind === "photo") throw new UErr("Task not found.");
+        if (kind !== "game" && kind !== "finance") throw new UErr("Task not found.");
         var note = $("proofNote").value.trim();
         var pu = $("proofUrl").value.trim();
         if (note.length < 3) throw new UErr("Please enter your registered mobile number or email.");
         if (pu && !safeUrl(pu)) throw new UErr("Screenshot link must start with http:// or https://");
-        var reward = r2(t.reward);
         var F = FB.F, db = FB.db, user = S.user;
-        var dup = await F.getDocs(F.query(F.collection(db, "proof_submissions"), F.where("uid", "==", user.uid), F.where("offerId", "==", t.id), F.limit(1)));
-        if (!dup.empty) throw new UErr("You have already submitted proof for this offer.");
-        var uref = F.doc(db, "users", user.uid);
-        var pref = F.doc(F.collection(db, "proof_submissions"));
-        var tref = F.doc(F.collection(db, "transactions"));
+        var sid = id + "_" + user.uid;                       /* deterministic: blocks duplicates */
+        var tref = F.doc(db, KIND[kind].col, id);
+        var sref = F.doc(db, "proof_submissions", sid);
+        var lref = F.doc(F.collection(db, "transactions"));
+        /* legacy duplicate check (old submissions had random IDs) */
+        var old = await F.getDocs(F.query(F.collection(db, "proof_submissions"), F.where("uid", "==", user.uid), F.where("offerId", "==", id), F.limit(1)));
+        if (!old.empty) throw new UErr("You have already submitted proof for this offer.");
         await F.runTransaction(db, async function (tx) {
-          var us = await tx.get(uref);
-          if (!us.exists()) throw new UErr("Profile not found.");
-          tx.update(uref, { pendingBalance: r2((Number(us.data().pendingBalance) || 0) + reward) });
-          tx.set(pref, {
-            uid: user.uid, userEmail: user.email || "", offerId: t.id, offerType: kind, offerTitle: String(t.title || ""),
-            reward: reward, proofUrl: safeUrl(pu), proofNote: note.slice(0, 500), status: "pending", createdAt: F.serverTimestamp()
+          var ts = await tx.get(tref);
+          if (!ts.exists()) throw new UErr("This task no longer exists.");
+          var td = ts.data();
+          var st = taskState(td);
+          if (st !== "active") throw new UErr(st === "full" ? "Sorry, this task just filled up." : st === "expired" ? "This task has expired." : "This task is paused.");
+          var ss = await tx.get(sref);
+          if (ss.exists()) throw new UErr("You have already submitted proof for this offer.");
+          var reward = r2(td.reward);
+          tx.set(sref, {
+            uid: user.uid, userEmail: user.email || "", taskId: id, offerId: id, offerType: kind,
+            offerTitle: String(td.title || ""), reward: reward,
+            proof: note.slice(0, 500), proofUrl: safeUrl(pu), proofNote: note.slice(0, 500),
+            status: "pending", postbackVerified: false, externalRef: null, createdAt: F.serverTimestamp()
           });
-          tx.set(tref, { uid: user.uid, title: "Proof submitted: " + String(t.title || ""), amount: reward, bucket: "pending", status: "pending", createdAt: F.serverTimestamp() });
+          tx.update(tref, { usedSlots: (Number(td.usedSlots) || 0) + 1 });
+          tx.set(lref, { uid: user.uid, title: "Proof submitted: " + String(td.title || ""), amount: reward, bucket: "pending", status: "pending", createdAt: F.serverTimestamp() });
         });
         closeModal();
         toast("Proof submitted! Reward is pending review.");
@@ -838,30 +926,35 @@ var items = [];
       e.preventDefault();
       withBtn(submitBtn(e), async function () {
         needUser();
-        var t = findTask("photo", id);
-        if (!t) throw new UErr("Task not found.");
         var sel = e.target.querySelector('input[name="opt"]:checked');
         if (!sel) throw new UErr("Please choose an answer.");
-        var opts = Array.isArray(t.options) ? t.options : [];
-        var idx = parseInt(sel.value, 10);
-        if (!(idx >= 0 && idx < opts.length)) throw new UErr("Invalid option.");
-        var answer = String(opts[idx]);
-        var reward = r2(t.reward);
         var F = FB.F, db = FB.db, user = S.user;
-        var dup = await F.getDocs(F.query(F.collection(db, "microtask_submissions"), F.where("uid", "==", user.uid), F.where("taskId", "==", t.id), F.limit(1)));
-        if (!dup.empty) throw new UErr("You have already completed this task.");
-        var uref = F.doc(db, "users", user.uid);
-        var sref = F.doc(F.collection(db, "microtask_submissions"));
-        var tref = F.doc(F.collection(db, "transactions"));
+        var sid = id + "_" + user.uid;
+        var tref = F.doc(db, "microtasks_photo", id);
+        var sref = F.doc(db, "microtask_submissions", sid);
+        var lref = F.doc(F.collection(db, "transactions"));
+        var old = await F.getDocs(F.query(F.collection(db, "microtask_submissions"), F.where("uid", "==", user.uid), F.where("taskId", "==", id), F.limit(1)));
+        if (!old.empty) throw new UErr("You have already completed this task.");
         await F.runTransaction(db, async function (tx) {
-          var us = await tx.get(uref);
-          if (!us.exists()) throw new UErr("Profile not found.");
-          tx.update(uref, { pendingBalance: r2((Number(us.data().pendingBalance) || 0) + reward) });
+          var ts = await tx.get(tref);
+          if (!ts.exists()) throw new UErr("This task no longer exists.");
+          var td = ts.data();
+          var st = taskState(td);
+          if (st !== "active") throw new UErr(st === "full" ? "Sorry, this task just filled up." : st === "expired" ? "This task has expired." : "This task is paused.");
+          var ss = await tx.get(sref);
+          if (ss.exists()) throw new UErr("You have already completed this task.");
+          var opts = Array.isArray(td.options) ? td.options : [];
+          var idx = parseInt(sel.value, 10);
+          if (!(idx >= 0 && idx < opts.length)) throw new UErr("Invalid option.");
+          var answer = String(opts[idx]);
+          var reward = r2(td.reward);
           tx.set(sref, {
-            uid: user.uid, userEmail: user.email || "", taskId: t.id, taskTitle: String(t.title || ""), reward: reward,
-            selectedAnswer: answer, expectedAnswer: String(t.correctAnswer || ""), status: "pending", createdAt: F.serverTimestamp()
+            uid: user.uid, userEmail: user.email || "", taskId: id, taskTitle: String(td.title || ""), reward: reward,
+            selectedAnswer: answer, expectedAnswer: String(td.correctAnswer || ""), proof: answer,
+            status: "pending", postbackVerified: false, externalRef: null, createdAt: F.serverTimestamp()
           });
-          tx.set(tref, { uid: user.uid, title: "AI photo task: " + String(t.title || ""), amount: reward, bucket: "pending", status: "pending", createdAt: F.serverTimestamp() });
+          tx.update(tref, { usedSlots: (Number(td.usedSlots) || 0) + 1 });
+          tx.set(lref, { uid: user.uid, title: "AI photo task: " + String(td.title || ""), amount: reward, bucket: "pending", status: "pending", createdAt: F.serverTimestamp() });
         });
         closeModal();
         toast("Answer submitted! Reward is pending review.");
@@ -894,7 +987,19 @@ var items = [];
         if (!title) throw new UErr("Title is required.");
         if (!(reward > 0)) throw new UErr("Reward must be greater than 0.");
         if (img && !safeUrl(img)) throw new UErr("Image URL must start with http:// or https://");
-        var data = { title: title, reward: reward, img: safeUrl(img), active: true, createdAt: FB.F.serverTimestamp() };
+        var maxSlots = Math.max(0, Math.floor(Number(fd.get("maxSlots")) || 0));
+        var expRaw = String(fd.get("expiresAt") || "").trim();
+        var expiresAt = null;
+        if (expRaw) {
+          var dt = new Date(expRaw);
+          if (isNaN(dt.getTime())) throw new UErr("Invalid expiry date.");
+          expiresAt = FB.F.Timestamp.fromDate(dt);
+        }
+        var data = {
+          title: title, reward: reward, img: safeUrl(img),
+          active: true, maxSlots: maxSlots, usedSlots: 0, expiresAt: expiresAt,
+          createdAt: FB.F.serverTimestamp()
+        };
         if (kind === "game" || kind === "finance") {
           var url = safeUrl(String(fd.get("url") || "").trim());
           if (!url) throw new UErr("Tracking URL must start with http:// or https://");
@@ -916,13 +1021,54 @@ var items = [];
         toast("Task published!");
       });
     },
+    toggleTask: function (kind, id, btn) {
+      withBtn(btn, async function () {
+        needAdmin();
+        var t = findTask(kind, id);
+        if (!t) throw new UErr("Task not found.");
+        var nowActive = t.active !== false;
+        await FB.F.updateDoc(FB.F.doc(FB.db, KIND[kind].col, id), { active: !nowActive });
+        toast(nowActive ? "Task paused." : "Task resumed.");
+      });
+    },
     delTask: function (kind, id, btn) {
       withBtn(btn, async function () {
         needAdmin();
         if (!KIND[kind]) return;
-        if (!window.confirm("Delete this task permanently?")) return;
+        if (!window.confirm("Delete this task permanently? This cannot be undone.")) return;
         await FB.F.deleteDoc(FB.F.doc(FB.db, KIND[kind].col, id));
         toast("Task deleted.");
+      });
+    },
+    editLimit: function (kind, id) {
+      if (!S.isAdmin) return;
+      var t = findTask(kind, id);
+      if (!t) { toast("Task not found."); return; }
+      openModal(modalHead("Edit Limit", t.title) +
+        '<form onsubmit="app.saveLimit(event,\'' + kind + '\',\'' + safeId(id) + '\')" class="p-5 space-y-3">' +
+        '<div class="text-sm text-slate-600"><b>' + esc(slotText(t)) + '</b></div>' +
+        '<label class="block text-xs font-semibold text-slate-600">Max Completions / Limit (0 = unlimited)</label>' +
+        '<input id="elMax" type="number" min="0" step="1" class="field" value="' + (Number(t.maxSlots) || 0) + '">' +
+        '<p class="text-[11px] text-slate-500">Task apne aap band ho jayega jab itne log ise submit/complete kar lenge.</p>' +
+        '<label class="block text-xs font-semibold text-slate-600">Expiry Date &amp; Time (empty = no expiry)</label>' +
+        '<input id="elExp" type="datetime-local" class="field" value="' + esc(toLocalInput(ms(t.expiresAt))) + '">' +
+        '<button type="submit" class="btn btn-primary w-full">Save Limit</button></form>');
+    },
+    saveLimit: function (e, kind, id) {
+      e.preventDefault();
+      withBtn(submitBtn(e), async function () {
+        needAdmin();
+        var max = Math.max(0, Math.floor(Number($("elMax").value) || 0));
+        var raw = $("elExp").value.trim();
+        var exp = null;
+        if (raw) {
+          var dt = new Date(raw);
+          if (isNaN(dt.getTime())) throw new UErr("Invalid expiry date.");
+          exp = FB.F.Timestamp.fromDate(dt);
+        }
+        await FB.F.updateDoc(FB.F.doc(FB.db, KIND[kind].col, id), { maxSlots: max, expiresAt: exp });
+        closeModal();
+        toast("Limit updated.");
       });
     },
     review: function (type, action, id, btn) {
@@ -933,19 +1079,34 @@ var items = [];
         var F = FB.F, db = FB.db;
         var col = type === "proof" ? "proof_submissions" : "microtask_submissions";
         var sref = F.doc(db, col, id);
-        var tref = F.doc(F.collection(db, "transactions"));
+        var lref = F.doc(F.collection(db, "transactions"));
         await F.runTransaction(db, async function (tx) {
+          /* ---- all reads first ---- */
           var ss = await tx.get(sref);
           if (!ss.exists()) throw new UErr("Submission not found.");
           var s = ss.data();
           if (s.status !== "pending") throw new UErr("Already reviewed.");
+          var reward = r2(s.reward);
+          var title = type === "proof" ? s.offerTitle : s.taskTitle;
+          var kindKey = type === "proof" ? (s.offerType === "finance" ? "finance" : "game") : "photo";
+          var taskId = s.taskId || s.offerId || "";
+          /* submissions created by this version carry postbackVerified; older ones do not */
+          var counted = Object.prototype.hasOwnProperty.call(s, "postbackVerified");
           var uref = F.doc(db, "users", s.uid);
           var us = await tx.get(uref);
           if (!us.exists()) throw new UErr("User not found.");
           var u = us.data();
-          var reward = r2(s.reward);
-          var title = type === "proof" ? s.offerTitle : s.taskTitle;
-          var upd = { pendingBalance: r2(Math.max(0, (Number(u.pendingBalance) || 0) - reward)) };
+          var tref = null, tsnap = null;
+          if (!approve && counted && taskId) {
+            tref = F.doc(db, KIND[kindKey].col, taskId);
+            tsnap = await tx.get(tref);
+          }
+          /* ---- writes ---- */
+          var upd = {};
+          if (!counted) {
+            /* legacy submission: its reward sits in users.pendingBalance, release it */
+            upd.pendingBalance = r2(Math.max(0, (Number(u.pendingBalance) || 0) - reward));
+          }
           if (approve) {
             upd.availableBalance = r2((Number(u.availableBalance) || 0) + reward);
             if (type === "micro") {
@@ -954,15 +1115,20 @@ var items = [];
               if (ok) upd.aiCorrect = (Number(u.aiCorrect) || 0) + 1;
             }
           }
-          tx.update(uref, upd);
-          tx.update(sref, { status: approve ? "approved" : "rejected" });
-          tx.set(tref, {
+          if (Object.keys(upd).length) tx.update(uref, upd);
+          if (tsnap && tsnap.exists()) {
+            var used = Number(tsnap.data().usedSlots) || 0;
+            if (used > 0) tx.update(tref, { usedSlots: used - 1 });   /* reopen the slot */
+          }
+          if (approve) tx.update(sref, { status: "approved", verifiedBy: "admin", reviewedAt: F.serverTimestamp() });
+          else tx.update(sref, { status: "rejected", reviewedAt: F.serverTimestamp() });
+          tx.set(lref, {
             uid: s.uid, title: (approve ? "Reward approved: " : "Submission rejected: ") + String(title || ""),
             amount: reward, bucket: approve ? "available" : "info", status: approve ? "approved" : "rejected",
             createdAt: F.serverTimestamp()
           });
         });
-        toast(approve ? "Approved." : "Rejected.");
+        toast(approve ? "Approved — added to available balance." : "Rejected — slot reopened.");
       });
     },
     wd: function (action, id, btn) {
@@ -971,7 +1137,7 @@ var items = [];
         var paid = action === "paid";
         var F = FB.F, db = FB.db;
         var wref = F.doc(db, "withdrawals", id);
-        var tref = F.doc(F.collection(db, "transactions"));
+        var lref = F.doc(F.collection(db, "transactions"));
         await F.runTransaction(db, async function (tx) {
           var ws = await tx.get(wref);
           if (!ws.exists()) throw new UErr("Withdrawal not found.");
@@ -980,14 +1146,14 @@ var items = [];
           var amt = r2(w.amount);
           if (paid) {
             tx.update(wref, { status: "paid" });
-            tx.set(tref, { uid: w.uid, title: "Withdrawal paid to " + w.upiId, amount: amt, bucket: "info", status: "paid", createdAt: F.serverTimestamp() });
+            tx.set(lref, { uid: w.uid, title: "Withdrawal paid to " + w.upiId, amount: amt, bucket: "info", status: "paid", createdAt: F.serverTimestamp() });
           } else {
             var uref = F.doc(db, "users", w.uid);
             var us = await tx.get(uref);
             if (!us.exists()) throw new UErr("User not found.");
             tx.update(uref, { availableBalance: r2((Number(us.data().availableBalance) || 0) + amt) });
             tx.update(wref, { status: "rejected" });
-            tx.set(tref, { uid: w.uid, title: "Withdrawal rejected — refunded", amount: amt, bucket: "available", status: "refunded", createdAt: F.serverTimestamp() });
+            tx.set(lref, { uid: w.uid, title: "Withdrawal rejected — refunded", amount: amt, bucket: "available", status: "refunded", createdAt: F.serverTimestamp() });
           }
         });
         toast(paid ? "Marked as paid." : "Rejected & refunded.");
@@ -1002,12 +1168,14 @@ var items = [];
     var url = safeUrl(t.url);
     var track = isFin ? (t.payoutTime || "24-48 hrs") : "Usually within 24 hrs";
     var img = safeUrl(t.img);
+    var max = Number(t.maxSlots) || 0, used = Number(t.usedSlots) || 0;
     openModal(modalHead(t.title, KIND[t.kind].label) +
       '<div class="p-5 space-y-3">' +
       (img ? '<img src="' + esc(img) + '" alt="" referrerpolicy="no-referrer" class="w-full max-h-44 object-cover rounded-xl" onerror="this.style.display=\'none\'">' : '') +
       '<div class="flex flex-wrap gap-2 text-sm">' +
       '<span class="rounded-full bg-emerald-50 text-emerald-700 font-bold px-3 py-1">Reward ' + money(t.reward) + '</span>' +
-      '<span class="rounded-full bg-slate-100 text-slate-600 px-3 py-1"><i class="fa-regular fa-clock"></i> Tracking: ' + esc(track) + '</span></div>' +
+      '<span class="rounded-full bg-slate-100 text-slate-600 px-3 py-1"><i class="fa-regular fa-clock"></i> Tracking: ' + esc(track) + '</span>' +
+      (max > 0 ? '<span class="rounded-full bg-amber-50 text-amber-700 px-3 py-1"><i class="fa-solid fa-hourglass-half"></i> ' + (max - used) + ' left</span>' : '') + '</div>' +
       (t.desc ? '<p class="text-sm text-slate-600 whitespace-pre-line">' + esc(t.desc) + '</p>' : '') +
       '<ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1">' +
       '<li>Tap <b>Open Offer</b> and complete the ' + (isFin ? 'sign-up / account opening' : 'install and required level') + ' using the details you enter below.</li>' +
@@ -1030,14 +1198,16 @@ var items = [];
       '<div class="rounded-full bg-emerald-50 text-emerald-700 font-bold px-3 py-1 inline-block text-sm">Reward ' + money(t.reward) + '</div>' +
       '<div class="font-semibold">' + esc(t.question) + '</div>' +
       '<div class="space-y-2">' + opts.map(function (o, i) {
-        return '<label class="flex items-center gap-2 rounded-xl border px-3 py-2 cursor-pointer hover:bg-slate-50"><input type="radio" name="opt" value="' + i + '" class="accent-indigo-600"><span class="text-sm">' + esc(o) + '</span></label>';
+        return '<label class="flex items-center gap-2 rounded-xl border px-3 py-2 cursor-pointer hover:bg-slate-50"><input type="radio" name="opt" value="' + i + '" class="accent-violet-600"><span class="text-sm">' + esc(o) + '</span></label>';
       }).join("") + '</div>' +
       '<button type="submit" class="btn btn-primary w-full">Submit Answer</button></form>');
   }
 
   /* ============ BOOT ============ */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-limit]"), function (el) { el.innerHTML = LIMIT_HTML; });
   renderAll();
   app.setAdminTab("A");
+  setInterval(function () { renderFeed(); renderAdmin(); }, 30000);   /* re-evaluate expiry */
   initFirebase();
 })();
 </script>
