@@ -1,1215 +1,749 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi-Latn" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Imaginary World — Earn Daily Rewards & Microtasks</title>
-<meta name="description" content="Imaginary World — complete simple tasks, games, bank offers and AI photo microtasks and earn daily rewards.">
-<link rel="icon" type="image/png" href="./logo.png">
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<script>
-  /* Logo fallback is defined first so a missing logo.png never shows a broken image icon */
-  window.__logoFb = function (img) {
-    try {
-      img.onerror = null;
-      var p = img.parentNode;
-      if (!p) return;
-      p.innerHTML = '<svg viewBox="0 0 48 48" width="100%" height="100%" aria-label="Imaginary World">' +
-        '<defs><linearGradient id="iwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8429e"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#56c2f6"/></linearGradient></defs>' +
-        '<rect width="48" height="48" fill="url(#iwg)"/>' +
-        '<text x="24" y="31" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="20" fill="#fff">IW</text></svg>';
-    } catch (e) {}
-  };
-</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0b0b0e">
+<meta name="description" content="Dreamy - aapka smart AI dost. Padhai, coding, scripts aur ideas.">
+<title>✦ Dreamy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23a855f7'>✦</text></svg>">
 <style>
-  :root { --iw-grad: linear-gradient(90deg, #c8429e, #8b5cf6, #56c2f6); }
-  body { -webkit-tap-highlight-color: transparent; }
-  .iw-grad { background-image: var(--iw-grad); }
-  .iw-text { background-image: var(--iw-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .logo-wrap { display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; background: #fff; flex-shrink: 0; }
-  .logo-wrap img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
-  .field { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.75rem; padding: 0.55rem 0.75rem; font-size: 0.9rem; background: #fff; outline: none; }
-  .field:focus { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,.2); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-radius: .75rem; font-weight: 600; font-size: .85rem; padding: .55rem .9rem; transition: filter .15s; }
-  .btn:hover { filter: brightness(.95); }
-  .btn-primary { background-image: var(--iw-grad); color: #fff; }
-  .btn-green { background: #059669; color: #fff; }
-  .btn-red { background: #dc2626; color: #fff; }
-  .btn-light { background: #f1f5f9; color: #334155; }
-  .btn-amber { background: #f59e0b; color: #fff; }
-  .tab-on { background-image: var(--iw-grad); color: #fff; }
-  .tab-off { background: #fff; color: #475569; border: 1px solid #e2e8f0; }
-  .scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; }
-  .scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+:root{
+  --bg:#0b0b0e;--panel:#111116;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.09);--text:#ececf1;--muted:#9a9aab;--bar:rgba(22,22,29,.88);--code:#101017;
+  --grad:linear-gradient(100deg,#6366f1,#a855f7,#ec4899,#6366f1);
+  --t-key:#c792ea;--t-str:#a5e075;--t-num:#f78c6c;--t-com:#6b7089;--t-fn:#82aaff;
+}
+[data-theme="light"]{
+  --bg:#f7f7fb;--panel:#fff;--glass:rgba(20,20,50,.04);--glass2:rgba(20,20,50,.08);
+  --line:rgba(20,20,50,.11);--text:#17171f;--muted:#62627a;--bar:rgba(255,255,255,.92);--code:#f0f0f7;
+  --t-key:#8b2fc9;--t-str:#2f7d32;--t-num:#b4520a;--t-com:#8a8a9e;--t-fn:#2a5bd7;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #a855f7;outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.grad-text{background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+
+#app{display:flex;height:100vh;height:100dvh}
+/* Sidebar */
+#sidebar{position:fixed;inset:0 auto 0 0;width:min(84vw,300px);background:var(--panel);border-right:1px solid var(--line);z-index:30;display:flex;flex-direction:column;gap:10px;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-105%);transition:transform .25s ease}
+body.drawer #sidebar{transform:none}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+body.drawer #scrim{opacity:1;pointer-events:auto}
+.brand{font-size:1.35rem;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass);min-height:44px}
+.btn:hover{background:var(--glass2)}
+.btn.primary{background:var(--grad);background-size:300% 100%;color:#fff;border:0;font-weight:600;animation:flow 9s linear infinite}
+.btn.danger{color:#f87171}
+#chatList{flex:1;overflow-y:auto;min-height:0}
+.group{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:12px 8px 4px}
+.chat-row{display:flex;align-items:center;border-radius:12px}
+.chat-row.active,.chat-row:hover{background:var(--glass2)}
+.chat-row .open{flex:1;text-align:left;padding:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem;min-width:0}
+.chat-row .del{padding:10px;color:var(--muted)}
+.chat-row .del svg{width:16px;height:16px}
+.sponsor{border:1px dashed var(--line);border-radius:14px;padding:10px 14px;font-size:.82rem;color:var(--muted);background:var(--glass);text-align:left}
+.sponsor small{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.profile{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.profile div:nth-child(2){flex:1;min-width:0;line-height:1.3}
+.profile div:nth-child(2) span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}
+.profile small{color:var(--muted)}
+
+/* Main */
+main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+header{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+header .brand{flex:1;font-size:1.15rem}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.icon:hover{background:var(--glass2)}
+#quota{font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+#scroller{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.wrap{max-width:820px;margin:0 auto;padding:12px 16px 28px}
+
+#welcome{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+#welcome .sponsor{width:100%;max-width:560px;text-align:center}
+.spark{font-size:4rem;line-height:1;filter:drop-shadow(0 0 22px rgba(168,85,247,.75));animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.14) rotate(20deg)}}
+#welcome h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.2;animation:rise .7s ease both,flow 7s linear infinite}
+#welcome p{color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:560px}
+.chip{text-align:left;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);line-height:1.35;transition:transform .15s,border-color .15s}
+.chip:hover{border-color:#a855f7;transform:translateY(-2px)}
+.chip b{display:block}
+.chip small{color:var(--muted)}
+
+.msg{margin:18px 0;animation:rise .25s ease both}
+.msg.user{display:flex;justify-content:flex-end}
+.msg.user .bubble{background:var(--glass2);border:1px solid var(--line);border-radius:20px 20px 4px 20px;padding:10px 16px;max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere}
+.who{font-weight:700;font-size:.85rem;margin-bottom:4px}
+.tag{font-size:.7rem;color:var(--muted);font-weight:400;margin-left:8px}
+.md{overflow-wrap:anywhere}
+.md>*{margin-bottom:.75em}
+.md h1,.md h2,.md h3,.md h4{line-height:1.3;margin-top:1em}
+.md h1{font-size:1.45rem}.md h2{font-size:1.25rem}.md h3{font-size:1.1rem}
+.md ul,.md ol{padding-left:1.4em}
+.md a{color:#818cf8}
+.md blockquote{border-left:3px solid #a855f7;padding-left:12px;color:var(--muted)}
+.md .table{overflow-x:auto}
+.md table{border-collapse:collapse;font-size:.92rem;min-width:100%}
+.md th,.md td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.md th{background:var(--glass2)}
+.md :not(pre)>code{background:var(--glass2);border-radius:6px;padding:1px 6px;font-size:.88em}
+.codebox{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
+.codehead{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 4px 14px;font-size:.75rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.codehead button{padding:6px 10px;border-radius:8px}
+.codebox pre{overflow-x:auto;padding:12px 14px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.hljs-keyword,.hljs-selector-tag,.hljs-built_in,.hljs-name{color:var(--t-key)}
+.hljs-string,.hljs-attr,.hljs-addition{color:var(--t-str)}
+.hljs-number,.hljs-literal,.hljs-deletion{color:var(--t-num)}
+.hljs-comment,.hljs-quote{color:var(--t-com);font-style:italic}
+.hljs-title,.hljs-section{color:var(--t-fn)}
+.actions{display:flex;gap:2px;flex-wrap:wrap;color:var(--muted)}
+.actions button{width:40px;height:40px;display:grid;place-items:center;border-radius:10px}
+.actions button:hover{background:var(--glass2)}
+.actions button.on{color:#c084fc;background:var(--glass2)}
+.actions svg{width:17px;height:17px}
+.dots i{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:#a855f7;animation:bounce 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-6px);opacity:.5}}
+
+/* Composer */
+.composer{padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+.pill{max-width:820px;margin:0 auto;display:flex;align-items:flex-end;gap:2px;background:var(--bar);border:1px solid var(--line);border-radius:28px;padding:5px;box-shadow:0 8px 32px rgba(99,102,241,.18);backdrop-filter:blur(16px)}
+.pill:focus-within{border-color:#8b5cf6}
+#input{flex:1;min-width:0;background:none;border:0;outline:0;resize:none;max-height:160px;padding:10px 6px;line-height:1.5}
+#lang{font-size:.75rem;font-weight:700;color:var(--muted)}
+#mic.listening{color:#fff;background:#ec4899;animation:ring 1.2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(236,72,153,.6)}100%{box-shadow:0 0 0 12px rgba(236,72,153,0)}}
+#send{background:var(--grad);color:#fff}
+#send:disabled{opacity:.55}
+.spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.hint{text-align:center;font-size:.7rem;color:var(--muted);margin-top:5px}
+
+/* Modals */
+dialog{margin:auto;width:min(94vw,460px);max-height:86dvh;overflow-y:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+dialog h2{font-size:1.15rem;margin-bottom:14px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.field{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--glass)}
+.stat b{display:block;font-size:1.6rem}
+.stat small{color:var(--muted)}
+.cache-row{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:.86rem}
+.cache-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--panel);border:1px solid #8b5cf6;border-radius:14px;padding:9px 16px;font-size:.87rem;z-index:50;width:max-content;max-width:90vw;text-align:center}
+
+@media (min-width:900px){
+  #sidebar{position:static;transform:none;width:280px;flex:none}
+  #scrim{display:none}
+  body.collapsed #sidebar{display:none}
+  body:not(.collapsed) header .brand{visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen">
-
-<div class="sticky top-0 z-40">
-  <div id="errBanner" class="hidden bg-red-600 text-white text-xs sm:text-sm px-3 py-2">
-    <div class="max-w-6xl mx-auto flex items-start gap-2">
-      <i class="fa-solid fa-triangle-exclamation mt-0.5"></i>
-      <div id="errText" class="flex-1 break-words"></div>
-      <button type="button" onclick="app.dismissError()" class="shrink-0 px-2" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button>
+<body>
+<div id="app">
+  <aside id="sidebar" aria-label="Menu">
+    <div class="brand grad-text">✦ Dreamy</div>
+    <button class="btn primary" id="newChat">+ New Chat</button>
+    <div id="chatList"></div>
+    <!-- SPONSORED SLOT (sidebar): apna ad yahan lagayein -->
+    <div class="sponsor"><small>Sponsored</small>Yahan aapka ad aa sakta hai ✨</div>
+    <button class="btn" id="adminBtn" hidden>🛡️ Admin</button>
+    <button class="btn" id="settingsBtn">⚙️ Settings</button>
+    <div class="profile">
+      <div class="avatar" id="avatar">G</div>
+      <div><span id="userName">Guest mode</span><span><small id="userSub">Chats sirf is device par</small></span></div>
+      <button class="btn" id="authBtn">Sign in</button>
     </div>
-  </div>
-
-  <header class="bg-white/95 backdrop-blur border-b shadow-sm">
-    <div class="max-w-6xl mx-auto px-3 py-2 flex flex-wrap items-center gap-2">
-      <div class="flex items-center gap-2 mr-auto">
-        <span class="logo-wrap" style="width:40px;height:40px"><img src="./logo.png" alt="Imaginary World" onerror="window.__logoFb(this)"></span>
-        <div class="leading-tight">
-          <div class="font-extrabold text-lg iw-text">Imaginary World</div>
-          <div class="text-[10px] text-slate-500">Earn daily</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 order-3 sm:order-none w-full sm:w-auto justify-between sm:justify-start">
-        <div class="flex items-center gap-2">
-          <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-2.5 py-1 leading-tight">
-            <div class="text-[10px] text-emerald-700 font-medium">Available (INR)</div>
-            <div id="balAvail" class="text-sm font-bold text-emerald-700">₹0.00</div>
-          </div>
-          <div class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-1 leading-tight">
-            <div class="text-[10px] text-amber-700 font-medium">Pending (INR)</div>
-            <div id="balPend" class="text-sm font-bold text-amber-700">₹0.00</div>
-          </div>
-        </div>
-        <button type="button" onclick="app.openWithdraw()" class="btn btn-green"><i class="fa-solid fa-money-bill-transfer"></i><span>Withdraw (UPI)</span></button>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="app.openHistory()" class="btn btn-light" title="History"><i class="fa-solid fa-clock-rotate-left"></i><span class="hidden sm:inline">History</span></button>
-        <button type="button" id="adminBtn" onclick="app.toggleAdmin()" class="btn btn-amber hidden" title="Admin Panel"><i class="fa-solid fa-user-shield"></i><span class="hidden sm:inline">Admin Panel</span></button>
-        <button type="button" id="authBtn" onclick="app.authBtn()" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i><span>Sign In</span></button>
-      </div>
-    </div>
-  </header>
-</div>
-
-<main class="max-w-6xl mx-auto px-3 py-4 space-y-5">
-
-  <section class="rounded-2xl iw-grad text-white p-5 shadow">
-    <h1 class="text-xl sm:text-2xl font-extrabold">Complete tasks. Earn real rewards.</h1>
-    <p class="text-sm text-white/90 mt-1">Games &amp; Apps, Bank &amp; Demat offers and AI photo microtasks — all in one place.</p>
-  </section>
-
-  <section id="refBox" class="rounded-2xl bg-white border p-4 shadow-sm"></section>
-
-  <section>
-    <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-3">
-      <div class="relative flex-1">
-        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-        <input id="searchInput" type="text" autocomplete="off" placeholder="Search tasks, games, bank offers, photo tasks…" oninput="app.search(this.value)" class="field pl-9 pr-9">
-        <button type="button" id="searchClear" onclick="app.clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full text-slate-500 hover:bg-slate-100" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <span class="inline-flex items-center gap-2 self-start sm:self-auto rounded-full bg-violet-50 text-violet-700 border border-violet-200 px-3 py-1.5 text-sm font-semibold">
-        <i class="fa-solid fa-list-check"></i> Total Tasks: <span id="totalTasks">0</span>
-      </span>
-    </div>
-
-    <div id="aiStats" class="hidden mb-3 flex flex-wrap gap-2 text-xs sm:text-sm"></div>
-
-    <div id="feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-  </section>
-
-  <!-- ADMIN PANEL -->
-  <section id="adminPanel" class="hidden rounded-2xl bg-white border-2 border-amber-300 p-4 shadow-sm">
-    <div class="flex items-center justify-between mb-3">
-      <h2 class="font-bold text-lg"><i class="fa-solid fa-user-shield text-amber-500 mr-1"></i> Admin Panel</h2>
-      <button type="button" onclick="app.toggleAdmin()" class="btn btn-light"><i class="fa-solid fa-xmark"></i> Close</button>
-    </div>
-
-    <div class="grid grid-cols-3 gap-2 mb-4">
-      <div class="rounded-xl bg-violet-50 p-3 text-center"><div class="text-[11px] text-violet-700">Total Tasks</div><div id="kpiTasks" class="text-xl font-extrabold text-violet-700">0</div></div>
-      <div class="rounded-xl bg-amber-50 p-3 text-center"><div class="text-[11px] text-amber-700">Pending Proofs</div><div id="kpiProofs" class="text-xl font-extrabold text-amber-700">0</div></div>
-      <div class="rounded-xl bg-emerald-50 p-3 text-center"><div class="text-[11px] text-emerald-700">Pending Withdrawals</div><div id="kpiWd" class="text-xl font-extrabold text-emerald-700">0</div></div>
-    </div>
-
-    <div class="flex gap-2 mb-4">
-      <button type="button" id="admTabA" onclick="app.setAdminTab('A')" class="btn tab-on flex-1">Tasks</button>
-      <button type="button" id="admTabB" onclick="app.setAdminTab('B')" class="btn tab-off flex-1">Proofs</button>
-      <button type="button" id="admTabC" onclick="app.setAdminTab('C')" class="btn tab-off flex-1">Withdrawals</button>
-    </div>
-
-    <div id="admA" class="space-y-4">
-      <div class="grid lg:grid-cols-3 gap-3">
-        <form id="fGame" onsubmit="app.publish(event,'game')" class="rounded-xl border p-3 space-y-2">
-          <h3 class="font-semibold text-sm"><i class="fa-solid fa-gamepad text-fuchsia-600"></i> Add Game / App</h3>
-          <input name="title" class="field" placeholder="Title" required maxlength="120">
-          <input name="reward" type="number" step="0.01" min="0.01" class="field" placeholder="Reward (₹)" required>
-          <input name="url" type="url" class="field" placeholder="Tracking URL (https://…)" required>
-          <input name="img" type="url" class="field" placeholder="Image URL (optional)">
-          <textarea name="desc" rows="2" class="field" placeholder="Description / steps" maxlength="600"></textarea>
-          <div data-limit></div>
-          <button type="submit" class="btn btn-primary w-full">Publish</button>
-        </form>
-        <form id="fFin" onsubmit="app.publish(event,'finance')" class="rounded-xl border p-3 space-y-2">
-          <h3 class="font-semibold text-sm"><i class="fa-solid fa-building-columns text-violet-600"></i> Add Bank / Demat</h3>
-          <input name="title" class="field" placeholder="Title" required maxlength="120">
-          <input name="reward" type="number" step="0.01" min="0.01" class="field" placeholder="Reward (₹)" required>
-          <input name="url" type="url" class="field" placeholder="Tracking URL (https://…)" required>
-          <input name="img" type="url" class="field" placeholder="Image URL (optional)">
-          <input name="payoutTime" class="field" placeholder="Payout time e.g. 24-48 hrs" maxlength="40">
-          <textarea name="desc" rows="2" class="field" placeholder="Description / steps" maxlength="600"></textarea>
-          <div data-limit></div>
-          <button type="submit" class="btn btn-primary w-full">Publish</button>
-        </form>
-        <form id="fPhoto" onsubmit="app.publish(event,'photo')" class="rounded-xl border p-3 space-y-2">
-          <h3 class="font-semibold text-sm"><i class="fa-solid fa-image text-sky-600"></i> Add AI Photo Task</h3>
-          <input name="title" class="field" placeholder="Title" required maxlength="120">
-          <input name="reward" type="number" step="0.01" min="0.01" class="field" placeholder="Reward (₹)" required>
-          <input name="img" type="url" class="field" placeholder="Image URL (https://…)" required>
-          <input name="question" class="field" placeholder="Question" required maxlength="300">
-          <textarea name="options" rows="3" class="field" placeholder="Options — one per line (min 2)" required></textarea>
-          <input name="correctAnswer" class="field" placeholder="Correct answer (optional, must match an option)" maxlength="120">
-          <div data-limit></div>
-          <button type="submit" class="btn btn-primary w-full">Publish</button>
-        </form>
-      </div>
-      <div>
-        <h3 class="font-semibold text-sm mb-2">Manage Tasks</h3>
-        <div id="admTaskList" class="space-y-2"></div>
-      </div>
-    </div>
-
-    <div id="admB" class="hidden">
-      <div id="admProofList" class="space-y-2"></div>
-    </div>
-
-    <div id="admC" class="hidden">
-      <div id="admWdList" class="space-y-2"></div>
-    </div>
-  </section>
-  
-  footer class="text-center text-xs text-slate-500 py-4 space-y-2">
-    <div class="flex items-center justify-center gap-4">
-      <button type="button" onclick="app.openInfo('privacy')" class="hover:underline">Privacy Policy</button>
-      <button type="button" onclick="app.openInfo('terms')" class="hover:underline">Terms</button>
-      <button type="button" onclick="app.openInfo('contact')" class="hover:underline">Contact</button>
-    </div>
-    <div class="text-slate-400">© 2026 Imaginary World</div>
-  </footer>
-</main>
-
-<!-- MODAL ROOT -->
-<div id="modalRoot" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4" onclick="if(event.target===this)app.closeModal()">
-  <div id="modalBox" class="bg-white w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl max-h-[92vh] overflow-y-auto shadow-xl"></div>
-</div>
-
-<!-- HISTORY DRAWER -->
-<div id="drawerRoot" class="hidden fixed inset-0 z-50">
-  <div class="absolute inset-0 bg-black/50" onclick="app.closeHistory()"></div>
-  <aside id="drawerPanel" class="absolute right-0 top-0 h-full w-full sm:w-96 bg-white shadow-xl translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="flex items-center justify-between px-4 py-3 border-b">
-      <h3 class="font-bold">Transaction History <span class="text-fuchsia-600 text-sm">· लेन-देन का इतिहास</span></h3>
-      <button type="button" onclick="app.closeHistory()" class="w-8 h-8 rounded-full hover:bg-slate-100" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-    </div>
-    <div id="drawerUid" class="px-4 py-2 border-b bg-slate-50 text-xs"></div>
-    <div id="drawerBody" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
   </aside>
+  <div id="scrim"></div>
+
+  <main>
+    <header>
+      <button class="icon" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <div class="brand grad-text">✦ Dreamy</div>
+      <span id="quota"></span>
+      <button class="icon" id="themeBtn" aria-label="Dark ya Light mode"></button>
+    </header>
+
+    <div id="scroller">
+      <div class="wrap" id="welcome">
+        <!-- SPONSORED SLOT (home): apna ad yahan lagayein -->
+        <div class="sponsor"><small>Sponsored</small>Yahan aapka ad aa sakta hai ✨</div>
+        <div class="spark grad-text">✦</div>
+        <h1 class="grad-text">Hello! Main hoon Dreamy</h1>
+        <p>Aaj kya banayein, kya seekhein?</p>
+        <div class="chips">
+          <button class="chip" data-p="Mujhe photosynthesis ke short revision notes bana do, important points aur ek table ke saath."><b>📚 Padhai &amp; Notes</b><small>Revision notes banao</small></button>
+          <button class="chip" data-p="Python me ek simple calculator ka code likho aur har step samjhao."><b>💻 Coding Helper</b><small>Code likho, samjho</small></button>
+          <button class="chip" data-p="Ek 30-second YouTube Shorts script likho 'subah ki achhi aadatein' par, strong hook ke saath."><b>🎬 Shorts Script</b><small>Hook se CTA tak</small></button>
+          <button class="chip" data-p="Mujhe ek creative idea do jise main 1 ghante me try kar sakun."><b>💡 Daily Idea</b><small>Kuch naya try karo</small></button>
+        </div>
+      </div>
+      <div class="wrap" id="messages" aria-live="polite"></div>
+    </div>
+
+    <div class="composer">
+      <div class="pill">
+        <button class="icon" id="lang" aria-label="Voice language badlein">हि</button>
+        <textarea id="input" rows="1" placeholder="Dreamy se poochho..." maxlength="4000" aria-label="Message"></textarea>
+        <button class="icon" id="mic" aria-label="Voice input"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="icon" id="send" aria-label="Send" disabled></button>
+      </div>
+      <div class="hint">Dreamy galti kar sakti hai. Zaroori baatein check kar lein.</div>
+    </div>
+  </main>
 </div>
 
-<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-[90vw] bg-slate-900 text-white text-sm px-4 py-2 rounded-xl shadow-lg"></div>
+<dialog id="settingsDlg">
+  <h2>Settings</h2>
+  <div class="stack">
+    <label>Model
+      <select class="field" id="mode">
+        <option value="fast">⚡ Fast (jaldi jawab)</option>
+        <option value="smart">✨ Smart (balanced)</option>
+        <option value="deep">🧠 Deep (soch-samajh kar)</option>
+      </select>
+    </label>
+    <button class="btn" id="themeBtn2">🌗 Dark / Light badlein</button>
+    <button class="btn danger" id="clearBtn">🗑️ Saari chat history delete karein</button>
+    <button class="btn" data-close>Band karein</button>
+  </div>
+</dialog>
 
-<script>
-(function () {
-  "use strict";
+<dialog id="authDlg">
+  <h2>Sign in</h2>
+  <div class="stack">
+    <button class="btn primary" id="googleBtn">Continue with Google</button>
+    <form class="stack" id="emailForm">
+      <input class="field" id="email" type="email" placeholder="Email" autocomplete="email" required>
+      <input class="field" id="pass" type="password" placeholder="Password (min 6)" autocomplete="current-password" minlength="6" required>
+      <button class="btn" type="submit">Email se sign in</button>
+      <button class="btn" type="button" id="signupBtn">Naya account banayein</button>
+    </form>
+    <button class="btn" data-close>Guest ke roop me chalein</button>
+  </div>
+</dialog>
 
-  /* ============ CONFIG ============ */
-  var ADMIN_UID = "LJ8CGIti3AX7JYQ7EBwT1pLMnkD3";   /* healthguru046@gmail.com */
-  var MIN_WITHDRAW = 50;                             /* minimum UPI withdrawal in INR */
-  var firebaseConfig = {
-    apiKey: "AIzaSyCHImlZq39h8k_IsArYqrK7EloT6-a7HDM",
-    authDomain: "dream-319e5.firebaseapp.com",
-    projectId: "dream-319e5",
-    storageBucket: "dream-319e5.firebasestorage.app",
-    messagingSenderId: "127347908288",
-    appId: "1:127347908288:web:2d0b70e3cb27a2ebac1725"
-  };
-  var FB_BASE = "https://www.gstatic.com/firebasejs/10.12.2/";
+<dialog id="adminDlg">
+  <h2>🛡️ Admin Panel</h2>
+  <div class="stack">
+    <div class="stats">
+      <div class="stat"><b id="sCache">–</b><small>Cached Q&amp;A</small></div>
+      <div class="stat"><b id="sToday">–</b><small>Aaj ke AI queries (signed-in)</small></div>
+    </div>
+    <div id="cacheList"></div>
+    <button class="btn" id="refreshAdmin">Refresh</button>
+    <button class="btn danger" id="clearCache">Poora cache clear karein</button>
+    <button class="btn" data-close>Band karein</button>
+  </div>
+</dialog>
 
-  var KIND = {
-    game: { label: "Games & Apps", icon: "fa-solid fa-gamepad", grad: "from-fuchsia-500 to-violet-500", badge: "bg-fuchsia-50 text-fuchsia-700", col: "offers_games", key: "games" },
-    finance: { label: "Bank & Demat", icon: "fa-solid fa-building-columns", grad: "from-violet-500 to-sky-500", badge: "bg-violet-50 text-violet-700", col: "offers_finance", key: "finance" },
-    photo: { label: "AI Photo", icon: "fa-solid fa-image", grad: "from-sky-400 to-fuchsia-500", badge: "bg-sky-50 text-sky-700", col: "microtasks_photo", key: "photo" }
-  };
+<div id="toast" role="status" hidden></div>
 
-  var LIMIT_HTML =
-    '<div class="rounded-lg bg-slate-50 border p-2 space-y-1.5">' +
-    '<label class="block text-[11px] font-semibold text-slate-600">Max Completions / Limit (0 = unlimited)</label>' +
-    '<input name="maxSlots" type="number" min="0" step="1" value="0" class="field">' +
-    '<p class="text-[11px] text-slate-500">Task apne aap band ho jayega jab itne log ise submit/complete kar lenge.</p>' +
-    '<label class="block text-[11px] font-semibold text-slate-600">Expiry Date &amp; Time (optional)</label>' +
-    '<input name="expiresAt" type="datetime-local" class="field">' +
-    '<p class="text-[11px] text-slate-500">Khali chhodo to task kabhi expire nahi hoga.</p></div>';
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
 
-  /* ============ STATE ============ */
-  var FB = null; // { A, F, auth, db }
-  var S = {
-    user: null, profile: null, isAdmin: false, adminOpen: false, adminTab: "A",
-    tasks: { games: [], finance: [], photo: [] },
-    txns: [], search: "", authTab: "signin", signupName: "",
-    pend: { proof: 0, micro: 0 },
-    adm: { proofs: [], micro: [], wd: [] }
-  };
-  var subs = { global: [], user: [], admin: [] };
+<script type="module">
+/* ================= CONFIG — sirf yahi badalna hai ================= */
+const WORKER_URL = "YAHAN_APNA_CLOUDFLARE_WORKER_URL_DALEIN";
 
-  /* ============ HELPERS ============ */
-  function $(id) { return document.getElementById(id); }
-  function esc(v) {
-    return String(v === null || v === undefined ? "" : v)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  }
-  function safeUrl(u) {
-    if (!u || typeof u !== "string") return "";
-    var s = u.trim();
-    if (!/^https?:\/\//i.test(s)) return "";
-    try { var p = new URL(s); return (p.protocol === "http:" || p.protocol === "https:") ? p.href : ""; } catch (e) { return ""; }
-  }
-  function safeId(v) { return String(v === null || v === undefined ? "" : v).replace(/[^A-Za-z0-9_-]/g, ""); }
-  function r2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
-  function money(n) { return "₹" + (Number(n) || 0).toFixed(2); }
-  function ms(ts) { return ts && typeof ts.toMillis === "function" ? ts.toMillis() : 0; }
-  function fmtDate(ts) { return ts && typeof ts.toDate === "function" ? ts.toDate().toLocaleString() : "just now"; }
-  function toLocalInput(millis) {
-    if (!millis) return "";
-    var d = new Date(millis - new Date(millis).getTimezoneOffset() * 60000);
-    return d.toISOString().slice(0, 16);
-  }
-  function UErr(msg) { this.name = "UErr"; this.message = msg; }
-  UErr.prototype = Object.create(Error.prototype);
+// 👇👇 Firebase Console > Project settings > Your apps se apni keys paste karein 👇👇
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+  authDomain: "dream-319e5.firebaseapp.com",
+  projectId: "dream-319e5",
+  storageBucket: "dream-319e5.firebasestorage.app",
+  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+// 👆👆 -------------------------------------------------------------- 👆👆
 
-  function logoHtml(px) {
-    return '<span class="logo-wrap" style="width:' + px + 'px;height:' + px + 'px"><img src="./logo.png" alt="Imaginary World" onerror="window.__logoFb(this)"></span>';
-  }
+const ADMIN_EMAIL = "healthguru046@gmail.com";
+const DAILY_LIMIT = 10;
+const FB_VERSION = "13.5.1";
+/* ================================================================= */
 
-  var toastTimer = null;
-  function toast(msg) {
-    var t = $("toast");
-    t.textContent = msg;
-    t.classList.remove("hidden");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 2800);
-  }
-  function showError(msg) {
-    $("errText").textContent = String(msg);
-    $("errBanner").classList.remove("hidden");
-    try { console.error("[Imaginary World]", msg); } catch (e) {}
-  }
-  function fmtErr(e) {
-    if (!e) return "Unknown error";
-    var code = e.code ? "[" + e.code + "] " : "";
-    return code + (e.message || String(e));
-  }
-  function handleErr(e) {
-    if (e instanceof UErr || (e && e.name === "UErr")) { toast(e.message); return; }
-    showError(fmtErr(e));
-    toast("Something went wrong — see the red banner.");
-  }
-  window.addEventListener("error", function (ev) {
-    showError("JS error: " + (ev.message || "unknown") + (ev.filename ? " (" + ev.filename.split("/").pop() + ":" + ev.lineno + ")" : ""));
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{} }
+};
+const ICON = {
+  send:'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+  sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>',
+  moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.500 4a7 7 0 0 0 10.5 10.500z"/></svg>',
+  copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>',
+  redo:'<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6M20 5v6h-6"/></svg>',
+  up:'<svg viewBox="0 0 24 24"><path d="M7 10v10H4V10zM7 10l4-7c2 0 3 1.500 2.500 4L13 9h5.500a2 2 0 0 1 2 2.400l-1.500 7a2 2 0 0 1-2 1.600H7"/></svg>',
+  down:'<svg viewBox="0 0 24 24"><path d="M17 14V4h3v10zM17 14l-4 7c-2 0-3-1.500-2.500-4L11 15H5.500a2 2 0 0 1-2-2.400L5 5.600A2 2 0 0 1 7 4h10"/></svg>',
+  speak:'<svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.500 8.500a5 5 0 0 1 0 7M18.500 6a9 9 0 0 1 0 12"/></svg>',
+  trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
+};
+
+let fb = null, user = null, chats = [], current = null, busy = false, skipReveal = false, cloudLoaded = 0;
+
+/* ---------- Helpers ---------- */
+let toastTimer;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3200);
+}
+const today = () => new Date().toLocaleDateString("en-CA");
+const isAdmin = () => !!user && user.emailVerified && user.email?.toLowerCase() === ADMIN_EMAIL;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); toast("Copy ho gaya ✅"); }
+  catch{ toast("Copy nahi ho paya, text ko long-press karein."); }
+}
+
+  /* ---------- Theme & UI ---------- */
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0b0b0e" : "#f7f7fb";
+  $("themeBtn").innerHTML = t === "dark" ? ICON.sun : ICON.moon;
+  store.set("dreamy_theme", t);
+}
+const toggleTheme = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+const wide = () => matchMedia("(min-width:900px)").matches;
+const closeDrawer = () => document.body.classList.remove("drawer");
+$("menuBtn").onclick = () => document.body.classList.toggle(wide() ? "collapsed" : "drawer");
+$("scrim").onclick = closeDrawer;
+$("themeBtn").onclick = $("themeBtn2").onclick = toggleTheme;
+$("settingsBtn").onclick = () => { closeDrawer(); $("settingsDlg").showModal(); };
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("mode").value = store.get("dreamy_mode", "smart");
+$("mode").onchange = e => store.set("dreamy_mode", e.target.value);
+
+/* ---------- Markdown (hamesha sanitize) ---------- */
+function renderMarkdown(el, text){
+  if (!window.marked || !window.DOMPurify){ el.style.whiteSpace = "pre-wrap"; el.textContent = text; return; }
+  el.style.whiteSpace = "";
+  el.innerHTML = DOMPurify.sanitize(marked.parse(text, { gfm:true, breaks:true }), { FORBID_TAGS:["style","form","input","button"], FORBID_ATTR:["style"] });
+  el.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
+  el.querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "table"; t.replaceWith(w); w.append(t); });
+  el.querySelectorAll("pre").forEach(pre => {
+    const code = pre.querySelector("code") || pre;
+    const lang = (code.className.match(/language-([\w+-]+)/) || [])[1] || "code";
+    const box = document.createElement("div"); box.className = "codebox";
+    const head = document.createElement("div"); head.className = "codehead";
+    const label = document.createElement("span"); label.textContent = lang;
+    const btn = document.createElement("button"); btn.textContent = "Copy";
+    const raw = code.textContent;
+    btn.onclick = async () => { await copyText(raw); btn.textContent = "Copied ✓"; setTimeout(() => btn.textContent = "Copy", 1500); };
+    head.append(label, btn); pre.replaceWith(box); box.append(head, pre);
+    if (window.hljs && !el.dataset.typing) hljs.highlightElement(code);
   });
-  window.addEventListener("unhandledrejection", function (ev) {
-    showError("Unhandled promise rejection: " + fmtErr(ev.reason));
-  });
+}
 
-  async function withBtn(btn, fn) {
-    if (btn && btn.dataset && btn.dataset.busy === "1") return;
-    var oldHtml = btn ? btn.innerHTML : "";
-    if (btn) {
-      btn.dataset.busy = "1"; btn.disabled = true;
-      btn.classList.add("opacity-60", "cursor-not-allowed");
-    }
-    try { await fn(); }
-    catch (e) { handleErr(e); }
-    finally {
-      if (btn && btn.isConnected) {
-        btn.dataset.busy = "0"; btn.disabled = false;
-        btn.classList.remove("opacity-60", "cursor-not-allowed");
-        if (btn.innerHTML !== oldHtml) btn.innerHTML = oldHtml;
+function reveal(el, text){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return Promise.resolve();
+  skipReveal = false; el.dataset.typing = "1";
+  const duration = Math.min(3500, Math.max(400, text.length * 8));
+  return new Promise(done => {
+    const start = performance.now(); let last = 0;
+    const step = now => {
+      const p = skipReveal || !el.isConnected ? 1 : Math.min(1, (now - start) / duration);
+      if (now - last > 50 || p === 1){
+        last = now;
+        const nearBottom = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 120;
+        renderMarkdown(el, text.slice(0, Math.ceil(text.length * p)));
+        if (nearBottom) scrollDown();
       }
-    }
-  }
-  function submitBtn(e) { return e && e.target ? e.target.querySelector('button[type="submit"]') : null; }
-  function needFB() { if (!FB) throw new UErr("Still connecting to Firebase… please try again in a moment."); }
-  function needUser() { needFB(); if (!S.user) { app.openAuth(); throw new UErr("Please sign in first."); } }
-  function needAdmin() { needUser(); if (!S.isAdmin) throw new UErr("Admin only."); }
-  function unsubAll(list) { while (list.length) { try { list.pop()(); } catch (e) {} } }
-  function snapErr(label) { return function (err) { showError("Firestore (" + label + "): " + fmtErr(err)); }; }
-
-  /* Task state: handles older tasks that are missing maxSlots / usedSlots / expiresAt */
-  function taskState(t) {
-    if (t.active === false) return "paused";
-    var exp = ms(t.expiresAt);
-    if (exp && exp <= Date.now()) return "expired";
-    var max = Number(t.maxSlots) || 0, used = Number(t.usedSlots) || 0;
-    if (max > 0 && used >= max) return "full";
-    return "active";
-  }
-  function slotText(t) {
-    var max = Number(t.maxSlots) || 0, used = Number(t.usedSlots) || 0;
-    return used + " / " + (max > 0 ? max : "Unlimited") + " completed";
-  }
-
-  /* ============ REFERRAL CAPTURE ============ */
-  try {
-    var refParam = new URLSearchParams(window.location.search).get("ref");
-    if (refParam && /^[A-Za-z0-9]{10,40}$/.test(refParam)) localStorage.setItem("tb_ref", refParam);
-  } catch (e) {}
-
-  /* ============ MODAL / DRAWER ============ */
-  function openModal(html) {
-    $("modalBox").innerHTML = html;
-    $("modalRoot").classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-  }
-  function closeModal() {
-    $("modalRoot").classList.add("hidden");
-    $("modalBox").innerHTML = "";
-    document.body.style.overflow = "";
-  }
-  function modalHead(title, sub) {
-    return '<div class="flex items-start justify-between gap-2 px-5 pt-4 pb-2 sticky top-0 bg-white border-b">' +
-      '<div><h3 class="font-bold text-lg leading-tight">' + esc(title) + '</h3>' + (sub ? '<div class="text-xs text-slate-500">' + esc(sub) + '</div>' : '') + '</div>' +
-      '<button type="button" onclick="app.closeModal()" class="w-8 h-8 shrink-0 rounded-full hover:bg-slate-100" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>';
-  }
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { closeModal(); app.closeHistory(); }
-  });
-
-  /* ============ RENDER ============ */
-  function pendingTotal() {
-    var legacy = S.profile ? Math.max(0, Number(S.profile.pendingBalance) || 0) : 0;
-    return r2(legacy + S.pend.proof + S.pend.micro);
-  }
-  function renderNav() {
-    $("balAvail").textContent = money(S.profile ? S.profile.availableBalance : 0);
-    $("balPend").textContent = money(S.user ? pendingTotal() : 0);
-    $("adminBtn").classList.toggle("hidden", !S.isAdmin);
-    var ab = $("authBtn");
-    if (S.user) {
-      ab.className = "btn btn-light";
-      ab.innerHTML = '<i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>';
-    } else {
-      ab.className = "btn btn-primary";
-      ab.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Sign In</span>';
-    }
-  }
-
-  function referralUrl() {
-    return window.location.origin + window.location.pathname + "?ref=" + encodeURIComponent(S.user ? S.user.uid : "");
-  }
-  function renderRef() {
-    var box = $("refBox");
-    var head = '<div class="flex items-center gap-2 mb-2"><span class="w-8 h-8 rounded-lg bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center"><i class="fa-solid fa-gift"></i></span>' +
-      '<div class="font-bold">Refer &amp; Earn <span class="text-fuchsia-600 text-sm">· दोस्तों को बुलाओ, कमाओ</span></div></div>';
-    if (!S.user) {
-      box.innerHTML = head + '<p class="text-sm text-slate-500">Sign in to get your personal referral link and invite friends.</p>' +
-        '<button type="button" onclick="app.openAuth()" class="btn btn-primary mt-2">Sign In</button>';
-      return;
-    }
-    box.innerHTML = head +
-      '<div class="flex flex-col sm:flex-row gap-2">' +
-      '<input readonly value="' + esc(referralUrl()) + '" class="field text-xs sm:text-sm" onclick="this.select()">' +
-      '<button type="button" onclick="app.copyRef()" class="btn btn-primary shrink-0"><i class="fa-regular fa-copy"></i> Copy</button></div>';
-  }
-
-  function allTasks(onlyAvailable) {
-    var out = [];
-    ["game", "finance", "photo"].forEach(function (k) {
-      S.tasks[KIND[k].key].forEach(function (t) {
-        if (onlyAvailable && taskState(t) !== "active") return;
-        var c = {}; for (var p in t) c[p] = t[p];
-        c.kind = k; out.push(c);
-      });
-    });
-    out.sort(function (a, b) { return ms(b.createdAt) - ms(a.createdAt); });
-    return out;
-  }
-  function findTask(kind, id) {
-    if (!KIND[kind]) return null;
-    var list = S.tasks[KIND[kind].key];
-    for (var i = 0; i < list.length; i++) if (list[i].id === id) { var c = {}; for (var p in list[i]) c[p] = list[i][p]; c.kind = kind; return c; }
-    return null;
-  }
-  function renderStats() {
-    var el = $("aiStats");
-    var hasPhoto = S.tasks.photo.some(function (t) { return taskState(t) === "active"; });
-    if (!hasPhoto) { el.classList.add("hidden"); return; }
-    var c = S.profile ? Number(S.profile.aiCompleted) || 0 : 0;
-    var k = S.profile ? Number(S.profile.aiCorrect) || 0 : 0;
-    var acc = c ? Math.round((k / c) * 100) : 0;
-    el.classList.remove("hidden");
-    el.innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 text-sky-700 px-2.5 py-1"><i class="fa-solid fa-image"></i> AI Photo Completed: <b>' + c + '</b></span>' +
-      '<span class="inline-flex items-center gap-1.5 rounded-lg bg-sky-50 text-sky-700 px-2.5 py-1"><i class="fa-solid fa-bullseye"></i> Accuracy: <b>' + acc + '%</b></span>';
-  }
-  function renderFeed() {
-    var q = S.search.trim().toLowerCase();
-    var list = allTasks(true).filter(function (t) {
-      if (!q) return true;
-      var hay = [t.title, t.desc, t.question, KIND[t.kind].label].join(" ").toLowerCase();
-      return hay.indexOf(q) !== -1;
-    });
-    $("totalTasks").textContent = String(list.length);
-    $("searchClear").classList.toggle("hidden", !S.search);
-    renderStats();
-    var feed = $("feed");
-    if (!list.length) {
-      feed.innerHTML = '<div class="col-span-full text-center text-slate-400 py-10"><i class="fa-regular fa-face-meh text-3xl mb-2"></i><div>' +
-        (q ? "No tasks match your search." : "No tasks available right now. Check back soon!") + '</div></div>';
-      return;
-    }
-    feed.innerHTML = list.map(cardHtml).join("");
-  }
-  function cardHtml(t) {
-    var meta = KIND[t.kind];
-    var img = safeUrl(t.img);
-    var media = img
-      ? '<img src="' + esc(img) + '" alt="" loading="lazy" referrerpolicy="no-referrer" class="w-full h-32 object-cover" onerror="this.style.display=\'none\'">'
-      : '<div class="h-32 flex items-center justify-center text-4xl text-white bg-gradient-to-br ' + meta.grad + '"><i class="' + meta.icon + '"></i></div>';
-    var desc = t.kind === "photo" ? t.question : t.desc;
-    var max = Number(t.maxSlots) || 0, used = Number(t.usedSlots) || 0;
-    var left = max > 0 ? '<span class="text-[11px] font-semibold rounded-full px-2 py-0.5 bg-amber-50 text-amber-700"><i class="fa-solid fa-hourglass-half"></i> ' + (max - used) + ' slot' + ((max - used) === 1 ? "" : "s") + ' left</span>' : "";
-    return '<div class="bg-white rounded-2xl border shadow-sm overflow-hidden flex flex-col">' + media +
-      '<div class="p-3 flex flex-col gap-2 flex-1">' +
-      '<div class="flex items-center justify-between gap-2"><div class="flex flex-wrap gap-1"><span class="text-[11px] font-semibold rounded-full px-2 py-0.5 ' + meta.badge + '">' + esc(meta.label) + '</span>' + left + '</div>' +
-      '<span class="font-bold text-emerald-600">' + money(t.reward) + '</span></div>' +
-      '<h3 class="font-semibold leading-snug">' + esc(t.title) + '</h3>' +
-      '<p class="text-sm text-slate-500 line-clamp-2">' + esc(desc || "") + '</p>' +
-      '<button type="button" onclick="app.openTask(\'' + t.kind + '\',\'' + safeId(t.id) + '\')" class="btn btn-primary mt-auto w-full">Start Task</button>' +
-      '</div></div>';
-  }
-
-  function txnAmt(t) {
-    var a = Number(t.amount) || 0;
-    if (t.bucket === "info") return { txt: money(Math.abs(a)), cls: "text-slate-500" };
-    if (t.bucket === "pending") return { txt: "+" + money(a), cls: "text-amber-600" };
-    return a < 0 ? { txt: "-" + money(Math.abs(a)), cls: "text-red-600" } : { txt: "+" + money(a), cls: "text-emerald-600" };
-  }
-  function renderHistory() {
-    var u = $("drawerUid");
-    if (S.user) {
-      u.innerHTML = '<div class="flex items-center justify-between gap-2"><div class="min-w-0"><span class="text-slate-500">Your UID (for support):</span> ' +
-        '<code class="text-[11px] break-all">' + esc(S.user.uid) + '</code></div>' +
-        '<button type="button" onclick="app.copyText(\'' + safeId(S.user.uid) + '\')" class="btn btn-light shrink-0" style="padding:.25rem .5rem" aria-label="Copy UID"><i class="fa-regular fa-copy"></i></button></div>';
-    } else { u.innerHTML = '<span class="text-slate-400">Sign in to see your UID.</span>'; }
-    var body = $("drawerBody");
-    if (!S.user) { body.innerHTML = '<div class="text-center text-slate-400 py-10">Sign in to see your history.</div>'; return; }
-    if (!S.txns.length) { body.innerHTML = '<div class="text-center text-slate-400 py-10">No transactions yet.</div>'; return; }
-    body.innerHTML = S.txns.map(function (t) {
-      var a = txnAmt(t);
-      return '<div class="rounded-xl border p-3 flex items-start justify-between gap-3">' +
-        '<div class="min-w-0"><div class="font-medium text-sm break-words">' + esc(t.title) + '</div>' +
-        '<div class="text-[11px] text-slate-400">' + esc(fmtDate(t.createdAt)) + '</div>' +
-        '<div class="text-[11px] uppercase tracking-wide text-slate-500 mt-0.5">' + esc(t.status || "") + '</div></div>' +
-        '<div class="font-bold whitespace-nowrap ' + a.cls + '">' + esc(a.txt) + '</div></div>';
-    }).join("");
-  }
-  
-var STATE_BADGE = {
-    active: '<span class="rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold px-2 py-0.5">Active</span>',
-    paused: '<span class="rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold px-2 py-0.5">Paused</span>',
-    full: '<span class="rounded-full bg-amber-50 text-amber-700 text-[11px] font-semibold px-2 py-0.5">Full</span>',
-    expired: '<span class="rounded-full bg-red-50 text-red-700 text-[11px] font-semibold px-2 py-0.5">Expired</span>'
-  };
-  function renderAdmin() {
-    if (!S.isAdmin) return;
-    var total = S.tasks.games.length + S.tasks.finance.length + S.tasks.photo.length;
-    $("kpiTasks").textContent = String(total);
-    $("kpiProofs").textContent = String(S.adm.proofs.length + S.adm.micro.length);
-    $("kpiWd").textContent = String(S.adm.wd.length);
-
-    var rows = [];
-    ["game", "finance", "photo"].forEach(function (k) {
-      S.tasks[KIND[k].key].forEach(function (t) { rows.push({ k: k, t: t }); });
-    });
-    rows.sort(function (a, b) { return ms(b.t.createdAt) - ms(a.t.createdAt); });
-    $("admTaskList").innerHTML = rows.length ? rows.map(function (r) {
-      var t = r.t, st = taskState(t), id = safeId(t.id);
-      var exp = ms(t.expiresAt);
-      var paused = t.active === false;
-      return '<div class="rounded-xl border p-3 space-y-2">' +
-        '<div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="text-sm font-semibold break-words">' + esc(t.title) + '</div>' +
-        '<div class="text-[11px] text-slate-500">' + esc(KIND[r.k].label) + ' · ' + money(t.reward) + '</div></div>' + STATE_BADGE[st] + '</div>' +
-        '<div class="text-xs text-slate-600"><b>' + esc(slotText(t)) + '</b>' + (exp ? ' · Expires: ' + esc(new Date(exp).toLocaleString()) : ' · No expiry') + '</div>' +
-        '<div class="flex flex-wrap gap-2">' +
-        '<button type="button" onclick="app.toggleTask(\'' + r.k + '\',\'' + id + '\',this)" class="btn btn-light"><i class="fa-solid ' + (paused ? "fa-play" : "fa-pause") + '"></i> ' + (paused ? "Resume" : "Pause") + '</button>' +
-        '<button type="button" onclick="app.editLimit(\'' + r.k + '\',\'' + id + '\')" class="btn btn-light"><i class="fa-solid fa-sliders"></i> Edit Limit</button>' +
-        '<button type="button" onclick="app.delTask(\'' + r.k + '\',\'' + id + '\',this)" class="btn btn-red"><i class="fa-solid fa-trash"></i> Delete</button></div></div>';
-    }).join("") : '<div class="text-sm text-slate-400">No tasks yet.</div>';
-
-    var items = [];
-    S.adm.proofs.forEach(function (p) { items.push({ type: "proof", d: p }); });
-    S.adm.micro.forEach(function (p) { items.push({ type: "micro", d: p }); });
-    items.sort(function (a, b) { return ms(a.d.createdAt) - ms(b.d.createdAt); });
-    $("admProofList").innerHTML = items.length ? items.map(function (it) {
-      var d = it.d, isP = it.type === "proof";
-      var link = isP && safeUrl(d.proofUrl) ? '<a class="text-violet-600 underline text-xs" target="_blank" rel="noopener noreferrer" href="' + esc(safeUrl(d.proofUrl)) + '">View proof</a>' : "";
-      var detail = isP
-        ? '<div class="text-xs text-slate-600 break-words">Note: ' + esc(d.proofNote) + '</div>' + link
-        : '<div class="text-xs text-slate-600">Selected: <b>' + esc(d.selectedAnswer) + '</b>' + (d.expectedAnswer ? ' · Expected: <b>' + esc(d.expectedAnswer) + '</b>' : '') + '</div>';
-      var id = safeId(d.id);
-      return '<div class="rounded-xl border p-3 space-y-1">' +
-        '<div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="font-medium text-sm">' + esc(isP ? d.offerTitle : d.taskTitle) + '</div>' +
-        '<div class="text-[11px] text-slate-500">' + esc(d.userEmail) + ' · ' + esc(isP ? (KIND[d.offerType] ? KIND[d.offerType].label : d.offerType) : "AI Photo") + ' · ' + esc(fmtDate(d.createdAt)) + '</div></div>' +
-        '<div class="font-bold text-emerald-600">' + money(d.reward) + '</div></div>' + detail +
-        '<div class="flex gap-2 pt-1"><button type="button" onclick="app.review(\'' + it.type + '\',\'approve\',\'' + id + '\',this)" class="btn btn-green"><i class="fa-solid fa-check"></i> Approve</button>' +
-        '<button type="button" onclick="app.review(\'' + it.type + '\',\'reject\',\'' + id + '\',this)" class="btn btn-red"><i class="fa-solid fa-xmark"></i> Reject</button></div></div>';
-    }).join("") : '<div class="text-sm text-slate-400">No pending proofs.</div>';
-
-    $("admWdList").innerHTML = S.adm.wd.length ? S.adm.wd.map(function (w) {
-      var id = safeId(w.id);
-      return '<div class="rounded-xl border p-3 space-y-1">' +
-        '<div class="flex items-start justify-between gap-2"><div class="min-w-0"><div class="font-medium text-sm break-all">' + esc(w.upiId) + '</div>' +
-        '<div class="text-[11px] text-slate-500">' + esc(w.userEmail) + ' · ' + esc(fmtDate(w.createdAt)) + '</div></div>' +
-        '<div class="font-bold text-emerald-600">' + money(w.amount) + '</div></div>' +
-        '<div class="flex gap-2 pt-1"><button type="button" onclick="app.wd(\'paid\',\'' + id + '\',this)" class="btn btn-green"><i class="fa-solid fa-check"></i> Mark Paid</button>' +
-        '<button type="button" onclick="app.wd(\'reject\',\'' + id + '\',this)" class="btn btn-red"><i class="fa-solid fa-rotate-left"></i> Reject &amp; Refund</button></div></div>';
-    }).join("") : '<div class="text-sm text-slate-400">No pending withdrawals.</div>';
-  }
-
-  function renderAll() { renderNav(); renderRef(); renderFeed(); renderHistory(); renderAdmin(); }
-
-  /* ============ CLIPBOARD ============ */
-  function copyText(text) {
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
-      toast(ok ? "Copied!" : "Copy failed — long-press to copy manually.");
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast("Copied!"); }, fallback);
-    } else { fallback(); }
-  }
-
-  /* ============ AUTH ============ */
-  function authMsg(e) {
-    var m = {
-      "auth/unauthorized-domain": "This domain is not authorized for sign-in. Add healthguru046-bot.github.io under Firebase Console → Authentication → Settings → Authorized domains.",
-      "auth/operation-not-allowed": "This sign-in method is not enabled. Enable it in Firebase Console → Authentication → Sign-in method.",
-      "auth/popup-blocked": "The sign-in pop-up was blocked. Please allow pop-ups for this site, or use Email/Password on mobile.",
-      "auth/popup-closed-by-user": "The sign-in window was closed before finishing. Please try again.",
-      "auth/cancelled-popup-request": "Another sign-in pop-up is already open. Please finish or close it.",
-      "auth/invalid-credential": "Incorrect email or password.",
-      "auth/email-already-in-use": "This email is already registered. Try signing in instead.",
-      "auth/weak-password": "Password is too weak — use at least 6 characters.",
-      "auth/invalid-email": "Please enter a valid email address.",
-      "auth/user-not-found": "No account found for this email.",
-      "auth/too-many-requests": "Too many attempts. Please wait a bit and try again.",
-      "auth/network-request-failed": "Network error. Check your connection and try again."
+      if (p < 1) requestAnimationFrame(step); else { delete el.dataset.typing; done(); }
     };
-    var c = e && e.code ? e.code : "";
-    return m[c] || (e && e.message) || "Something went wrong.";
-  }
-  function authErr(msg, ok) {
-    var el = $("authErr");
-    if (!el) return;
-    el.textContent = msg;
-    el.className = "text-sm rounded-lg px-3 py-2 " + (ok ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700");
-    el.classList.toggle("hidden", !msg);
-  }
-  function renderAuthModal() {
-    var up = S.authTab === "signup";
-    openModal(modalHead("Welcome to Imaginary World", "Earn daily") +
-      '<div class="p-5 space-y-3">' +
-      '<div class="flex justify-center">' + logoHtml(72) + '</div>' +
-      '<div class="flex gap-2"><button type="button" onclick="app.setAuthTab(\'signin\')" class="btn flex-1 ' + (!up ? "tab-on" : "tab-off") + '">Sign In</button>' +
-      '<button type="button" onclick="app.setAuthTab(\'signup\')" class="btn flex-1 ' + (up ? "tab-on" : "tab-off") + '">Create Account</button></div>' +
-      '<div id="authErr" class="hidden"></div>' +
-      '<form id="authForm" onsubmit="app.submitAuth(event)" class="space-y-2">' +
-      (up ? '<input id="authName" class="field" placeholder="Your name" maxlength="60" autocomplete="name">' : '') +
-      '<input id="authEmail" type="email" class="field" placeholder="Email" required autocomplete="email">' +
-      '<input id="authPass" type="password" class="field" placeholder="Password" required minlength="6" autocomplete="' + (up ? "new-password" : "current-password") + '">' +
-      '<button type="submit" class="btn btn-primary w-full">' + (up ? "Create Account" : "Sign In") + '</button></form>' +
-      (!up ? '<button type="button" onclick="app.forgot(this)" class="text-xs text-violet-600 underline">Forgot password?</button>' : '') +
-      '<div class="flex items-center gap-2 text-xs text-slate-400"><div class="flex-1 h-px bg-slate-200"></div>or<div class="flex-1 h-px bg-slate-200"></div></div>' +
-      '<button type="button" onclick="app.google(this)" class="btn btn-light w-full border"><i class="fa-brands fa-google text-red-500"></i> Continue with Google</button>' +
-      '</div>');
-  }
+    requestAnimationFrame(step);
+  });
+}
 
-  /* Creates users/{uid} ONLY if it does not exist — existing balances are never touched */
-  async function ensureProfile(user) {
-    var ref = FB.F.doc(FB.db, "users", user.uid);
-    await FB.F.runTransaction(FB.db, async function (tx) {
-      var snap = await tx.get(ref);
-      if (snap.exists()) return;
-      var refBy = null;
-      try { var r = localStorage.getItem("tb_ref"); if (r && r !== user.uid) refBy = r; } catch (e) {}
-      var email = user.email || "";
-      tx.set(ref, {
-        uid: user.uid, email: email,
-        displayName: user.displayName || S.signupName || email.split("@")[0] || "User",
-        availableBalance: 0, pendingBalance: 0, aiCompleted: 0, aiCorrect: 0,
-        referredBy: refBy, createdAt: FB.F.serverTimestamp()
-      });
+/* ---------- Render ---------- */
+const scroller = $("scroller");
+const scrollDown = () => scroller.scrollTop = scroller.scrollHeight;
+scroller.addEventListener("click", () => skipReveal = true);
+
+function actionButton(name, label, fn){
+  const b = document.createElement("button");
+  b.innerHTML = ICON[name]; b.title = label; b.setAttribute("aria-label", label); b.onclick = () => fn(b);
+  return b;
+}
+function messageEl(m, index){
+  const div = document.createElement("div");
+  div.className = "msg " + (m.role === "user" ? "user" : "ai");
+  if (m.role === "user"){
+    const b = document.createElement("div"); b.className = "bubble"; b.textContent = m.text; div.append(b); return div;
+  }
+  const who = document.createElement("div"); who.className = "who";
+  who.innerHTML = '<span class="grad-text">✦ Dreamy</span>';
+  if (m.cached){ const t = document.createElement("span"); t.className = "tag"; t.textContent = "⚡ cache se"; who.append(t); }
+  const body = document.createElement("div"); body.className = "md"; renderMarkdown(body, m.text);
+  const bar = document.createElement("div"); bar.className = "actions";
+  const chat = current;
+  const rate = value => btn => {
+    m.rating = m.rating === value ? null : value;
+    bar.querySelectorAll("[data-r]").forEach(x => x.classList.toggle("on", x.dataset.r === m.rating));
+    saveChat(chat);
+  };
+  const like = actionButton("up", "Like", rate("like")), dislike = actionButton("down", "Dislike", rate("dislike"));
+  like.dataset.r = "like"; dislike.dataset.r = "dislike";
+  if (m.rating) (m.rating === "like" ? like : dislike).classList.add("on");
+  bar.append(actionButton("copy", "Copy", () => copyText(m.text)));
+  if (index === chat.messages.length - 1) bar.append(actionButton("redo", "Regenerate", regenerate));
+  bar.append(like, dislike, actionButton("speak", "Read aloud", btn => speak(m.text, btn)));
+  div.append(who, body, bar);
+  return div;
+}
+function renderChat(){
+  stopSpeaking();
+  const box = $("messages"); box.textContent = "";
+  const msgs = current?.messages || [];
+  $("welcome").hidden = msgs.length > 0;
+  box.hidden = !msgs.length;
+  msgs.forEach((m, i) => box.append(messageEl(m, i)));
+  if (busy && current === pendingChat) box.append(typingEl());
+  scrollDown();
+}
+function typingEl(){
+  const d = document.createElement("div"); d.className = "msg dots"; d.id = "typing";
+  d.innerHTML = "<i></i><i></i><i></i>"; return d;
+}
+function renderList(){
+  const list = $("chatList"); list.textContent = "";
+  const sorted = [...chats].sort((a, b) => b.updatedAt - a.updatedAt);
+  const isToday = c => new Date(c.updatedAt).toDateString() === new Date().toDateString();
+  [["Today", sorted.filter(isToday)], ["Previous", sorted.filter(c => !isToday(c))]].forEach(([title, items]) => {
+    if (!items.length) return;
+    const h = document.createElement("div"); h.className = "group"; h.textContent = title; list.append(h);
+    items.forEach(c => {
+      const row = document.createElement("div"); row.className = "chat-row" + (c.id === current?.id ? " active" : "");
+      const open = document.createElement("button"); open.className = "open"; open.textContent = c.title;
+      open.onclick = () => { current = c; renderList(); renderChat(); closeDrawer(); };
+      const del = document.createElement("button"); del.className = "del"; del.innerHTML = ICON.trash; del.setAttribute("aria-label", "Chat delete karein");
+      del.onclick = () => { if (confirm("Ye chat delete karein?")) deleteChat(c); };
+      row.append(open, del); list.append(row);
     });
-  }
+  });
+}
+function newChat(){ current = null; renderList(); renderChat(); closeDrawer(); }
+$("newChat").onclick = newChat;
 
-  function sumReward(snap) {
-    var t = 0;
-    snap.forEach(function (d) { t += Number(d.data().reward) || 0; });
-    return r2(t);
+/* ---------- Chat storage ---------- */
+const guestKey = "dreamy_chats_guest";
+const chatRef = id => fb.fs.doc(fb.db, "users", user.uid, "chats", id);
+async function loadChats(){
+  const ticket = ++cloudLoaded;
+  let list = [];
+  if (user){
+    try{
+      const { collection, query, orderBy, limit, getDocs } = fb.fs;
+      const snap = await getDocs(query(collection(fb.db, "users", user.uid, "chats"), orderBy("updatedAt", "desc"), limit(50)));
+      list = snap.docs.map(d => ({ ...d.data(), id:d.id }));
+    }catch(e){ console.warn(e); toast("Cloud history load nahi hui. Firestore rules check karein."); }
+  } else list = store.get(guestKey, []);
+  if (ticket !== cloudLoaded) return;
+  chats = list; current = null; renderList(); renderChat();
+}
+async function saveChat(chat){
+  if (!chats.includes(chat)) return;
+  if (chat.messages.length > 60) chat.messages = chat.messages.slice(-60);
+  if (!user){ store.set(guestKey, [...chats].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 30)); return; }
+  try{ await fb.fs.setDoc(chatRef(chat.id), { title:chat.title, updatedAt:chat.updatedAt, messages:chat.messages }); }
+  catch(e){ console.warn(e); toast("Chat cloud me save nahi ho payi."); }
+}
+async function deleteChat(chat){
+  if (user){
+    try{ await fb.fs.deleteDoc(chatRef(chat.id)); }
+    catch(e){ console.warn(e); toast("Delete nahi ho paya."); return; }
   }
-  function subscribeUser(user) {
-    var F = FB.F, db = FB.db;
-    subs.user.push(F.onSnapshot(F.doc(db, "users", user.uid), function (snap) {
-      S.profile = snap.exists() ? snap.data() : null;
-      renderNav(); renderStats();
-    }, snapErr("profile")));
-    subs.user.push(F.onSnapshot(F.query(F.collection(db, "transactions"), F.where("uid", "==", user.uid)), function (snap) {
-      var arr = [];
-      snap.forEach(function (d) { var x = d.data(); x.id = d.id; arr.push(x); });
-      arr.sort(function (a, b) { return ms(b.createdAt) - ms(a.createdAt); });
-      S.txns = arr; renderHistory();
-    }, snapErr("transactions")));
-    /* Live Pending balance = sum of the user's pending submissions */
-    subs.user.push(F.onSnapshot(F.query(F.collection(db, "proof_submissions"), F.where("uid", "==", user.uid), F.where("status", "==", "pending")), function (snap) {
-      S.pend.proof = sumReward(snap); renderNav();
-    }, snapErr("pending proofs")));
-    subs.user.push(F.onSnapshot(F.query(F.collection(db, "microtask_submissions"), F.where("uid", "==", user.uid), F.where("status", "==", "pending")), function (snap) {
-      S.pend.micro = sumReward(snap); renderNav();
-    }, snapErr("pending photo tasks")));
+  chats = chats.filter(c => c !== chat);
+  if (!user) store.set(guestKey, chats);
+  if (current === chat) current = null;
+  renderList(); renderChat();
+}
+$("clearBtn").onclick = async () => {
+  if (!confirm("Saari chat history hamesha ke liye delete karein?")) return;
+  for (const c of [...chats]) await deleteChat(c);
+  $("settingsDlg").close(); toast("History saaf ho gayi.");
+};
+
+/* ---------- Daily limit ---------- */
+const usageKey = () => "dreamy_usage_" + (user?.uid || "guest");
+function localUsage(){ const u = store.get(usageKey(), {}); return u.day === today() ? u.count : 0; }
+async function getUsage(){
+  if (user && fb){
+    try{ const s = await fb.fs.getDoc(fb.fs.doc(fb.db, "users", user.uid, "usage", today())); return s.data()?.count || 0; }
+    catch(e){ console.warn(e); }
   }
-  function subscribeAdmin() {
-    var F = FB.F, db = FB.db;
-    function sub(col, key, label) {
-      subs.admin.push(F.onSnapshot(F.query(F.collection(db, col), F.where("status", "==", "pending")), function (snap) {
-        var arr = [];
-        snap.forEach(function (d) { var x = d.data(); x.id = d.id; arr.push(x); });
-        S.adm[key] = arr; renderAdmin();
-      }, snapErr(label)));
+  return localUsage();
+}
+async function recordUsage(){
+  if (!isAdmin()) store.set(usageKey(), { day:today(), count:localUsage() + 1 });
+  if (!user || !fb) return;
+  const { doc, setDoc, runTransaction, increment } = fb.fs;
+  try{
+    if (!isAdmin()){
+      const ref = doc(fb.db, "users", user.uid, "usage", today());
+      await runTransaction(fb.db, async tx => { const s = await tx.get(ref); tx.set(ref, { count:(s.data()?.count || 0) + 1 }); });
     }
-    sub("proof_submissions", "proofs", "proofs");
-    sub("microtask_submissions", "micro", "photo submissions");
-    sub("withdrawals", "wd", "withdrawals");
-  }
+    await setDoc(doc(fb.db, "stats", today()), { count:increment(1) }, { merge:true });
+  }catch(e){ console.warn(e); }
+}
+async function updateQuota(){
+  $("quota").textContent = isAdmin() ? "∞ Admin" : `${Math.max(0, DAILY_LIMIT - await getUsage())}/${DAILY_LIMIT} bache`;
+}
 
-  async function onAuth(user) {
-    unsubAll(subs.user); unsubAll(subs.admin);
-    S.user = user; S.profile = null; S.txns = [];
-    S.pend = { proof: 0, micro: 0 };
-    S.adm = { proofs: [], micro: [], wd: [] };
-    S.isAdmin = !!(user && user.uid === ADMIN_UID);
-    if (!S.isAdmin) { S.adminOpen = false; $("adminPanel").classList.add("hidden"); }
-    if (user) {
-      try { await ensureProfile(user); } catch (e) { showError("Could not create your profile: " + fmtErr(e)); }
-      subscribeUser(user);
-      if (S.isAdmin) subscribeAdmin();
-      if (!$("modalRoot").classList.contains("hidden") && $("authForm")) closeModal();
+/* ---------- Shared Q&A cache ---------- */
+const PERSONAL = /@|\d{6,}|password|otp|\b(my|mine|i am|i'm|mera|meri|mere|mujhe|main)\b|मेरा|मेरी|मेरे|मुझे/i;
+const TIMELY = /\b(today|now|latest|current|news|price|score|weather|aaj|abhi|kal)\b|आज|अभी/i;
+const cacheable = q => q.length <= 500 && !PERSONAL.test(q) && !TIMELY.test(q);
+async function cacheId(q, mode){
+  const norm = q.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").replace(/[?!.।\s]+$/g, "").trim();
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(mode + "|" + norm));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function readCache(id){
+  if (!fb) return null;
+  try{ const s = await fb.fs.getDoc(fb.fs.doc(fb.db, "qa_cache", id)); return s.data()?.answer || null; }
+  catch{ return null; }
+}
+async function writeCache(id, question, answer, mode){
+  if (!fb || !user || answer.length > 20000) return;
+  try{ await fb.fs.setDoc(fb.fs.doc(fb.db, "qa_cache", id), { question, answer, mode, uid:user.uid, createdAt:fb.fs.serverTimestamp() }); }
+  catch{ /* pehle se cached ho to rules update rok deti hain */ }
+}
+
+/* ---------- AI call ---------- */
+class Friendly extends Error {}
+async function callWorker(prompt, history, mode){
+  if (!/^https:\/\//.test(WORKER_URL)) throw new Friendly("⚙️ Abhi Worker URL set nahi hai. `index.html` me `WORKER_URL` me apna Cloudflare Worker link daalein.");
+  if (!navigator.onLine) throw new Friendly("📡 Aap offline lag rahe hain. Internet check karke Regenerate dabayein.");
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 60000);
+  try{
+    const res = await fetch(WORKER_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ prompt, history, mode }), signal:ctrl.signal });
+    if (res.status === 429) throw new Friendly("⏳ Abhi bahut requests aa rahi hain. Thodi der (1-2 minute) baad dobara try karein.");
+    const data = await res.json().catch(() => null);
+    if (!res.ok || typeof data?.reply !== "string" || !data.reply.trim()) throw new Friendly("😕 Server se sahi jawab nahi mila. Thodi der me phir try karein.");
+    return data.reply;
+  }catch(e){
+    if (e instanceof Friendly) throw e;
+    throw new Friendly(e.name === "AbortError" ? "⌛ Jawab aane me bahut time lag gaya. Dobara try karein." : "📡 Connection me dikkat hai. Internet check karke dobara try karein.");
+  }finally{ clearTimeout(timer); }
+}
+
+let pendingChat = null;
+function setBusy(v){
+  busy = v;
+  $("send").innerHTML = v ? '<span class="spin"></span>' : ICON.send;
+  $("send").disabled = v || !$("input").value.trim();
+}
+
+async function respond(chat, { fresh = false } = {}){
+  setBusy(true); pendingChat = chat; stopSpeaking(); renderChat();
+  const owner = user?.uid;
+  const msgs = chat.messages;
+  const prompt = msgs[msgs.length - 1].text;
+  const history = msgs.slice(0, -1).filter(m => !m.error).slice(-10).map(m => ({ role:m.role, text:m.text.slice(0, 4000) }));
+  const mode = $("mode").value;
+  let reply;
+  try{
+    // Cache sirf pehle, general sawal ke liye (follow-up ka matlab context par depend karta hai)
+    const id = !history.length && cacheable(prompt) && crypto.subtle ? await cacheId(prompt, mode) : null;
+    const hit = id && !fresh ? await readCache(id) : null;
+    if (hit) reply = { role:"model", text:hit, cached:true };
+    else if (!isAdmin() && await getUsage() >= DAILY_LIMIT){
+      reply = { role:"model", error:true, text:`🌙 Aaj ke ${DAILY_LIMIT} AI sawal poore ho gaye. Kal phir milte hain!${user ? "" : " Sign in karke apni history bhi save kar sakte hain."}` };
+    } else {
+      const text = await callWorker(prompt, history, mode);
+      reply = { role:"model", text };
+      await recordUsage();
+      if (id) writeCache(id, prompt, text, mode);
     }
-    renderAll();
+  }catch(e){
+    console.warn(e);
+    reply = { role:"model", error:true, text:e instanceof Friendly ? e.message : "😕 Kuch gadbad ho gayi. Dobara try karein." };
   }
-
-  /* ============ FIREBASE LOAD ============ */
-  async function initFirebase() {
-    try {
-      var mods = await Promise.all([
-        import(FB_BASE + "firebase-app.js"),
-        import(FB_BASE + "firebase-auth.js"),
-        import(FB_BASE + "firebase-firestore.js")
-      ]);
-      var app0 = mods[0].initializeApp(firebaseConfig);
-      FB = { A: mods[1], F: mods[2], auth: mods[1].getAuth(app0), db: mods[2].getFirestore(app0) };
-
-      ["game", "finance", "photo"].forEach(function (k) {
-        var meta = KIND[k];
-        subs.global.push(FB.F.onSnapshot(FB.F.collection(FB.db, meta.col), function (snap) {
-          var arr = [];
-          snap.forEach(function (d) { var x = d.data(); x.id = d.id; arr.push(x); });
-          S.tasks[meta.key] = arr;
-          renderFeed(); renderAdmin();
-        }, snapErr(meta.col)));
-      });
-
-      FB.A.onAuthStateChanged(FB.auth, function (u) {
-        onAuth(u).catch(function (e) { showError("Auth state error: " + fmtErr(e)); });
-      }, function (e) { showError("Auth error: " + fmtErr(e)); });
-    } catch (e) {
-      showError("Firebase failed to load: " + fmtErr(e) + " — buttons still work, but sign-in and data need Firebase. Check your connection / ad-blocker and reload.");
+  // Beech me account badal gaya ya chat delete ho gayi to jawab chhod do
+  pendingChat = null; // typing dots hata do
+  if (owner === user?.uid && chats.includes(chat)){
+    chat.messages.push(reply); chat.updatedAt = Date.now();
+    saveChat(chat); renderList();
+    if (current === chat){
+      renderChat();
+      const body = $("messages").lastElementChild?.querySelector(".md");
+      if (body){ await reveal(body, reply.text); if (current === chat) renderChat(); }
     }
   }
+  setBusy(false); $("typing")?.remove(); updateQuota();
+}
 
-  /* ============ INFO MODALS ============ */
-  var INFO = {
-    privacy: {
-      title: "Privacy Policy",
-      html: '<p>Imaginary World collects only what is needed to run the service: your email, display name, task submissions, withdrawal requests and balance history.</p>' +
-        '<p>Authentication and data storage are provided by Google Firebase. We do not sell your personal information. Proof links and notes you submit are visible only to you and the site administrator for verification.</p>' +
-        '<p>You can ask us to delete your account and data at any time by contacting us.</p>'
-    },
-    terms: {
-      title: "Terms",
-      html: '<p>By using Imaginary World you agree to complete tasks honestly. One submission is allowed per task per user.</p>' +
-        '<p>Rewards are credited only after a submission is verified. Fake, duplicate or fraudulent submissions will be rejected and the account may be suspended.</p>' +
-        '<p>Tasks may be paused, closed or expire at any time, including when the completion limit is reached. Withdrawals are paid by UPI after review; the minimum withdrawal is ₹' + MIN_WITHDRAW + '.</p>'
-    },
-    contact: {
-      title: "Contact",
-      html: '<p>Questions, support or data requests? Email us:</p>' +
-        '<p><a class="text-violet-600 underline font-medium" href="mailto:healthguru046@gmail.com">healthguru046@gmail.com</a></p>' +
-        '<p class="text-slate-500">Please include your UID (found in History) so we can help faster.</p>'
-    }
-  };
-
-  /* ============ APP HANDLERS (attached immediately) ============ */
-  var app = {
-    dismissError: function () { $("errBanner").classList.add("hidden"); },
-    closeModal: closeModal,
-    copyText: function (t) { copyText(t); },
-    copyRef: function () { if (!S.user) { app.openAuth(); return; } copyText(referralUrl()); },
-    openInfo: function (k) {
-      var i = INFO[k]; if (!i) return;
-      openModal(modalHead(i.title, "Imaginary World") +
-        '<div class="p-5 space-y-3 text-sm text-slate-700">' + i.html + '<div class="text-xs text-slate-400 pt-2">© 2026 Imaginary World</div></div>');
-    },
-
-    /* --- auth --- */
-    openAuth: function () { S.authTab = "signin"; renderAuthModal(); },
-    setAuthTab: function (t) { S.authTab = t; renderAuthModal(); },
-    authBtn: function () { if (S.user) app.logout(); else app.openAuth(); },
-    submitAuth: function (e) {
-      e.preventDefault();
-      withBtn(submitBtn(e), async function () {
-        needFB();
-        var email = $("authEmail").value.trim();
-        var pass = $("authPass").value;
-        authErr("");
-        try {
-          if (S.authTab === "signup") {
-            var nm = $("authName") ? $("authName").value.trim() : "";
-            S.signupName = nm;
-            var cred = await FB.A.createUserWithEmailAndPassword(FB.auth, email, pass);
-            if (nm) { try { await FB.A.updateProfile(cred.user, { displayName: nm }); } catch (x) {} }
-            try { await FB.A.sendEmailVerification(cred.user); } catch (x) {}
-            toast("Account created! Verification email sent.");
-          } else {
-            await FB.A.signInWithEmailAndPassword(FB.auth, email, pass);
-          }
-        } catch (err) { authErr(authMsg(err)); }
-      });
-    },
-    google: function (btn) {
-      withBtn(btn, async function () {
-        needFB();
-        authErr("");
-        try { await FB.A.signInWithPopup(FB.auth, new FB.A.GoogleAuthProvider()); }
-        catch (err) { authErr(authMsg(err)); }
-      });
-    },
-    forgot: function (btn) {
-      withBtn(btn, async function () {
-        needFB();
-        var email = $("authEmail") ? $("authEmail").value.trim() : "";
-        if (!email) { authErr("Enter your email above first, then tap Forgot password."); return; }
-        try { await FB.A.sendPasswordResetEmail(FB.auth, email); authErr("Password reset email sent. Check your inbox (and spam).", true); }
-        catch (err) { authErr(authMsg(err)); }
-      });
-    },
-    logout: function () {
-      if (!FB) return;
-      FB.A.signOut(FB.auth).then(function () { toast("Logged out."); }, handleErr);
-    },
-
-    /* --- search --- */
-    search: function (v) { S.search = String(v || ""); renderFeed(); },
-    clearSearch: function () { S.search = ""; $("searchInput").value = ""; renderFeed(); },
-
-    /* --- history --- */
-    openHistory: function () {
-      renderHistory();
-      var root = $("drawerRoot"), panel = $("drawerPanel");
-      root.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-      requestAnimationFrame(function () { requestAnimationFrame(function () { panel.classList.remove("translate-x-full"); }); });
-    },
-    closeHistory: function () {
-      var root = $("drawerRoot");
-      if (root.classList.contains("hidden")) return;
-      $("drawerPanel").classList.add("translate-x-full");
-      document.body.style.overflow = "";
-      setTimeout(function () { root.classList.add("hidden"); }, 300);
-    },
-
-    /* --- withdraw --- */
-    openWithdraw: function () {
-      if (!S.user) { app.openAuth(); toast("Please sign in first."); return; }
-      var bal = S.profile ? S.profile.availableBalance : 0;
-      openModal(modalHead("Withdraw to UPI", "Minimum ₹" + MIN_WITHDRAW) +
-        '<form onsubmit="app.submitWithdraw(event)" class="p-5 space-y-3">' +
-        '<div class="rounded-xl bg-emerald-50 text-emerald-700 px-3 py-2 text-sm">Available balance: <b>' + money(bal) + '</b></div>' +
-        '<input id="wdAmount" type="number" step="0.01" min="' + MIN_WITHDRAW + '" class="field" placeholder="Amount (₹)" required>' +
-        '<input id="wdUpi" class="field" placeholder="UPI ID (e.g. name@bank)" required maxlength="80" autocomplete="off">' +
-        '<button type="submit" class="btn btn-green w-full">Request Withdrawal</button></form>');
-    },
-    submitWithdraw: function (e) {
-      e.preventDefault();
-      withBtn(submitBtn(e), async function () {
-        needUser();
-        var amt = r2($("wdAmount").value);
-        var upi = $("wdUpi").value.trim();
-        if (!(amt >= MIN_WITHDRAW)) throw new UErr("Minimum withdrawal is ₹" + MIN_WITHDRAW + ".");
-        if (upi.indexOf("@") < 1 || upi.length < 5 || /\s/.test(upi)) throw new UErr("Enter a valid UPI ID (must contain @).");
-        var F = FB.F, db = FB.db, user = S.user;
-        var uref = F.doc(db, "users", user.uid);
-        var wref = F.doc(F.collection(db, "withdrawals"));
-        var tref = F.doc(F.collection(db, "transactions"));
-        await F.runTransaction(db, async function (tx) {
-          var us = await tx.get(uref);
-          if (!us.exists()) throw new UErr("Profile not found.");
-          var bal = Number(us.data().availableBalance) || 0;
-          if (bal < amt) throw new UErr("Insufficient available balance.");
-          tx.update(uref, { availableBalance: r2(bal - amt) });
-          tx.set(wref, { uid: user.uid, userEmail: user.email || "", amount: amt, upiId: upi, status: "pending", createdAt: F.serverTimestamp() });
-          tx.set(tref, { uid: user.uid, title: "Withdrawal to " + upi, amount: -amt, bucket: "available", status: "pending", createdAt: F.serverTimestamp() });
-        });
-        closeModal();
-        toast("Withdrawal requested!");
-      });
-    },
-
-    /* --- tasks (user) --- */
-    openTask: function (kind, id) {
-      var t = findTask(kind, id);
-      if (!t) { toast("Task not found."); return; }
-      if (!S.user) { app.openAuth(); toast("Please sign in to start tasks."); return; }
-      var st = taskState(t);
-      if (st !== "active") { toast(st === "full" ? "This task is full." : st === "expired" ? "This task has expired." : "This task is paused."); return; }
-      if (kind === "photo") openPhoto(t); else openOffer(t);
-    },
-    submitProof: function (e, kind, id) {
-      e.preventDefault();
-      withBtn(submitBtn(e), async function () {
-        needUser();
-        if (kind !== "game" && kind !== "finance") throw new UErr("Task not found.");
-        var note = $("proofNote").value.trim();
-        var pu = $("proofUrl").value.trim();
-        if (note.length < 3) throw new UErr("Please enter your registered mobile number or email.");
-        if (pu && !safeUrl(pu)) throw new UErr("Screenshot link must start with http:// or https://");
-        var F = FB.F, db = FB.db, user = S.user;
-        var sid = id + "_" + user.uid;                       /* deterministic: blocks duplicates */
-        var tref = F.doc(db, KIND[kind].col, id);
-        var sref = F.doc(db, "proof_submissions", sid);
-        var lref = F.doc(F.collection(db, "transactions"));
-        /* legacy duplicate check (old submissions had random IDs) */
-        var old = await F.getDocs(F.query(F.collection(db, "proof_submissions"), F.where("uid", "==", user.uid), F.where("offerId", "==", id), F.limit(1)));
-        if (!old.empty) throw new UErr("You have already submitted proof for this offer.");
-        await F.runTransaction(db, async function (tx) {
-          var ts = await tx.get(tref);
-          if (!ts.exists()) throw new UErr("This task no longer exists.");
-          var td = ts.data();
-          var st = taskState(td);
-          if (st !== "active") throw new UErr(st === "full" ? "Sorry, this task just filled up." : st === "expired" ? "This task has expired." : "This task is paused.");
-          var ss = await tx.get(sref);
-          if (ss.exists()) throw new UErr("You have already submitted proof for this offer.");
-          var reward = r2(td.reward);
-          tx.set(sref, {
-            uid: user.uid, userEmail: user.email || "", taskId: id, offerId: id, offerType: kind,
-            offerTitle: String(td.title || ""), reward: reward,
-            proof: note.slice(0, 500), proofUrl: safeUrl(pu), proofNote: note.slice(0, 500),
-            status: "pending", postbackVerified: false, externalRef: null, createdAt: F.serverTimestamp()
-          });
-          tx.update(tref, { usedSlots: (Number(td.usedSlots) || 0) + 1 });
-          tx.set(lref, { uid: user.uid, title: "Proof submitted: " + String(td.title || ""), amount: reward, bucket: "pending", status: "pending", createdAt: F.serverTimestamp() });
-        });
-        closeModal();
-        toast("Proof submitted! Reward is pending review.");
-      });
-    },
-    submitMicro: function (e, id) {
-      e.preventDefault();
-      withBtn(submitBtn(e), async function () {
-        needUser();
-        var sel = e.target.querySelector('input[name="opt"]:checked');
-        if (!sel) throw new UErr("Please choose an answer.");
-        var F = FB.F, db = FB.db, user = S.user;
-        var sid = id + "_" + user.uid;
-        var tref = F.doc(db, "microtasks_photo", id);
-        var sref = F.doc(db, "microtask_submissions", sid);
-        var lref = F.doc(F.collection(db, "transactions"));
-        var old = await F.getDocs(F.query(F.collection(db, "microtask_submissions"), F.where("uid", "==", user.uid), F.where("taskId", "==", id), F.limit(1)));
-        if (!old.empty) throw new UErr("You have already completed this task.");
-        await F.runTransaction(db, async function (tx) {
-          var ts = await tx.get(tref);
-          if (!ts.exists()) throw new UErr("This task no longer exists.");
-          var td = ts.data();
-          var st = taskState(td);
-          if (st !== "active") throw new UErr(st === "full" ? "Sorry, this task just filled up." : st === "expired" ? "This task has expired." : "This task is paused.");
-          var ss = await tx.get(sref);
-          if (ss.exists()) throw new UErr("You have already completed this task.");
-          var opts = Array.isArray(td.options) ? td.options : [];
-          var idx = parseInt(sel.value, 10);
-          if (!(idx >= 0 && idx < opts.length)) throw new UErr("Invalid option.");
-          var answer = String(opts[idx]);
-          var reward = r2(td.reward);
-          tx.set(sref, {
-            uid: user.uid, userEmail: user.email || "", taskId: id, taskTitle: String(td.title || ""), reward: reward,
-            selectedAnswer: answer, expectedAnswer: String(td.correctAnswer || ""), proof: answer,
-            status: "pending", postbackVerified: false, externalRef: null, createdAt: F.serverTimestamp()
-          });
-          tx.update(tref, { usedSlots: (Number(td.usedSlots) || 0) + 1 });
-          tx.set(lref, { uid: user.uid, title: "AI photo task: " + String(td.title || ""), amount: reward, bucket: "pending", status: "pending", createdAt: F.serverTimestamp() });
-        });
-        closeModal();
-        toast("Answer submitted! Reward is pending review.");
-      });
-    },
-
-    /* --- admin --- */
-    toggleAdmin: function () {
-      if (!S.isAdmin) return;
-      S.adminOpen = !S.adminOpen;
-      $("adminPanel").classList.toggle("hidden", !S.adminOpen);
-      if (S.adminOpen) { renderAdmin(); $("adminPanel").scrollIntoView({ behavior: "smooth", block: "start" }); }
-    },
-    setAdminTab: function (t) {
-      S.adminTab = t;
-      ["A", "B", "C"].forEach(function (k) {
-        $("adm" + k).classList.toggle("hidden", k !== t);
-        $("admTab" + k).className = "btn flex-1 " + (k === t ? "tab-on" : "tab-off");
-      });
-    },
-    publish: function (e, kind) {
-      e.preventDefault();
-      var form = e.target;
-      withBtn(submitBtn(e), async function () {
-        needAdmin();
-        var fd = new FormData(form);
-        var title = String(fd.get("title") || "").trim();
-        var reward = r2(fd.get("reward"));
-        var img = String(fd.get("img") || "").trim();
-        if (!title) throw new UErr("Title is required.");
-        if (!(reward > 0)) throw new UErr("Reward must be greater than 0.");
-        if (img && !safeUrl(img)) throw new UErr("Image URL must start with http:// or https://");
-        var maxSlots = Math.max(0, Math.floor(Number(fd.get("maxSlots")) || 0));
-        var expRaw = String(fd.get("expiresAt") || "").trim();
-        var expiresAt = null;
-        if (expRaw) {
-          var dt = new Date(expRaw);
-          if (isNaN(dt.getTime())) throw new UErr("Invalid expiry date.");
-          expiresAt = FB.F.Timestamp.fromDate(dt);
-        }
-        var data = {
-          title: title, reward: reward, img: safeUrl(img),
-          active: true, maxSlots: maxSlots, usedSlots: 0, expiresAt: expiresAt,
-          createdAt: FB.F.serverTimestamp()
-        };
-        if (kind === "game" || kind === "finance") {
-          var url = safeUrl(String(fd.get("url") || "").trim());
-          if (!url) throw new UErr("Tracking URL must start with http:// or https://");
-          data.url = url;
-          data.desc = String(fd.get("desc") || "").trim();
-          if (kind === "finance") data.payoutTime = String(fd.get("payoutTime") || "").trim() || "24-48 hrs";
-        } else {
-          if (!data.img) throw new UErr("Image URL is required for photo tasks.");
-          data.question = String(fd.get("question") || "").trim();
-          var opts = String(fd.get("options") || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
-          if (!data.question) throw new UErr("Question is required.");
-          if (opts.length < 2) throw new UErr("Add at least 2 options (one per line).");
-          var ca = String(fd.get("correctAnswer") || "").trim();
-          if (ca && opts.indexOf(ca) === -1) throw new UErr("Correct answer must exactly match one option.");
-          data.options = opts; data.correctAnswer = ca;
-        }
-        await FB.F.addDoc(FB.F.collection(FB.db, KIND[kind].col), data);
-        form.reset();
-        toast("Task published!");
-      });
-    },
-    toggleTask: function (kind, id, btn) {
-      withBtn(btn, async function () {
-        needAdmin();
-        var t = findTask(kind, id);
-        if (!t) throw new UErr("Task not found.");
-        var nowActive = t.active !== false;
-        await FB.F.updateDoc(FB.F.doc(FB.db, KIND[kind].col, id), { active: !nowActive });
-        toast(nowActive ? "Task paused." : "Task resumed.");
-      });
-    },
-    delTask: function (kind, id, btn) {
-      withBtn(btn, async function () {
-        needAdmin();
-        if (!KIND[kind]) return;
-        if (!window.confirm("Delete this task permanently? This cannot be undone.")) return;
-        await FB.F.deleteDoc(FB.F.doc(FB.db, KIND[kind].col, id));
-        toast("Task deleted.");
-      });
-    },
-    editLimit: function (kind, id) {
-      if (!S.isAdmin) return;
-      var t = findTask(kind, id);
-      if (!t) { toast("Task not found."); return; }
-      openModal(modalHead("Edit Limit", t.title) +
-        '<form onsubmit="app.saveLimit(event,\'' + kind + '\',\'' + safeId(id) + '\')" class="p-5 space-y-3">' +
-        '<div class="text-sm text-slate-600"><b>' + esc(slotText(t)) + '</b></div>' +
-        '<label class="block text-xs font-semibold text-slate-600">Max Completions / Limit (0 = unlimited)</label>' +
-        '<input id="elMax" type="number" min="0" step="1" class="field" value="' + (Number(t.maxSlots) || 0) + '">' +
-        '<p class="text-[11px] text-slate-500">Task apne aap band ho jayega jab itne log ise submit/complete kar lenge.</p>' +
-        '<label class="block text-xs font-semibold text-slate-600">Expiry Date &amp; Time (empty = no expiry)</label>' +
-        '<input id="elExp" type="datetime-local" class="field" value="' + esc(toLocalInput(ms(t.expiresAt))) + '">' +
-        '<button type="submit" class="btn btn-primary w-full">Save Limit</button></form>');
-    },
-    saveLimit: function (e, kind, id) {
-      e.preventDefault();
-      withBtn(submitBtn(e), async function () {
-        needAdmin();
-        var max = Math.max(0, Math.floor(Number($("elMax").value) || 0));
-        var raw = $("elExp").value.trim();
-        var exp = null;
-        if (raw) {
-          var dt = new Date(raw);
-          if (isNaN(dt.getTime())) throw new UErr("Invalid expiry date.");
-          exp = FB.F.Timestamp.fromDate(dt);
-        }
-        await FB.F.updateDoc(FB.F.doc(FB.db, KIND[kind].col, id), { maxSlots: max, expiresAt: exp });
-        closeModal();
-        toast("Limit updated.");
-      });
-    },
-    review: function (type, action, id, btn) {
-      withBtn(btn, async function () {
-        needAdmin();
-        if (type !== "proof" && type !== "micro") return;
-        var approve = action === "approve";
-        var F = FB.F, db = FB.db;
-        var col = type === "proof" ? "proof_submissions" : "microtask_submissions";
-        var sref = F.doc(db, col, id);
-        var lref = F.doc(F.collection(db, "transactions"));
-        await F.runTransaction(db, async function (tx) {
-          /* ---- all reads first ---- */
-          var ss = await tx.get(sref);
-          if (!ss.exists()) throw new UErr("Submission not found.");
-          var s = ss.data();
-          if (s.status !== "pending") throw new UErr("Already reviewed.");
-          var reward = r2(s.reward);
-          var title = type === "proof" ? s.offerTitle : s.taskTitle;
-          var kindKey = type === "proof" ? (s.offerType === "finance" ? "finance" : "game") : "photo";
-          var taskId = s.taskId || s.offerId || "";
-          /* submissions created by this version carry postbackVerified; older ones do not */
-          var counted = Object.prototype.hasOwnProperty.call(s, "postbackVerified");
-          var uref = F.doc(db, "users", s.uid);
-          var us = await tx.get(uref);
-          if (!us.exists()) throw new UErr("User not found.");
-          var u = us.data();
-          var tref = null, tsnap = null;
-          if (!approve && counted && taskId) {
-            tref = F.doc(db, KIND[kindKey].col, taskId);
-            tsnap = await tx.get(tref);
-          }
-          /* ---- writes ---- */
-          var upd = {};
-          if (!counted) {
-            /* legacy submission: its reward sits in users.pendingBalance, release it */
-            upd.pendingBalance = r2(Math.max(0, (Number(u.pendingBalance) || 0) - reward));
-          }
-          if (approve) {
-            upd.availableBalance = r2((Number(u.availableBalance) || 0) + reward);
-            if (type === "micro") {
-              upd.aiCompleted = (Number(u.aiCompleted) || 0) + 1;
-              var ok = s.expectedAnswer ? s.selectedAnswer === s.expectedAnswer : true;
-              if (ok) upd.aiCorrect = (Number(u.aiCorrect) || 0) + 1;
-            }
-          }
-          if (Object.keys(upd).length) tx.update(uref, upd);
-          if (tsnap && tsnap.exists()) {
-            var used = Number(tsnap.data().usedSlots) || 0;
-            if (used > 0) tx.update(tref, { usedSlots: used - 1 });   /* reopen the slot */
-          }
-          if (approve) tx.update(sref, { status: "approved", verifiedBy: "admin", reviewedAt: F.serverTimestamp() });
-          else tx.update(sref, { status: "rejected", reviewedAt: F.serverTimestamp() });
-          tx.set(lref, {
-            uid: s.uid, title: (approve ? "Reward approved: " : "Submission rejected: ") + String(title || ""),
-            amount: reward, bucket: approve ? "available" : "info", status: approve ? "approved" : "rejected",
-            createdAt: F.serverTimestamp()
-          });
-        });
-        toast(approve ? "Approved — added to available balance." : "Rejected — slot reopened.");
-      });
-    },
-    wd: function (action, id, btn) {
-      withBtn(btn, async function () {
-        needAdmin();
-        var paid = action === "paid";
-        var F = FB.F, db = FB.db;
-        var wref = F.doc(db, "withdrawals", id);
-        var lref = F.doc(F.collection(db, "transactions"));
-        await F.runTransaction(db, async function (tx) {
-          var ws = await tx.get(wref);
-          if (!ws.exists()) throw new UErr("Withdrawal not found.");
-          var w = ws.data();
-          if (w.status !== "pending") throw new UErr("Already processed.");
-          var amt = r2(w.amount);
-          if (paid) {
-            tx.update(wref, { status: "paid" });
-            tx.set(lref, { uid: w.uid, title: "Withdrawal paid to " + w.upiId, amount: amt, bucket: "info", status: "paid", createdAt: F.serverTimestamp() });
-          } else {
-            var uref = F.doc(db, "users", w.uid);
-            var us = await tx.get(uref);
-            if (!us.exists()) throw new UErr("User not found.");
-            tx.update(uref, { availableBalance: r2((Number(us.data().availableBalance) || 0) + amt) });
-            tx.update(wref, { status: "rejected" });
-            tx.set(lref, { uid: w.uid, title: "Withdrawal rejected — refunded", amount: amt, bucket: "available", status: "refunded", createdAt: F.serverTimestamp() });
-          }
-        });
-        toast(paid ? "Marked as paid." : "Rejected & refunded.");
-      });
-    }
-  };
-  window.app = app;
-
-  /* ============ TASK MODALS ============ */
-  function openOffer(t) {
-    var isFin = t.kind === "finance";
-    var url = safeUrl(t.url);
-    var track = isFin ? (t.payoutTime || "24-48 hrs") : "Usually within 24 hrs";
-    var img = safeUrl(t.img);
-    var max = Number(t.maxSlots) || 0, used = Number(t.usedSlots) || 0;
-    openModal(modalHead(t.title, KIND[t.kind].label) +
-      '<div class="p-5 space-y-3">' +
-      (img ? '<img src="' + esc(img) + '" alt="" referrerpolicy="no-referrer" class="w-full max-h-44 object-cover rounded-xl" onerror="this.style.display=\'none\'">' : '') +
-      '<div class="flex flex-wrap gap-2 text-sm">' +
-      '<span class="rounded-full bg-emerald-50 text-emerald-700 font-bold px-3 py-1">Reward ' + money(t.reward) + '</span>' +
-      '<span class="rounded-full bg-slate-100 text-slate-600 px-3 py-1"><i class="fa-regular fa-clock"></i> Tracking: ' + esc(track) + '</span>' +
-      (max > 0 ? '<span class="rounded-full bg-amber-50 text-amber-700 px-3 py-1"><i class="fa-solid fa-hourglass-half"></i> ' + (max - used) + ' left</span>' : '') + '</div>' +
-      (t.desc ? '<p class="text-sm text-slate-600 whitespace-pre-line">' + esc(t.desc) + '</p>' : '') +
-      '<ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1">' +
-      '<li>Tap <b>Open Offer</b> and complete the ' + (isFin ? 'sign-up / account opening' : 'install and required level') + ' using the details you enter below.</li>' +
-      '<li>Wait for tracking (' + esc(track) + ').</li>' +
-      '<li>Submit your proof below — reward is credited after review.</li></ol>' +
-      (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Offer</a>'
-           : '<div class="text-sm text-red-600">This offer has no valid link.</div>') +
-      '<form onsubmit="app.submitProof(event,\'' + t.kind + '\',\'' + safeId(t.id) + '\')" class="space-y-2 border-t pt-3">' +
-      '<div class="font-semibold text-sm">Submit Proof</div>' +
-      '<input id="proofUrl" type="url" class="field" placeholder="Screenshot link (optional, https://…)">' +
-      '<input id="proofNote" class="field" placeholder="Registered mobile number / email (required)" required maxlength="300">' +
-      '<button type="submit" class="btn btn-green w-full">Submit Proof</button></form></div>');
+function send(){
+  const text = $("input").value.trim();
+  if (!text || busy) return;
+  stopListening();
+  if (!current){
+    current = { id:uid(), title:text.slice(0, 40), messages:[], updatedAt:Date.now() };
+    chats.unshift(current);
   }
-  function openPhoto(t) {
-    var img = safeUrl(t.img);
-    var opts = Array.isArray(t.options) ? t.options : [];
-    openModal(modalHead(t.title, "AI Photo Task") +
-      '<form onsubmit="app.submitMicro(event,\'' + safeId(t.id) + '\')" class="p-5 space-y-3">' +
-      (img ? '<img src="' + esc(img) + '" alt="Task image" referrerpolicy="no-referrer" class="w-full max-h-72 object-contain rounded-xl bg-slate-100">' : '') +
-      '<div class="rounded-full bg-emerald-50 text-emerald-700 font-bold px-3 py-1 inline-block text-sm">Reward ' + money(t.reward) + '</div>' +
-      '<div class="font-semibold">' + esc(t.question) + '</div>' +
-      '<div class="space-y-2">' + opts.map(function (o, i) {
-        return '<label class="flex items-center gap-2 rounded-xl border px-3 py-2 cursor-pointer hover:bg-slate-50"><input type="radio" name="opt" value="' + i + '" class="accent-violet-600"><span class="text-sm">' + esc(o) + '</span></label>';
-      }).join("") + '</div>' +
-      '<button type="submit" class="btn btn-primary w-full">Submit Answer</button></form>');
-  }
+  current.messages.push({ role:"user", text }); current.updatedAt = Date.now();
+  $("input").value = ""; autosize();
+  saveChat(current); renderList();
+  respond(current);
+}
+function regenerate(){
+  if (busy || !current || current.messages.at(-1)?.role !== "model") return;
+  current.messages.pop();
+  respond(current, { fresh:true });
+}
 
-  /* ============ BOOT ============ */
-  Array.prototype.forEach.call(document.querySelectorAll("[data-limit]"), function (el) { el.innerHTML = LIMIT_HTML; });
-  renderAll();
-  app.setAdminTab("A");
-  setInterval(function () { renderFeed(); renderAdmin(); }, 30000);   /* re-evaluate expiry */
-  initFirebase();
-})();
+/* ---------- Composer ---------- */
+const input = $("input");
+function autosize(){
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 160) + "px";
+  $("send").disabled = busy || !input.value.trim();
+}
+input.addEventListener("input", autosize);
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(pointer:fine)").matches){ e.preventDefault(); send(); }
+});
+$("send").onclick = send;
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => { if (busy) return; input.value = c.dataset.p; send(); });
+
+/* ---------- Voice input ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, voiceLang = store.get("dreamy_lang", "hi-IN");
+const showLang = () => $("lang").textContent = voiceLang === "hi-IN" ? "हि" : "EN";
+$("lang").onclick = () => { voiceLang = voiceLang === "hi-IN" ? "en-IN" : "hi-IN"; store.set("dreamy_lang", voiceLang); showLang(); stopListening(); toast(voiceLang === "hi-IN" ? "Voice: Hindi" : "Voice: English"); };
+function stopListening(){ if (rec){ rec.onresult = null; rec.stop(); rec = null; } $("mic").classList.remove("listening"); }
+$("mic").onclick = () => {
+  if (rec){ rec.stop(); return; }
+  if (!SR){ toast("Is browser me voice input nahi hai. Chrome use karein."); return; }
+  stopSpeaking();
+  const base = input.value ? input.value.trim() + " " : "";
+  rec = new SR(); rec.lang = voiceLang; rec.interimResults = true;
+  rec.onresult = e => { input.value = base + [...e.results].map(r => r[0].transcript).join(""); autosize(); };
+  rec.onerror = e => toast(e.error === "not-allowed" ? "Mic ki permission allow karein." : "Awaaz samajh nahi aayi, phir try karein.");
+  rec.onend = () => { rec = null; $("mic").classList.remove("listening"); };
+  rec.start(); $("mic").classList.add("listening");
+};
+
+/* ---------- Read aloud ---------- */
+let speakingBtn = null;
+function stopSpeaking(){ window.speechSynthesis?.cancel(); speakingBtn?.classList.remove("on"); speakingBtn = null; }
+function speak(text, btn){
+  if (!window.speechSynthesis){ toast("Is device par Read Aloud nahi hai."); return; }
+  const same = speakingBtn === btn; stopSpeaking(); if (same) return;
+  const plain = text.replace(/```[\s\S]*?```/g, " (code) ").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_#`>|~]/g, " ").replace(/-{3,}/g, " ");
+  const parts = plain.match(/[^.!?।\n]{1,180}[.!?।\n]?/g)?.filter(p => p.trim()) || [];
+  const lang = /[\u0900-\u097F]/.test(plain) ? "hi-IN" : "en-IN";
+  speakingBtn = btn; btn.classList.add("on");
+  parts.forEach((p, i) => {
+    const u = new SpeechSynthesisUtterance(p); u.lang = lang;
+    if (i === parts.length - 1) u.onend = () => { if (speakingBtn === btn) stopSpeaking(); };
+    speechSynthesis.speak(u);
+  });
+}
+
+/* ---------- Auth ---------- */
+function showUser(){
+  const name = user ? (user.displayName || user.email) : "Guest mode";
+  $("userName").textContent = name;
+  $("userSub").textContent = user ? user.email : "Chats sirf is device par";
+  $("avatar").textContent = user ? name[0].toUpperCase() : "G";
+  $("authBtn").textContent = user ? "Logout" : "Sign in";
+  $("adminBtn").hidden = !isAdmin();
+  if (!isAdmin() && $("adminDlg").open) $("adminDlg").close();
+}
+$("authBtn").onclick = async () => {
+  closeDrawer();
+  if (!fb){ toast("Sign in ke liye Firebase keys paste karein. Abhi Guest mode hai."); return; }
+  if (user) await fb.auth.signOut(fb.authObj); else $("authDlg").showModal();
+};
+const authErrors = {
+  "auth/invalid-credential":"Email ya password galat hai.",
+  "auth/email-already-in-use":"Is email se account pehle se hai.",
+  "auth/weak-password":"Password kam se kam 6 characters ka rakhein.",
+  "auth/popup-blocked":"Popup block ho gaya. Popup allow karein.",
+  "auth/unauthorized-domain":"Ye domain Firebase me Authorized domains me add karein.",
+  "auth/operation-not-allowed":"Firebase Console me ye sign-in method enable karein."
+};
+async function tryAuth(fn){
+  try{ await fn(); $("authDlg").close(); $("pass").value = ""; }
+  catch(e){ if (e.code !== "auth/popup-closed-by-user") toast(authErrors[e.code] || "Sign in nahi ho paya: " + e.code); }
+}
+$("googleBtn").onclick = () => tryAuth(() => fb.auth.signInWithPopup(fb.authObj, new fb.auth.GoogleAuthProvider()));
+$("emailForm").onsubmit = e => { e.preventDefault(); tryAuth(() => fb.auth.signInWithEmailAndPassword(fb.authObj, $("email").value, $("pass").value)); };
+$("signupBtn").onclick = () => { if ($("emailForm").reportValidity()) tryAuth(() => fb.auth.createUserWithEmailAndPassword(fb.authObj, $("email").value, $("pass").value)); };
+
+/* ---------- Admin ---------- */
+async function loadAdmin(){
+  if (!isAdmin()) return;
+  const { collection, doc, getDoc, getDocs, query, orderBy, limit, getCountFromServer, deleteDoc } = fb.fs;
+  try{
+    const col = collection(fb.db, "qa_cache");
+    const [count, stat, recent] = await Promise.all([
+      getCountFromServer(col),
+      getDoc(doc(fb.db, "stats", today())),
+      getDocs(query(col, orderBy("createdAt", "desc"), limit(30)))
+    ]);
+    $("sCache").textContent = count.data().count;
+    $("sToday").textContent = stat.data()?.count || 0;
+    const list = $("cacheList"); list.textContent = "";
+    recent.forEach(d => {
+      const row = document.createElement("div"); row.className = "cache-row";
+      const q = document.createElement("span"); q.textContent = d.data().question; q.title = d.data().answer;
+      const view = document.createElement("button"); view.textContent = "👁️"; view.setAttribute("aria-label", "Jawab dekhein"); view.onclick = () => alert(d.data().answer.slice(0, 2000));
+      const del = document.createElement("button"); del.textContent = "✕"; del.setAttribute("aria-label", "Delete");
+      del.onclick = async () => { try{ await deleteDoc(d.ref); loadAdmin(); }catch{ toast("Delete nahi hua."); } };
+      row.append(q, view, del); list.append(row);
+    });
+  }catch(e){ console.warn(e); toast("Admin data load nahi hua. Firestore rules check karein."); }
+}
+$("adminBtn").onclick = () => { closeDrawer(); $("adminDlg").showModal(); loadAdmin(); };
+$("refreshAdmin").onclick = loadAdmin;
+$("clearCache").onclick = async () => {
+  if (!isAdmin() || !confirm("Poora shared cache delete karein?")) return;
+  const { collection, query, limit, getDocs, writeBatch } = fb.fs;
+  try{
+    for (;;){
+      const snap = await getDocs(query(collection(fb.db, "qa_cache"), limit(400)));
+      if (snap.empty) break;
+      const batch = writeBatch(fb.db); snap.forEach(d => batch.delete(d.ref)); await batch.commit();
+    }
+    toast("Cache clear ho gaya ✅"); loadAdmin();
+  }catch(e){ console.warn(e); toast("Cache clear nahi hua."); }
+};
+
+/* ---------- Start ---------- */
+async function initFirebase(){
+  if (firebaseConfig.apiKey.startsWith("PASTE")) return;
+  try{
+    const base = `https://www.gstatic.com/firebasejs/${FB_VERSION}/firebase-`;
+    const [app, auth, fs] = await Promise.all([import(base + "app.js"), import(base + "auth.js"), import(base + "firestore.js")]);
+    const instance = app.initializeApp(firebaseConfig);
+    fb = { auth, fs, authObj:auth.getAuth(instance), db:fs.getFirestore(instance) };
+    auth.onAuthStateChanged(fb.authObj, async u => {
+      const changed = (u?.uid || null) !== (user?.uid || null);
+      user = u; showUser(); updateQuota();
+      if (changed) await loadChats();
+    });
+  }catch(e){ console.warn(e); toast("Firebase load nahi hua. Guest mode me chal rahe hain."); }
+}
+setTheme(store.get("dreamy_theme", "dark"));
+showLang(); setBusy(false); showUser(); loadChats(); updateQuota(); initFirebase();
+addEventListener("offline", () => toast("📡 Aap offline ho gaye."));
+addEventListener("online", () => toast("✅ Wapas online!"));
 </script>
 </body>
 </html>
