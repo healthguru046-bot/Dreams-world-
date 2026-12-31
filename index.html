@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#0b0b0e">
 <meta name="description" content="Dreamy - aapka smart AI dost. Padhai, coding, scripts aur ideas.">
 <title>✦ Dreamy</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23a855f7'>✦</text></svg>">
+<link rel="icon" class="logo-link" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" class="logo-link" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#0b0b0e;--panel:#111116;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);
@@ -142,6 +143,20 @@ dialog h2{font-size:1.15rem;margin-bottom:14px}
 .cache-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--panel);border:1px solid #8b5cf6;border-radius:14px;padding:9px 16px;font-size:.87rem;z-index:50;width:max-content;max-width:90vw;text-align:center}
 
+img.logo{width:30px;height:30px;border-radius:9px;vertical-align:middle;object-fit:cover}
+header .brand,#sidebar>.brand{display:flex;align-items:center;gap:8px}
+img.logo.big{width:92px;height:92px;border-radius:26px;box-shadow:0 0 48px rgba(168,85,247,.55);animation:float 3.5s ease-in-out infinite;flex:none}
+@keyframes float{50%{transform:translateY(-8px)}}
+#lock{height:100vh;height:100dvh;overflow-y:auto;padding:24px 16px;display:flex;background:radial-gradient(circle at 50% 0,rgba(139,92,246,.22),transparent 60%)}
+.card{margin:auto;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.card h1{font-size:1.8rem;line-height:1.25}
+.card ol{text-align:left;padding:14px 14px 14px 34px;border:1px solid var(--line);background:var(--glass);border-radius:16px;font-size:.92rem;width:100%}
+.card .btn,.card form{width:100%}
+a.btn{text-decoration:none;color:inherit}
+.keyrow{display:flex;gap:8px}.keyrow .field{min-width:0}.card .keyrow .btn{width:56px;flex:none}
+.err{color:#f87171;font-size:.9rem}
+.note{font-size:.8rem;color:var(--muted)}
+#saved{font-size:.78rem;color:var(--muted);text-align:center}
 @media (min-width:900px){
   #sidebar{position:static;transform:none;width:280px;flex:none}
   #scrim{display:none}
@@ -152,11 +167,38 @@ dialog h2{font-size:1.15rem;margin-bottom:14px}
 </style>
 </head>
 <body>
-<div id="app">
+<section id="lock" hidden>
+  <div class="card">
+    <img class="logo big" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E" alt="Dreamy logo">
+    <h1 class="grad-text">Welcome to Dreamy</h1>
+    <p>Chat shuru karne ke liye apni Gemini API key daalein.</p>
+    <a class="btn" href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Get Free API Key from Google AI Studio ↗</a>
+    <ol>
+      <li>Upar wala button dabayein aur Google account se sign in karein.</li>
+      <li><b>Create API key</b> dabayein.</li>
+      <li>Key copy karein, neeche paste karke unlock karein.</li>
+    </ol>
+    <form class="stack" id="keyForm">
+      <div class="keyrow">
+        <input class="field" id="keyInput" type="password" placeholder="Gemini API key yahan paste karein" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gemini API key">
+        <button class="btn" type="button" id="eye" aria-label="Key dikhayein ya chhupayein">👁️</button>
+      </div>
+      <div class="err" id="keyErr" role="alert"></div>
+      <button class="btn primary" id="unlockBtn" type="submit">Save &amp; Unlock Dreamy</button>
+    </form>
+    <button class="btn" id="keyCancel" type="button" hidden>Wapas chat par</button>
+    <p class="note">🔒 Aapki API key aur chat sirf aapke mobile mein hi save rehti hai — hamare server par kuch bhi store nahi hota.</p>
+    <p class="note">Jawab ke liye aapke sawal seedhe Google Gemini ko bheje jaate hain.</p>
+  </div>
+</section>
+
+<div id="app" hidden>
   <aside id="sidebar" aria-label="Menu">
-    <div class="brand grad-text">✦ Dreamy</div>
+    <div class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E" alt=""><span class="grad-text">✦ Dreamy</span></div>
     <button class="btn primary" id="newChat">+ New Chat</button>
     <div id="chatList"></div>
+    <div id="saved"></div>
+    <button class="btn danger" id="clearSide">Clear All Local History</button>
     <!-- SPONSORED SLOT (sidebar): apna ad yahan lagayein -->
     <div class="sponsor"><small>Sponsored</small>Yahan aapka ad aa sakta hai ✨</div>
     <button class="btn" id="adminBtn" hidden>🛡️ Admin</button>
@@ -172,16 +214,15 @@ dialog h2{font-size:1.15rem;margin-bottom:14px}
   <main>
     <header>
       <button class="icon" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-      <div class="brand grad-text">✦ Dreamy</div>
-      <span id="quota"></span>
-      <button class="icon" id="themeBtn" aria-label="Dark ya Light mode"></button>
+      <div class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E" alt=""><span class="grad-text">✦ Dreamy</span></div>
+            <button class="icon" id="themeBtn" aria-label="Dark ya Light mode"></button>
     </header>
 
     <div id="scroller">
       <div class="wrap" id="welcome">
         <!-- SPONSORED SLOT (home): apna ad yahan lagayein -->
         <div class="sponsor"><small>Sponsored</small>Yahan aapka ad aa sakta hai ✨</div>
-        <div class="spark grad-text">✦</div>
+        <img class="logo big" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E" alt="Dreamy logo">
         <h1 class="grad-text">Hello! Main hoon Dreamy</h1>
         <p>Aaj kya banayein, kya seekhein?</p>
         <div class="chips">
@@ -211,13 +252,14 @@ dialog h2{font-size:1.15rem;margin-bottom:14px}
   <div class="stack">
     <label>Model
       <select class="field" id="mode">
-        <option value="fast">⚡ Fast (jaldi jawab)</option>
-        <option value="smart">✨ Smart (balanced)</option>
-        <option value="deep">🧠 Deep (soch-samajh kar)</option>
+        <option value="gemini-3.5-flash-lite">⚡ Flash Lite (tez)</option>
+        <option value="gemini-3.8-flash">🧠 Flash 3.8 (zyada samajhdar)</option>
       </select>
     </label>
+     <button class="btn" id="changeKey">🔑 API key dekhein / badlein</button>
+    <button class="btn danger" id="deleteKey">API key delete karein (app lock)</button>
     <button class="btn" id="themeBtn2">🌗 Dark / Light badlein</button>
-    <button class="btn danger" id="clearBtn">🗑️ Saari chat history delete karein</button>
+    <button class="btn danger" id="clearBtn">🗑️ Clear All Local History</button>
     <button class="btn" data-close>Band karein</button>
   </div>
 </dialog>
@@ -240,39 +282,37 @@ dialog h2{font-size:1.15rem;margin-bottom:14px}
   <h2>🛡️ Admin Panel</h2>
   <div class="stack">
     <div class="stats">
-      <div class="stat"><b id="sCache">–</b><small>Cached Q&amp;A</small></div>
-      <div class="stat"><b id="sToday">–</b><small>Aaj ke AI queries (signed-in)</small></div>
+      <div class="stat"><b id="sUnlocks">–</b><small>Total app unlocks</small></div>
+      <div class="stat"><b id="sQueries">–</b><small>Total queries</small></div>
     </div>
-    <div id="cacheList"></div>
     <button class="btn" id="refreshAdmin">Refresh</button>
-    <button class="btn danger" id="clearCache">Poora cache clear karein</button>
     <button class="btn" data-close>Band karein</button>
   </div>
 </dialog>
 
 <div id="toast" role="status" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
 
 <script type="module">
 /* ================= CONFIG — sirf yahi badalna hai ================= */
-const WORKER_URL = "YAHAN_APNA_CLOUDFLARE_WORKER_URL_DALEIN";
-
-// 👇👇 Firebase Console > Project settings > Your apps se apni keys paste karein 👇👇
+// Firebase web config (ye public hota hai; suraksha firestore.rules se aati hai)
 const firebaseConfig = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+  apiKey: "AIzaSyCHImlZq39h8k_IsArYqrK7EloT6-a7HDM",
   authDomain: "dream-319e5.firebaseapp.com",
   projectId: "dream-319e5",
   storageBucket: "dream-319e5.firebasestorage.app",
-  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  messagingSenderId: "127347908288",
+  appId: "1:127347908288:web:2d0b70e3cb27a2ebac1725"
 };
-// 👆👆 -------------------------------------------------------------- 👆👆
 
 const ADMIN_EMAIL = "healthguru046@gmail.com";
-const DAILY_LIMIT = 10;
+const MAX_QA = 50;                       // isse zyada par sabse purana sawal-jawab delete
+const TEST_MODEL = "gemini-3.5-flash-lite";
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+const LOGO_URL = "";                     // apna licensed logo: file repo me daalein, yahan "logo.png" likhein
 const FB_VERSION = "13.5.1";
 /* ================================================================= */
 
@@ -293,7 +333,7 @@ const ICON = {
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
 };
 
-let fb = null, user = null, chats = [], current = null, busy = false, skipReveal = false, cloudLoaded = 0;
+let fb = null, user = null, chats = [], current = null, busy = false, skipReveal = false;
 
 /* ---------- Helpers ---------- */
 let toastTimer;
@@ -309,7 +349,7 @@ async function copyText(text){
   catch{ toast("Copy nahi ho paya, text ko long-press karein."); }
 }
 
-  /* ---------- Theme & UI ---------- */
+/* ---------- Theme & UI ---------- */
 function setTheme(t){
   document.documentElement.dataset.theme = t;
   document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0b0b0e" : "#f7f7fb";
@@ -324,8 +364,9 @@ $("scrim").onclick = closeDrawer;
 $("themeBtn").onclick = $("themeBtn2").onclick = toggleTheme;
 $("settingsBtn").onclick = () => { closeDrawer(); $("settingsDlg").showModal(); };
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
-$("mode").value = store.get("dreamy_mode", "smart");
-$("mode").onchange = e => store.set("dreamy_mode", e.target.value);
+$("mode").value = store.get("dreamy_model", MODELS[0]);
+if (!MODELS.includes($("mode").value)) $("mode").value = MODELS[0];
+$("mode").onchange = e => store.set("dreamy_model", e.target.value);
 
 /* ---------- Markdown (hamesha sanitize) ---------- */
 function renderMarkdown(el, text){
@@ -386,7 +427,6 @@ function messageEl(m, index){
   }
   const who = document.createElement("div"); who.className = "who";
   who.innerHTML = '<span class="grad-text">✦ Dreamy</span>';
-  if (m.cached){ const t = document.createElement("span"); t.className = "tag"; t.textContent = "⚡ cache se"; who.append(t); }
   const body = document.createElement("div"); body.className = "md"; renderMarkdown(body, m.text);
   const bar = document.createElement("div"); bar.className = "actions";
   const chat = current;
@@ -438,108 +478,100 @@ function renderList(){
 function newChat(){ current = null; renderList(); renderChat(); closeDrawer(); }
 $("newChat").onclick = newChat;
 
-/* ---------- Chat storage ---------- */
-const guestKey = "dreamy_chats_guest";
-const chatRef = id => fb.fs.doc(fb.db, "users", user.uid, "chats", id);
-async function loadChats(){
-  const ticket = ++cloudLoaded;
-  let list = [];
-  if (user){
-    try{
-      const { collection, query, orderBy, limit, getDocs } = fb.fs;
-      const snap = await getDocs(query(collection(fb.db, "users", user.uid, "chats"), orderBy("updatedAt", "desc"), limit(50)));
-      list = snap.docs.map(d => ({ ...d.data(), id:d.id }));
-    }catch(e){ console.warn(e); toast("Cloud history load nahi hui. Firestore rules check karein."); }
-  } else list = store.get(guestKey, []);
-  if (ticket !== cloudLoaded) return;
-  chats = list; current = null; renderList(); renderChat();
+/* ---------- Local storage (sirf is phone par) ---------- */
+const HISTORY_KEY = "dreamy_local_history";
+const questions = () => chats.flatMap(c => c.messages.filter(m => m.role === "user").map(m => ({ c, m })));
+function trimHistory(){
+  const all = questions().sort((a, b) => a.m.t - b.m.t);
+  all.slice(0, Math.max(0, all.length - MAX_QA)).forEach(({ c, m }) => {
+    const i = c.messages.indexOf(m);
+    c.messages.splice(i, c.messages[i + 1]?.role === "model" ? 2 : 1);
+  });
+  chats = chats.filter(c => c.messages.length);
+  if (current && !chats.includes(current)) current = null;
 }
-async function saveChat(chat){
-  if (!chats.includes(chat)) return;
-  if (chat.messages.length > 60) chat.messages = chat.messages.slice(-60);
-  if (!user){ store.set(guestKey, [...chats].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 30)); return; }
-  try{ await fb.fs.setDoc(chatRef(chat.id), { title:chat.title, updatedAt:chat.updatedAt, messages:chat.messages }); }
-  catch(e){ console.warn(e); toast("Chat cloud me save nahi ho payi."); }
+function persist(){
+  try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(chats)); }
+  catch{ toast("Phone ki storage full hai, history save nahi hui."); }
+  $("saved").textContent = `Saved locally: ${questions().length} / ${MAX_QA}`;
 }
-async function deleteChat(chat){
-  if (user){
-    try{ await fb.fs.deleteDoc(chatRef(chat.id)); }
-    catch(e){ console.warn(e); toast("Delete nahi ho paya."); return; }
-  }
+const saveChat = () => persist();
+function loadChats(){
+  chats = store.get(HISTORY_KEY, []); current = null;
+  trimHistory(); persist(); renderList(); renderChat();
+}
+function deleteChat(chat){
   chats = chats.filter(c => c !== chat);
-  if (!user) store.set(guestKey, chats);
   if (current === chat) current = null;
-  renderList(); renderChat();
+  persist(); renderList(); renderChat();
 }
-$("clearBtn").onclick = async () => {
+function clearHistory(){
   if (!confirm("Saari chat history hamesha ke liye delete karein?")) return;
-  for (const c of [...chats]) await deleteChat(c);
-  $("settingsDlg").close(); toast("History saaf ho gayi.");
-};
+  chats = []; current = null; persist(); renderList(); renderChat();
+  $("settingsDlg").close(); closeDrawer(); toast("History saaf ho gayi.");
+}
+$("clearBtn").onclick = $("clearSide").onclick = clearHistory;
 
-/* ---------- Daily limit ---------- */
-const usageKey = () => "dreamy_usage_" + (user?.uid || "guest");
-function localUsage(){ const u = store.get(usageKey(), {}); return u.day === today() ? u.count : 0; }
-async function getUsage(){
-  if (user && fb){
-    try{ const s = await fb.fs.getDoc(fb.fs.doc(fb.db, "users", user.uid, "usage", today())); return s.data()?.count || 0; }
-    catch(e){ console.warn(e); }
-  }
-  return localUsage();
-}
-async function recordUsage(){
-  if (!isAdmin()) store.set(usageKey(), { day:today(), count:localUsage() + 1 });
-  if (!user || !fb) return;
-  const { doc, setDoc, runTransaction, increment } = fb.fs;
-  try{
-    if (!isAdmin()){
-      const ref = doc(fb.db, "users", user.uid, "usage", today());
-      await runTransaction(fb.db, async tx => { const s = await tx.get(ref); tx.set(ref, { count:(s.data()?.count || 0) + 1 }); });
-    }
-    await setDoc(doc(fb.db, "stats", today()), { count:increment(1) }, { merge:true });
-  }catch(e){ console.warn(e); }
-}
-async function updateQuota(){
-  $("quota").textContent = isAdmin() ? "∞ Admin" : `${Math.max(0, DAILY_LIMIT - await getUsage())}/${DAILY_LIMIT} bache`;
-}
-
-/* ---------- Shared Q&A cache ---------- */
-const PERSONAL = /@|\d{6,}|password|otp|\b(my|mine|i am|i'm|mera|meri|mere|mujhe|main)\b|मेरा|मेरी|मेरे|मुझे/i;
-const TIMELY = /\b(today|now|latest|current|news|price|score|weather|aaj|abhi|kal)\b|आज|अभी/i;
-const cacheable = q => q.length <= 500 && !PERSONAL.test(q) && !TIMELY.test(q);
-async function cacheId(q, mode){
-  const norm = q.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").replace(/[?!.।\s]+$/g, "").trim();
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(mode + "|" + norm));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
-}
-async function readCache(id){
-  if (!fb) return null;
-  try{ const s = await fb.fs.getDoc(fb.fs.doc(fb.db, "qa_cache", id)); return s.data()?.answer || null; }
-  catch{ return null; }
-}
-async function writeCache(id, question, answer, mode){
-  if (!fb || !user || answer.length > 20000) return;
-  try{ await fb.fs.setDoc(fb.fs.doc(fb.db, "qa_cache", id), { question, answer, mode, uid:user.uid, createdAt:fb.fs.serverTimestamp() }); }
-  catch{ /* pehle se cached ho to rules update rok deti hain */ }
-}
-
-/* ---------- AI call ---------- */
+/* ---------- Gemini API (user ki apni key) ---------- */
+const KEY_NAME = "dreamy_gemini_api_key";
+const getKey = () => { try{ return localStorage.getItem(KEY_NAME) || "" }catch{ return "" } };
+const SYSTEM = "Tumhara naam Dreamy hai. Tum ek friendly aur sahi AI assistant ho. User ki bhasha (Hindi, Hinglish ya English) me Markdown use karke jawab do. Pakka na pata ho to saaf bolo.";
 class Friendly extends Error {}
-async function callWorker(prompt, history, mode){
-  if (!/^https:\/\//.test(WORKER_URL)) throw new Friendly("⚙️ Abhi Worker URL set nahi hai. `index.html` me `WORKER_URL` me apna Cloudflare Worker link daalein.");
-  if (!navigator.onLine) throw new Friendly("📡 Aap offline lag rahe hain. Internet check karke Regenerate dabayein.");
+async function gemini(key, model, contents){
+  if (!navigator.onLine) throw new Friendly("📡 Aap offline hain. Internet check karke dobara try karein.");
   const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 60000);
   try{
-    const res = await fetch(WORKER_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ prompt, history, mode }), signal:ctrl.signal });
-    if (res.status === 429) throw new Friendly("⏳ Abhi bahut requests aa rahi hain. Thodi der (1-2 minute) baad dobara try karein.");
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method:"POST",
+      headers:{ "Content-Type":"application/json", "x-goog-api-key":key },
+      body:JSON.stringify({ systemInstruction:{ parts:[{ text:SYSTEM }] }, contents }),
+      signal:ctrl.signal
+    });
     const data = await res.json().catch(() => null);
-    if (!res.ok || typeof data?.reply !== "string" || !data.reply.trim()) throw new Friendly("😕 Server se sahi jawab nahi mila. Thodi der me phir try karein.");
-    return data.reply;
+    if (res.ok) return data;
+    const detail = data?.error?.message || "";
+    let e;
+    if (res.status === 429) e = new Friendly("⏳ Aapki key ki limit abhi poori ho gayi hai. Thodi der baad try karein.");
+    else if (res.status === 401 || res.status === 403 || (res.status === 400 && /api.?key/i.test(detail))) e = new Friendly("🔑 API key galat hai ya use permission nahi hai. AI Studio se sahi key copy karein.");
+    else e = new Friendly(`😕 Gemini se error aaya (${res.status}). Thodi der me phir try karein.`);
+    e.status = res.status; throw e;
   }catch(e){
     if (e instanceof Friendly) throw e;
-    throw new Friendly(e.name === "AbortError" ? "⌛ Jawab aane me bahut time lag gaya. Dobara try karein." : "📡 Connection me dikkat hai. Internet check karke dobara try karein.");
+    throw new Friendly(e.name === "AbortError" ? "⌛ Bahut time lag gaya. Dobara try karein." : "📡 Connection me dikkat hai. Internet check karein.");
   }finally{ clearTimeout(timer); }
 }
+
+/* ---------- Lock screen ---------- */
+function showLock(changing){
+  closeDrawer(); document.querySelectorAll("dialog[open]").forEach(d => d.close());
+  stopSpeaking(); stopListening();
+  $("app").hidden = true; $("lock").hidden = false;
+  $("keyInput").value = changing ? getKey() : ""; $("keyInput").type = "password";
+  $("keyCancel").hidden = !changing; $("keyErr").textContent = "";
+}
+function showApp(){ $("lock").hidden = true; $("app").hidden = false; $("keyInput").value = ""; }
+$("eye").onclick = () => $("keyInput").type = $("keyInput").type === "password" ? "text" : "password";
+$("keyForm").onsubmit = async e => {
+  e.preventDefault();
+  const key = $("keyInput").value.trim(), btn = $("unlockBtn"), err = $("keyErr");
+  if (!key || /[^\x21-\x7e]/.test(key)){ err.textContent = "Sahi API key paste karein (bina space ke)."; return; }
+  btn.disabled = true; btn.textContent = "Key check ho rahi hai..."; err.textContent = "";
+  try{
+    try{ await gemini(key, TEST_MODEL, [{ role:"user", parts:[{ text:"Hi" }] }]); }
+    catch(x){ if (x.status !== 429) throw x; } // 429 = key sahi hai, bas limit poori hai
+    try{ localStorage.setItem(KEY_NAME, key); }
+    catch{ throw new Friendly("Browser storage band hai. Private mode se bahar aakar try karein."); }
+    showApp(); bumpStat("unlocks"); toast("Dreamy unlock ho gayi ✨");
+  }catch(x){ err.textContent = x.message; }
+  finally{ btn.disabled = false; btn.textContent = "Save & Unlock Dreamy"; }
+};
+$("keyCancel").onclick = showApp;
+$("changeKey").onclick = () => showLock(true);
+$("deleteKey").onclick = () => {
+  if (!confirm("API key delete karein? App lock ho jayegi.")) return;
+  try{ localStorage.removeItem(KEY_NAME) }catch{}
+  showLock(false);
+};
 
 let pendingChat = null;
 function setBusy(v){
@@ -548,43 +580,36 @@ function setBusy(v){
   $("send").disabled = v || !$("input").value.trim();
 }
 
-async function respond(chat, { fresh = false } = {}){
+async function respond(chat){
   setBusy(true); pendingChat = chat; stopSpeaking(); renderChat();
-  const owner = user?.uid;
-  const msgs = chat.messages;
-  const prompt = msgs[msgs.length - 1].text;
-  const history = msgs.slice(0, -1).filter(m => !m.error).slice(-10).map(m => ({ role:m.role, text:m.text.slice(0, 4000) }));
-  const mode = $("mode").value;
+  const msgs = chat.messages, asked = msgs[msgs.length - 1];
+  const contents = msgs.slice(0, -1).filter(m => !m.error).slice(-10).concat(asked)
+    .map(m => ({ role:m.role, parts:[{ text:m.text }] }));
   let reply;
   try{
-    // Cache sirf pehle, general sawal ke liye (follow-up ka matlab context par depend karta hai)
-    const id = !history.length && cacheable(prompt) && crypto.subtle ? await cacheId(prompt, mode) : null;
-    const hit = id && !fresh ? await readCache(id) : null;
-    if (hit) reply = { role:"model", text:hit, cached:true };
-    else if (!isAdmin() && await getUsage() >= DAILY_LIMIT){
-      reply = { role:"model", error:true, text:`🌙 Aaj ke ${DAILY_LIMIT} AI sawal poore ho gaye. Kal phir milte hain!${user ? "" : " Sign in karke apni history bhi save kar sakte hain."}` };
-    } else {
-      const text = await callWorker(prompt, history, mode);
-      reply = { role:"model", text };
-      await recordUsage();
-      if (id) writeCache(id, prompt, text, mode);
-    }
+    const key = getKey();
+    if (!key) throw new Friendly("🔑 API key nahi mili.");
+    const data = await gemini(key, $("mode").value, contents);
+    const text = (data?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("");
+    if (!text.trim()) throw new Friendly("Is sawal ka jawab nahi mila. Thoda alag tarike se poochhein.");
+    reply = { role:"model", text, t:Date.now() };
+    bumpStat("queries");
   }catch(e){
     console.warn(e);
-    reply = { role:"model", error:true, text:e instanceof Friendly ? e.message : "😕 Kuch gadbad ho gayi. Dobara try karein." };
+    reply = { role:"model", error:true, t:Date.now(), text:e instanceof Friendly ? e.message : "😕 Kuch gadbad ho gayi. Dobara try karein." };
   }
-  // Beech me account badal gaya ya chat delete ho gayi to jawab chhod do
-  pendingChat = null; // typing dots hata do
-  if (owner === user?.uid && chats.includes(chat)){
+  pendingChat = null;
+  // Beech me chat ya history delete ho gayi to jawab chhod do
+  if (chats.includes(chat) && chat.messages.includes(asked)){
     chat.messages.push(reply); chat.updatedAt = Date.now();
-    saveChat(chat); renderList();
+    trimHistory(); persist(); renderList();
     if (current === chat){
       renderChat();
       const body = $("messages").lastElementChild?.querySelector(".md");
       if (body){ await reveal(body, reply.text); if (current === chat) renderChat(); }
     }
   }
-  setBusy(false); $("typing")?.remove(); updateQuota();
+  setBusy(false); $("typing")?.remove();
 }
 
 function send(){
@@ -595,7 +620,7 @@ function send(){
     current = { id:uid(), title:text.slice(0, 40), messages:[], updatedAt:Date.now() };
     chats.unshift(current);
   }
-  current.messages.push({ role:"user", text }); current.updatedAt = Date.now();
+  current.messages.push({ role:"user", text, t:Date.now() }); current.updatedAt = Date.now();
   $("input").value = ""; autosize();
   saveChat(current); renderList();
   respond(current);
@@ -603,7 +628,7 @@ function send(){
 function regenerate(){
   if (busy || !current || current.messages.at(-1)?.role !== "model") return;
   current.messages.pop();
-  respond(current, { fresh:true });
+  respond(current);
 }
 
 /* ---------- Composer ---------- */
@@ -659,7 +684,7 @@ function speak(text, btn){
 function showUser(){
   const name = user ? (user.displayName || user.email) : "Guest mode";
   $("userName").textContent = name;
-  $("userSub").textContent = user ? user.email : "Chats sirf is device par";
+  $("userSub").textContent = user ? user.email : "Login optional hai";
   $("avatar").textContent = user ? name[0].toUpperCase() : "G";
   $("authBtn").textContent = user ? "Logout" : "Sign in";
   $("adminBtn").hidden = !isAdmin();
@@ -667,7 +692,7 @@ function showUser(){
 }
 $("authBtn").onclick = async () => {
   closeDrawer();
-  if (!fb){ toast("Sign in ke liye Firebase keys paste karein. Abhi Guest mode hai."); return; }
+  if (!fb){ toast("Firebase abhi load nahi hua. Thodi der me try karein."); return; }
   if (user) await fb.auth.signOut(fb.authObj); else $("authDlg").showModal();
 };
 const authErrors = {
@@ -686,62 +711,39 @@ $("googleBtn").onclick = () => tryAuth(() => fb.auth.signInWithPopup(fb.authObj,
 $("emailForm").onsubmit = e => { e.preventDefault(); tryAuth(() => fb.auth.signInWithEmailAndPassword(fb.authObj, $("email").value, $("pass").value)); };
 $("signupBtn").onclick = () => { if ($("emailForm").reportValidity()) tryAuth(() => fb.auth.createUserWithEmailAndPassword(fb.authObj, $("email").value, $("pass").value)); };
 
-/* ---------- Admin ---------- */
+/* ---------- Stats + Admin (koi sawal ya key Firebase ko nahi jaati) ---------- */
+function bumpStat(field){
+  if (!fb) return;
+  fb.fs.setDoc(fb.fs.doc(fb.db, "app_stats", "summary"), { [field]:fb.fs.increment(1) }, { merge:true }).catch(e => console.warn(e));
+}
 async function loadAdmin(){
   if (!isAdmin()) return;
-  const { collection, doc, getDoc, getDocs, query, orderBy, limit, getCountFromServer, deleteDoc } = fb.fs;
   try{
-    const col = collection(fb.db, "qa_cache");
-    const [count, stat, recent] = await Promise.all([
-      getCountFromServer(col),
-      getDoc(doc(fb.db, "stats", today())),
-      getDocs(query(col, orderBy("createdAt", "desc"), limit(30)))
-    ]);
-    $("sCache").textContent = count.data().count;
-    $("sToday").textContent = stat.data()?.count || 0;
-    const list = $("cacheList"); list.textContent = "";
-    recent.forEach(d => {
-      const row = document.createElement("div"); row.className = "cache-row";
-      const q = document.createElement("span"); q.textContent = d.data().question; q.title = d.data().answer;
-      const view = document.createElement("button"); view.textContent = "👁️"; view.setAttribute("aria-label", "Jawab dekhein"); view.onclick = () => alert(d.data().answer.slice(0, 2000));
-      const del = document.createElement("button"); del.textContent = "✕"; del.setAttribute("aria-label", "Delete");
-      del.onclick = async () => { try{ await deleteDoc(d.ref); loadAdmin(); }catch{ toast("Delete nahi hua."); } };
-      row.append(q, view, del); list.append(row);
-    });
-  }catch(e){ console.warn(e); toast("Admin data load nahi hua. Firestore rules check karein."); }
+    const d = (await fb.fs.getDoc(fb.fs.doc(fb.db, "app_stats", "summary"))).data() || {};
+    $("sUnlocks").textContent = d.unlocks || 0; $("sQueries").textContent = d.queries || 0;
+  }catch(e){ console.warn(e); toast("Stats load nahi hue. Firestore rules check karein."); }
 }
 $("adminBtn").onclick = () => { closeDrawer(); $("adminDlg").showModal(); loadAdmin(); };
 $("refreshAdmin").onclick = loadAdmin;
-$("clearCache").onclick = async () => {
-  if (!isAdmin() || !confirm("Poora shared cache delete karein?")) return;
-  const { collection, query, limit, getDocs, writeBatch } = fb.fs;
-  try{
-    for (;;){
-      const snap = await getDocs(query(collection(fb.db, "qa_cache"), limit(400)));
-      if (snap.empty) break;
-      const batch = writeBatch(fb.db); snap.forEach(d => batch.delete(d.ref)); await batch.commit();
-    }
-    toast("Cache clear ho gaya ✅"); loadAdmin();
-  }catch(e){ console.warn(e); toast("Cache clear nahi hua."); }
-};
 
 /* ---------- Start ---------- */
 async function initFirebase(){
-  if (firebaseConfig.apiKey.startsWith("PASTE")) return;
   try{
     const base = `https://www.gstatic.com/firebasejs/${FB_VERSION}/firebase-`;
     const [app, auth, fs] = await Promise.all([import(base + "app.js"), import(base + "auth.js"), import(base + "firestore.js")]);
     const instance = app.initializeApp(firebaseConfig);
     fb = { auth, fs, authObj:auth.getAuth(instance), db:fs.getFirestore(instance) };
-    auth.onAuthStateChanged(fb.authObj, async u => {
-      const changed = (u?.uid || null) !== (user?.uid || null);
-      user = u; showUser(); updateQuota();
-      if (changed) await loadChats();
-    });
-  }catch(e){ console.warn(e); toast("Firebase load nahi hua. Guest mode me chal rahe hain."); }
+    auth.onAuthStateChanged(fb.authObj, u => { user = u; showUser(); });
+  }catch(e){ console.warn(e); }
 }
-setTheme(store.get("dreamy_theme", "dark"));
-showLang(); setBusy(false); showUser(); loadChats(); updateQuota(); initFirebase();
+if (LOGO_URL){
+  document.querySelectorAll("img.logo").forEach(i => i.src = LOGO_URL);
+  document.querySelectorAll(".logo-link").forEach(l => l.href = LOGO_URL);
+}
+  setTheme(store.get("dreamy_theme", "dark"));
+showLang(); setBusy(false); showUser(); loadChats();
+getKey() ? showApp() : showLock(false);
+initFirebase();
 addEventListener("offline", () => toast("📡 Aap offline ho gaye."));
 addEventListener("online", () => toast("✅ Wapas online!"));
 </script>
