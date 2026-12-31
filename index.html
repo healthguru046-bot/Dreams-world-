@@ -6,22 +6,23 @@
 <meta name="theme-color" content="#0b0b0e">
 <meta name="description" content="Dreamy - aapka smart AI dost. Padhai, coding, scripts aur ideas.">
 <title>✦ Dreamy</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%236366f1'/><stop offset='.5' stop-color='%23a855f7'/><stop offset='1' stop-color='%23ec4899'/></linearGradient></defs><path fill='url(%23g)' d='M50 88c-8-14-6-28 2-38-12 4-24 2-34-8 8 1 15-1 20-5-11-1-19-7-23-17 9 3 16 2 22-2-6-5-9-11-9-17 8 4 14 10 18 17 2-3 5-5 8-6-1 3-1 5 1 7 3-2 7-2 10 0 2 2 2 5 0 7 4 1 7 4 8 8-5-2-9-1-13 2 7 6 9 14 6 24 8-5 14-12 18-22-1 14-7 25-18 32 7 0 13-2 19-6-6 12-16 20-29 22 4 4 6 10 5 17-3-7-7-12-11-17z'/></svg>">
+<link rel="icon" class="logo-link" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" class="logo-link" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#0b0b0e;--panel:#111116;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);
-  --line:rgba(255,255,255,.09);--text:#ececf1;--muted:#9a9aab;--bar:rgba(22,22,29,.92);--code:#101017;
+  --line:rgba(255,255,255,.09);--text:#ececf1;--muted:#9a9aab;--bar:rgba(22,22,29,.88);--code:#101017;
   --grad:linear-gradient(100deg,#6366f1,#a855f7,#ec4899,#6366f1);
   --t-key:#c792ea;--t-str:#a5e075;--t-num:#f78c6c;--t-com:#6b7089;--t-fn:#82aaff;
 }
 [data-theme="light"]{
   --bg:#f7f7fb;--panel:#fff;--glass:rgba(20,20,50,.04);--glass2:rgba(20,20,50,.08);
-  --line:rgba(20,20,50,.11);--text:#17171f;--muted:#62627a;--bar:rgba(255,255,255,.94);--code:#f0f0f7;
+  --line:rgba(20,20,50,.11);--text:#17171f;--muted:#62627a;--bar:rgba(255,255,255,.92);--code:#f0f0f7;
   --t-key:#8b2fc9;--t-str:#2f7d32;--t-num:#b4520a;--t-com:#8a8a9e;--t-fn:#2a5bd7;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
-body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+body{background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #a855f7;outline-offset:2px}
@@ -29,36 +30,15 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 [hidden]{display:none!important}
 .grad-text{background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
 @keyframes flow{to{background-position:300% 0}}
-@keyframes pulse{50%{transform:scale(1.08)}}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}}
-@keyframes turn{to{transform:rotate(360deg)}}
-@keyframes bounce{50%{transform:translateY(-6px);opacity:.5}}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(236,72,153,.6)}100%{box-shadow:0 0 0 12px rgba(236,72,153,0)}}
 
-/* Dragon Logo */
-  .dragon-logo{width:32px;height:32px;flex:none;display:inline-block;filter:drop-shadow(0 0 10px rgba(168,85,247,.55))}
-.dragon-logo.lg{width:76px;height:76px;animation:pulse 2.8s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(168,85,247,.7))}
-
-/* Lock Screen */
-#lockScreen{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 0%,rgba(168,85,247,.18),transparent 55%),var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
-.lock-card{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:28px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:14px;animation:rise .45s ease both}
-.lock-card h1{font-size:1.8rem;font-weight:800;line-height:1.2}
-.lock-card p{color:var(--muted);font-size:.93rem}
-.key-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:14px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.38);color:#c084fc;text-decoration:none;font-size:.88rem;font-weight:600;transition:background .15s}
-.key-link:hover{background:rgba(168,85,247,.22)}
-.key-input-wrap{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:4px 6px 4px 12px}
-.key-input-wrap:focus-within{border-color:#a855f7}
-.key-input-wrap input{flex:1;min-width:0;background:none;border:0;outline:0;padding:10px 0;font-size:.95rem}
-.lock-note{font-size:.76rem;color:var(--muted);line-height:1.45}
-
-/* App Shell */
 #app{display:flex;height:100vh;height:100dvh}
+/* Sidebar */
 #sidebar{position:fixed;inset:0 auto 0 0;width:min(84vw,300px);background:var(--panel);border-right:1px solid var(--line);z-index:30;display:flex;flex-direction:column;gap:10px;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-105%);transition:transform .25s ease}
 body.drawer #sidebar{transform:none}
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
 body.drawer #scrim{opacity:1;pointer-events:auto}
-.brand-row{display:flex;align-items:center;gap:8px;font-size:1.3rem;font-weight:800}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass);min-height:44px;font-size:.92rem}
+.brand{font-size:1.35rem;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass);min-height:44px}
 .btn:hover{background:var(--glass2)}
 .btn.primary{background:var(--grad);background-size:300% 100%;color:#fff;border:0;font-weight:600;animation:flow 9s linear infinite}
 .btn.danger{color:#f87171}
@@ -66,58 +46,49 @@ body.drawer #scrim{opacity:1;pointer-events:auto}
 .group{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:12px 8px 4px}
 .chat-row{display:flex;align-items:center;border-radius:12px}
 .chat-row.active,.chat-row:hover{background:var(--glass2)}
-.chat-row .open{flex:1;text-align:left;padding:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem;min-width:0}
+.chat-row .open{flex:1;text-align:left;padding:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem;min-width:0}
 .chat-row .del{padding:10px;color:var(--muted)}
 .chat-row .del svg{width:16px;height:16px}
-.autoclean-badge{font-size:.72rem;color:var(--muted);text-align:center;padding:6px 10px;border-radius:10px;background:var(--glass);border:1px solid var(--line)}
-.sidebar-footer{display:flex;flex-direction:column;gap:8px}
-.profile{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
-.avatar{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:700;flex:none;font-size:.9rem}
-.profile-info{flex:1;min-width:0;line-height:1.25}
-.profile-info
-  small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:.72rem}
+.sponsor{border:1px dashed var(--line);border-radius:14px;padding:10px 14px;font-size:.82rem;color:var(--muted);background:var(--glass);text-align:left}
+.sponsor small{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.profile{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.profile div:nth-child(2){flex:1;min-width:0;line-height:1.3}
+.profile div:nth-child(2) span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}
+.profile small{color:var(--muted)}
 
-/* Banner Ads */
-.ad-banner{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px dashed rgba(168,85,247,.38);border-radius:14px;background:linear-gradient(90deg,rgba(99,102,241,.08),rgba(236,72,153,.08));font-size:.8rem;color:var(--muted);text-decoration:none}
-.ad-badge{background:var(--grad);color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.08em;padding:2px 6px;border-radius:6px;flex:none;text-transform:uppercase}
-.ad-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
-.ad-cta{color:#c084fc;font-weight:700;font-size:.74rem;flex:none}
-.top-ad-wrap{padding:0 10px 8px;border-bottom:1px solid var(--line);background:var(--bg);flex:none}
-.top-ad-wrap .ad-banner{max-width:820px;margin:0 auto}
-.inline-ad{margin:14px 0 6px}
-.inline-ad .ad-text{white-space:normal;line-height:1.3}
-
-/* Main Area */
+/* Main */
 main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
-header{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top));flex:none}
-header .brand-row{flex:1;font-size:1.12rem;min-width:0}
-.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;flex:none}
+header{display:flex;align-items:center;gap:6px;padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+header .brand{flex:1;font-size:1.15rem}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
 .icon:hover{background:var(--glass2)}
-.key-pill{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:.78rem;font-weight:600;white-space:nowrap}
-.key-pill:hover{background:var(--glass2);border-color:#a855f7}
+#quota{font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
 #scroller{flex:1;overflow-y:auto;overscroll-behavior:contain}
 .wrap{max-width:820px;margin:0 auto;padding:12px 16px 28px}
 
-#welcome{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px}
-#welcome .ad-banner{width:100%;max-width:560px}
-#welcome h1{font-size:clamp(1.7rem,6.5vw,2.6rem);line-height:1.2;animation:rise .6s ease both,flow 7s linear infinite}
+#welcome{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+#welcome .sponsor{width:100%;max-width:560px;text-align:center}
+.spark{font-size:4rem;line-height:1;filter:drop-shadow(0 0 22px rgba(168,85,247,.75));animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.14) rotate(20deg)}}
+#welcome h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.2;animation:rise .7s ease both,flow 7s linear infinite}
 #welcome p{color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:560px}
 .chip{text-align:left;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);line-height:1.35;transition:transform .15s,border-color .15s}
 .chip:hover{border-color:#a855f7;transform:translateY(-2px)}
-.chip b{display:block;font-size:.94rem}
-.chip small{color:var(--muted);font-size:.78rem}
+.chip b{display:block}
+.chip small{color:var(--muted)}
 
-/* Messages */
-.msg{margin:16px 0;animation:rise .25s ease both}
+.msg{margin:18px 0;animation:rise .25s ease both}
 .msg.user{display:flex;justify-content:flex-end}
 .msg.user .bubble{background:var(--glass2);border:1px solid var(--line);border-radius:20px 20px 4px 20px;padding:10px 16px;max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere}
-.who{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.86rem;margin-bottom:6px}
-.who .dragon-logo{width:22px;height:22px}
+.who{font-weight:700;font-size:.85rem;margin-bottom:4px}
+.tag{font-size:.7rem;color:var(--muted);font-weight:400;margin-left:8px}
 .md{overflow-wrap:anywhere}
 .md>*{margin-bottom:.75em}
 .md h1,.md h2,.md h3,.md h4{line-height:1.3;margin-top:1em}
-.md h1{font-size:1.4rem}.md h2{font-size:1.2rem}.md h3{font-size:1.08rem}
+.md h1{font-size:1.45rem}.md h2{font-size:1.25rem}.md h3{font-size:1.1rem}
 .md ul,.md ol{padding-left:1.4em}
 .md a{color:#818cf8}
 .md blockquote{border-left:3px solid #a855f7;padding-left:12px;color:var(--muted)}
@@ -128,210 +99,277 @@ header .brand-row{flex:1;font-size:1.12rem;min-width:0}
 .md :not(pre)>code{background:var(--glass2);border-radius:6px;padding:1px 6px;font-size:.88em}
 .codebox{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
 .codehead{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 4px 14px;font-size:.75rem;color:var(--muted);border-bottom:1px solid var(--line)}
-.codehead button{padding:6px 10px;border-radius:8px;font-weight:600}
-.codehead button:hover{background:var(--glass2)}
+.codehead button{padding:6px 10px;border-radius:8px}
 .codebox pre{overflow-x:auto;padding:12px 14px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
 .hljs-keyword,.hljs-selector-tag,.hljs-built_in,.hljs-name{color:var(--t-key)}
 .hljs-string,.hljs-attr,.hljs-addition{color:var(--t-str)}
 .hljs-number,.hljs-literal,.hljs-deletion{color:var(--t-num)}
 .hljs-comment,.hljs-quote{color:var(--t-com);font-style:italic}
 .hljs-title,.hljs-section{color:var(--t-fn)}
-.actions{display:flex;gap:2px;flex-wrap:wrap;color:var(--muted);margin-top:4px}
-.actions button{width:38px;height:38px;display:grid;place-items:center;border-radius:10px}
+.actions{display:flex;gap:2px;flex-wrap:wrap;color:var(--muted)}
+.actions button{width:40px;height:40px;display:grid;place-items:center;border-radius:10px}
 .actions button:hover{background:var(--glass2)}
 .actions button.on{color:#c084fc;background:var(--glass2)}
 .actions svg{width:17px;height:17px}
 .dots i{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:#a855f7;animation:bounce 1s infinite}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-6px);opacity:.5}}
 
-/* Composer */.composer{padding:6px 10px calc(10px + env(safe-area-inset-bottom));flex:none;position:relative}
-.tool-strip{max-width:820px;margin:0 auto 6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
-.tool-strip::-webkit-scrollbar{display:none}
-.tool-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:.76rem;font-weight:600;white-space:nowrap;flex:none;transition:all .15s}
-.tool-chip:hover,.tool-chip.active{background:rgba(168,85,247,.18);border-color:#a855f7;color:#e9d5ff}
-[data-theme="light"] .tool-chip.active{color:#6b21a8}
-.attach-preview{max-width:820px;margin:0 auto 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.att-item{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:.78rem;max-width:260px}
-.att-item img{width:38px;height:38px;border-radius:10px;object-fit:cover;flex:none}
-.att-icon{width:34px;height:34px;border-radius:10px;background:var(--glass2);display:grid;place-items:center;font-size:1rem;flex:none}
-.att-meta{flex:1;min-width:0;line-height:1.2}
-.att-meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.78rem}
-.att-meta small{color:var(--muted);font-size:.68rem}
-.att-x{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:.9rem;flex:none}
-.att-x:hover{background:var(--glass2);color:#f87171}
-.active-mode-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:linear-gradient(90deg,rgba(99,102,241,.22),rgba(236,72,153,.22));border:1px solid rgba(168,85,247,.5);font-size:.76rem;font-weight:700}
-.active-mode-pill button{font-size:.85rem;color:var(--text);padding:0 2px}
-#attachMenu{position:absolute;left:12px;bottom:calc(100% + 4px);width:min(92vw,310px);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 18px 48px rgba(0,0,0,.55);z-index:45;display:grid;grid-template-columns:1fr 1fr;gap:8px;animation:rise .18s ease both}
-.menu-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:11px;border-radius:14px;border:1px solid var(--line);background:var(--glass);text-align:left;font-size:.82rem;font-weight:600}
-.menu-tile:hover{background:var(--glass2);border-color:#a855f7}
-.menu-tile span{font-size:1.25rem;line-height:1}
-.menu-tile small{color:var(--muted);font-size:.68rem;font-weight:400}
+/* Composer */
+.composer{padding:0 10px calc(10px + env(safe-area-inset-bottom))}
 .pill{max-width:820px;margin:0 auto;display:flex;align-items:flex-end;gap:2px;background:var(--bar);border:1px solid var(--line);border-radius:28px;padding:5px;box-shadow:0 8px 32px rgba(99,102,241,.18);backdrop-filter:blur(16px)}
 .pill:focus-within{border-color:#8b5cf6}
-#plusBtn{font-size:1.35rem;font-weight:500;color:var(--text)}
 #input{flex:1;min-width:0;background:none;border:0;outline:0;resize:none;max-height:160px;padding:10px 6px;line-height:1.5}
 #lang{font-size:.75rem;font-weight:700;color:var(--muted)}
 #mic.listening{color:#fff;background:#ec4899;animation:ring 1.2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(236,72,153,.6)}100%{box-shadow:0 0 0 12px rgba(236,72,153,0)}}
 #send{background:var(--grad);color:#fff}
-#send:disabled{opacity:.5}
+#send:disabled{opacity:.55}
 .spin{width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
 .hint{text-align:center;font-size:.7rem;color:var(--muted);margin-top:5px}
 
-/* Canvas Live Editor Modal */
-#canvasDlg{width:min(98vw,1080px);height:min(92dvh,780px);max-height:92dvh;padding:0;overflow:hidden;border-radius:22px}
-#canvasDlg[open]{display:flex;flex-direction:column}
-.canvas-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
-.canvas-head h2{margin:0;flex:1;font-size:1rem;display:flex;align-items:center;gap:6px}
-.canvas-tabs{display:flex;gap:4px;background:var(--glass);padding:3px;border-radius:10px;border:1px solid var(--line)}
-.canvas-tabs button{padding:5px 10px;border-radius:8px;font-size:.76rem;font-weight:600;color:var(--muted)}
-.canvas-tabs button.active{background:var(--grad);color:#fff}
-.canvas-body{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0;background:var(--bg)}
-.canvas-body.only-code{grid-template-columns:1fr}
-.canvas-body.only-code #canvasPreviewWrap{display:none}
-.canvas-body.only-preview{grid-template-columns:1fr}
-.canvas-body.only-preview #canvasCode{display:none}
-#canvasCode{width:100%;height:100%;border:0;outline:0;resize:none;padding:14px;background:#0e0e14;color:#e5e7eb;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;border-right:1px solid var(--line)}
-#canvasPreviewWrap{width:100%;height:100%;background:#fff;position:relative}
-#canvasPreview{width:100%;height:100%;border:0;background:#fff}
-.canvas-foot{display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--line);background:var(--panel);flex:none;flex-wrap:wrap}
-.canvas-foot .btn{min-height:36px;padding:6px 12px;font-size:.8rem}
-@media (max-width:720px){
-  .canvas-body{grid-template-columns:1fr}
-  .canvas-body:not(.only-preview):not(.only-code) #canvasPreviewWrap{border-top:1px solid var(--line)}
+/* Modals */
+dialog{margin:auto;width:min(94vw,460px);max-height:86dvh;overflow-y:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+dialog h2{font-size:1.15rem;margin-bottom:14px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.field{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--glass)}
+.stat b{display:block;font-size:1.6rem}
+.stat small{color:var(--muted)}
+.cache-row{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:.86rem}
+.cache-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--panel);border:1px solid #8b5cf6;border-radius:14px;padding:9px 16px;font-size:.87rem;z-index:50;width:max-content;max-width:90vw;text-align:center}
+
+img.logo{width:30px;height:30px;border-radius:9px;vertical-align:middle;object-fit:cover}
+header .brand,#sidebar>.brand{display:flex;align-items:center;gap:8px}
+img.logo.big{width:92px;height:92px;border-radius:26px;box-shadow:0 0 48px rgba(168,85,247,.55);animation:float 3.5s ease-in-out infinite;flex:none}
+@keyframes float{50%{transform:translateY(-8px)}}
+#lock{height:100vh;height:100dvh;overflow-y:auto;padding:24px 16px;display:flex;background:radial-gradient(circle at 50% 0,rgba(139,92,246,.22),transparent 60%)}
+.card{margin:auto;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.card h1{font-size:1.8rem;line-height:1.25}
+.card ol{text-align:left;padding:14px 14px 14px 34px;border:1px solid var(--line);background:var(--glass);border-radius:16px;font-size:.92rem;width:100%}
+.card .btn,.card form{width:100%}
+a.btn{text-decoration:none;color:inherit}
+.keyrow{display:flex;gap:8px}.keyrow .field{min-width:0}.card .keyrow .btn{width:56px;flex:none}
+.err{color:#f87171;font-size:.9rem}
+.note{font-size:.8rem;color:var(--muted)}
+#saved{font-size:.78rem;color:var(--muted);text-align:center}
+#tray{max-width:820px;margin:0 auto 6px;display:flex;gap:6px;flex-wrap:wrap}
+#tray:empty{display:none}
+.att{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:4px 10px;font-size:.82rem;max-width:100%}
+.att img{width:32px;height:32px;object-fit:cover;border-radius:6px}
+.att span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}
+.bubble .att{margin-bottom:6px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grid .btn{justify-content:flex-start;text-align:left}
+.media img,.media video{max-width:100%;border-radius:16px;display:block;margin-bottom:6px}
+.media audio{width:100%}
+.sources{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;font-size:.8rem}
+.sources a,.warn a{color:#818cf8}
+.sources a{border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none}
+.suggest{width:100%;height:54px;border:0;border-radius:12px}
+.warn{font-size:.82rem;border:1px solid #d97706;border-radius:12px;padding:8px 12px;margin-bottom:8px}
+#canvasDlg{width:min(96vw,900px);max-height:94dvh}
+#code{min-height:34dvh;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+#frame{width:100%;height:36dvh;border:1px solid var(--line);border-radius:12px;background:#fff}
+#pad{width:100%;background:#fff;border-radius:12px;touch-action:none;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+@media (min-width:900px){
+  #sidebar{position:static;transform:none;width:280px;flex:none}
+  #scrim{display:none}
+  body.collapsed #sidebar{display:none}
+  body:not(.collapsed) header .brand{visibility:hidden}
 }
-/* ... existing code ... -->
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="lock" hidden>
+  <div class="card">
+    <img class="logo big" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E" alt="Dreamy logo">
+    <h1 class="grad-text">Welcome to Dreamy</h1>
+    <p>Chat shuru karne ke liye apni Gemini API key daalein.</p>
+    <a class="btn" href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">Get Free API Key from Google AI Studio ↗</a>
+    <ol>
+      <li>Upar wala button dabayein aur Google account se sign in karein.</li>
+      <li><b>Create API key</b> dabayein.</li>
+      <li>Key copy karein, neeche paste karke unlock karein.</li>
+    </ol>
+    <form class="stack" id="keyForm">
+      <div class="keyrow">
+        <input class="field" id="keyInput" type="password" placeholder="Gemini API key yahan paste karein" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gemini API key">
+        <button class="btn" type="button" id="eye" aria-label="Key dikhayein ya chhupayein">👁️</button>
+      </div>
+      <div class="err" id="keyErr" role="alert"></div>
+      <button class="btn primary" id="unlockBtn" type="submit">Save &amp; Unlock Dreamy</button>
+    </form>
+    <button class="btn" id="keyCancel" type="button" hidden>Wapas chat par</button>
+    <p class="note">🔒 Aapki API key aur chat sirf aapke mobile mein hi save rehti hai — hamare server par kuch bhi store nahi hota.</p>
+    <p class="note">Jawab ke liye aapke sawal seedhe Google Gemini ko bheje jaate hain.</p>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <aside id="sidebar" aria-label="Menu">
+    <div class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E" alt=""><span class="grad-text">✦ Dreamy</span></div>
+    <button class="btn primary" id="newChat">+ New Chat</button>
+    <div id="chatList"></div>
+    <div id="saved"></div>
+    <button class="btn danger" id="clearSide">Clear All Local History</button>
+    <!-- SPONSORED SLOT (sidebar): apna ad yahan lagayein -->
+    <div class="sponsor"><small>Sponsored</small>Yahan aapka ad aa sakta hai ✨</div>
+    <button class="btn" id="adminBtn" hidden>🛡️ Admin</button>
+    <button class="btn" id="settingsBtn">⚙️ Settings</button>
+    <div class="profile">
+      <div class="avatar" id="avatar">G</div>
+      <div><span id="userName">Guest mode</span><span><small id="userSub">Chats sirf is device par</small></span></div>
+      <button class="btn" id="authBtn">Sign in</button>
+    </div>
+  </aside>
+  <div id="scrim"></div>
+
+  <main>
+    <header>
+      <button class="icon" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <div class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E" alt=""><span class="grad-text">✦ Dreamy</span></div>
+            <button class="icon" id="themeBtn" aria-label="Dark ya Light mode"></button>
+    </header>
+
+    <div id="scroller">
+      <div class="wrap" id="welcome">
+        <!-- SPONSORED SLOT (home): apna ad yahan lagayein -->
+        <div class="sponsor"><small>Sponsored</small>Yahan aapka ad aa sakta hai ✨</div>
+        <img class="logo big" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%236366f1'/%3E%3Cstop offset='.55' stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Cpath d='M48 20a31 31 0 1 0 31 40A26 26 0 0 1 48 20z' fill='%23fff'/%3E%3Cpath d='M70 17l4 12 12 4-12 4-4 12-4-12-12-4 12-4z' fill='%23fff'/%3E%3C/svg%3E" alt="Dreamy logo">
+        <h1 class="grad-text">Hello! Main hoon Dreamy</h1>
+        <p>Aaj kya banayein, kya seekhein?</p>
+        <div class="chips">
+          <button class="chip" data-p="Mujhe photosynthesis ke short revision notes bana do, important points aur ek table ke saath."><b>📚 Padhai &amp; Notes</b><small>Revision notes banao</small></button>
+          <button class="chip" data-p="Python me ek simple calculator ka code likho aur har step samjhao."><b>💻 Coding Helper</b><small>Code likho, samjho</small></button>
+          <button class="chip" data-p="Ek 30-second YouTube Shorts script likho 'subah ki achhi aadatein' par, strong hook ke saath."><b>🎬 Shorts Script</b><small>Hook se CTA tak</small></button>
+          <button class="chip" data-p="Mujhe ek creative idea do jise main 1 ghante me try kar sakun."><b>💡 Daily Idea</b><small>Kuch naya try karo</small></button>
+        </div>
+      </div>
+      <div class="wrap" id="messages" aria-live="polite"></div>
+    </div>
+
     <div class="composer">
-      <!-- Quick Studio Tool Chips -->
-      <div class="tool-strip" aria-label="Creative tools">
-        <button class="tool-chip" data-tool="image">🎨 Create Image</button>
-        <button class="tool-chip" data-tool="video">🎬 Create Video</button>
-        <button class="tool-chip" data-tool="music">🎵 Create Music</button>
-        <button class="tool-chip" data-tool="canvas">🖌️ Canvas</button>
-        <button class="tool-chip" id="quickPhotoBtn">🖼️ Photo Choose</button>
-        <button class="tool-chip" id="quickCamBtn">📷 Photo Click</button>
-        <button class="tool-chip" id="quickFileBtn">📄 File</button>
-      </div>
-
-      <!-- Attachment & Active Mode Preview Bar -->
-      <div class="attach-preview" id="attachPreview" hidden></div>
-
-      <!-- Plus (+) Attachment & Creative Menu -->
-      <div id="attachMenu" hidden>
-        <button class="menu-tile" type="button" id="mPhotoChoose"><span>🖼️</span>Photo Choose<small>Gallery se image</small></button>
-        <button class="menu-tile" type="button" id="mPhotoClick"><span>📷</span>Photo Click<small>Seedha camera se</small></button>
-        <button class="menu-tile" type="button" id="mFileSelect"><span>📄</span>File Select<small>PDF, TXT, Code</small></button>
-        <button class="menu-tile" type="button" data-tool="image"><span>🎨</span>Create Image<small>Photo / Art prompt</small></button>
-        <button class="menu-tile" type="button" data-tool="video"><span>🎬</span>Create Video<small>Script &amp; Veo prompt</small></button>
-        <button class="menu-tile" type="button" data-tool="music"><span>🎵</span>Create Music<small>Lyrics &amp; Suno style</small></button>
-        <button class="menu-tile" type="button" data-tool="canvas" style="grid-column:span 2;flex-direction:row;align-items:center;gap:10px"><span>🖌️</span><div>Canvas Studio<small style="display:block">Live HTML/CSS/JS Editor + Preview</small></div></button>
-      </div>
-
-      <!-- Hidden File Inputs -->
-      <input type="file" id="photoInput" accept="image/*" hidden>
-      <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
-      <input type="file" id="fileInput" accept=".pdf,.txt,.csv,.md,.html,.css,.js,.py,.json" hidden>
-
+      <div id="tray"></div>
       <div class="pill">
-        <button class="icon" id="plusBtn" type="button" aria-label="Attach photo, file ya tool">+</button>
+        <button class="icon" id="plus" aria-label="Aur features"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <button class="icon" id="lang" aria-label="Voice language badlein">हि</button>
-        <textarea id="input" rows="1" placeholder="Dreamy se poochho..." maxlength="4000" aria-label="Message"></textarea>
-  <button class="icon" id="mic" aria-label="Voice input"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <textarea id="input" rows="1" placeholder="Poochho..." maxlength="4000" aria-label="Message"></textarea>
+        <button class="icon" id="mic" aria-label="Voice input"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <button class="icon" id="send" aria-label="Send" disabled></button>
       </div>
-      <div class="hint">Dreamy galti kar sakti hai. Auto-clean: max 50 sawal saved.</div>
+      <div class="hint">Dreamy galti kar sakti hai. Zaroori baatein check kar lein.</div>
     </div>
   </main>
 </div>
 
-<!-- Interactive Live Canvas Modal -->
-<dialog id="canvasDlg">
-  <div class="canvas-head">
-    <h2>🖌️ Dreamy Canvas</h2>
-    <div class="canvas-tabs">
-      <button type="button" id="cvTabSplit" class="active">Split</button>
-      <button type="button" id="cvTabCode">Code</button>
-      <button type="button" id="cvTabPreview">Preview</button>
-    </div>
-    <button class="icon" type="button" data-close aria-label="Close Canvas" style="width:36px;height:36px">✕</button>
-  </div>
-  <div class="canvas-body" id="canvasBody">
-    <textarea id="canvasCode" spellcheck="false" placeholder="Yahan HTML / CSS / JS code likhein ya AI se banwayein..."></textarea>
-    <div id="canvasPreviewWrap">
-      <iframe id="canvasPreview" title="Canvas Live Preview" sandbox="allow-scripts allow-modals"></iframe>
-    </div>
-  </div>
-  <div class="canvas-foot">
-    <button class="btn primary" type="button" id="cvRunBtn">▶ Run Preview</button>
-    <button class="btn" type="button" id="cvCopyBtn">📋 Copy Code</button>
-    <button class="btn" type="button" id="cvAskBtn">✨ Canvas Mode On</button>
-  </div>
-</dialog>
-
-<!-- Settings Dialog -->
 <dialog id="settingsDlg">
-  <h2>⚙️ Settings</h2>
+  <h2>Settings</h2>
   <div class="stack">
-    <label>AI Mode
+    <label>Model
       <select class="field" id="mode">
-        <option value="fast">⚡ Fast (jaldi jawab)</option>
-        <option value="smart">✨ Smart (balanced)</option>
-        <option value="deep">🧠 Deep (detail mein)</option>
+        <option value="gemini-3.5-flash-lite">⚡ Flash Lite (tez)</option>
+        <option value="gemini-3.8-flash">🧠 Flash 3.8 (zyada samajhdar)</option>
       </select>
     </label>
-    <div class="autoclean-badge" id="settingsCleanInfo">🧹 Auto-clean chalu hai: max 50 sawal save rahenge</div>
+    <button class="btn" id="changeKey">🔑 API key dekhein / badlein</button>
+    <button class="btn danger" id="deleteKey">API key delete karein (app lock)</button>
     <button class="btn" id="themeBtn2">🌗 Dark / Light badlein</button>
-    <button class="btn" id="settingsKeyBtn">🔑 Gemini API Key Badlein / Lock</button>
-    <button class="btn danger" id="clearBtn">🗑️ Saari chat history delete karein</button>
+    <button class="btn danger" id="clearBtn">🗑️ Clear All Local History</button>
     <button class="btn" data-close>Band karein</button>
   </div>
 </dialog>
 
-<!-- Custom Confirm Dialog (No browser alert/confirm) -->
-<dialog id="confirmDlg">
-  <h2 id="confirmTitle">Confirm</h2>
-  <p id="confirmMsg" style="color:var(--muted);font-size:.92rem"></p>
-  <div class="confirm-btns">
-    <button class="btn" id="confirmCancel">Cancel</button>
-    <button class="btn danger" id="confirmOk">Haan, Karein</button>
-  </div>
-</dialog>
-
-<!-- Auth Dialog (Google + Email Sign In) -->
 <dialog id="authDlg">
-  <h2>Sign in to Dreamy</h2>
+  <h2>Sign in</h2>
   <div class="stack">
     <button class="btn primary" id="googleBtn">Continue with Google</button>
     <form class="stack" id="emailForm">
       <input class="field" id="email" type="email" placeholder="Email" autocomplete="email" required>
       <input class="field" id="pass" type="password" placeholder="Password (min 6)" autocomplete="current-password" minlength="6" required>
-      <button class="btn" type="submit">Email se Sign in</button>
-      <button class="btn" type="button" id="signupBtn">Naya Account Banayein</button>
+      <button class="btn" type="submit">Email se sign in</button>
+      <button class="btn" type="button" id="signupBtn">Naya account banayein</button>
     </form>
-    <button class="btn" data-close>Guest ke roop mein chalein</button>
+    <button class="btn" data-close>Guest ke roop me chalein</button>
   </div>
 </dialog>
 
-<!-- Admin Dialog -->
 <dialog id="adminDlg">
   <h2>🛡️ Admin Panel</h2>
   <div class="stack">
-    <p style="color:var(--muted);font-size:.86rem">Signed in as <b>healthguru046@gmail.com</b></p>
     <div class="stats">
-      <div class="stat"><b id="sLocalChats">0</b><small>Saved Chats</small></div>
-      <div class="stat"><b id="sTotalQs">0/50</b><small>Total Sawal (Cap)</small></div>
+      <div class="stat"><b id="sUnlocks">–</b><small>Total app unlocks</small></div>
+      <div class="stat"><b id="sQueries">–</b><small>Total queries</small></div>
     </div>
+    <button class="btn" id="refreshAdmin">Refresh</button>
     <button class="btn" data-close>Band karein</button>
+  </div>
+</dialog>
+
+<input type="file" id="pickPhoto" accept="image/*" multiple hidden>
+<input type="file" id="pickCamera" accept="image/*" capture="environment" hidden>
+<input type="file" id="pickFile" accept=".pdf,.txt,.md,.csv,.json,.js,.py,.html,.css,.java,.c,.cpp,.xml,image/*,audio/*,video/*" multiple hidden>
+
+<dialog id="plusDlg">
+  <h2>Kya karna hai?</h2>
+  <div class="grid">
+    <button class="btn" data-pick="pickPhoto">🖼️ Photo chunein</button>
+    <button class="btn" data-pick="pickCamera">📷 Photo click karein</button>
+    <button class="btn" data-pick="pickFile">📎 File chunein</button>
+    <button class="btn" id="openCanvas">📝 Canvas</button>
+    <button class="btn" data-make="image">🎨 Image banayein</button>
+    <button class="btn" data-make="video">🎬 Video banayein</button>
+    <button class="btn" data-make="music">🎵 Music banayein</button>
+    <button class="btn" data-close>Band karein</button>
+  </div>
+  <p class="note" style="margin-top:10px">Image, video aur music ke liye billing wali (paid) Gemini API key chahiye.</p>
+</dialog>
+
+<dialog id="canvasDlg">
+  <h2>📝 Canvas</h2>
+  <div class="stack">
+    <div class="row">
+      <button class="btn" id="tabCode">Code / Text</button>
+      <button class="btn" id="tabDraw">✏️ Drawing</button>
+      <button class="btn" data-close>✕ Band</button>
+    </div>
+    <div class="stack" id="codeView">
+      <textarea class="field" id="code" placeholder="Yahan likhein ya HTML code paste karein..." spellcheck="false"></textarea>
+      <div class="row">
+        <button class="btn primary" id="run">▶ Preview</button>
+        <button class="btn" id="codeCopy">Copy</button>
+        <button class="btn" id="codeSave">Download</button>
+        <button class="btn" id="codeAsk">Dreamy se poochho</button>
+      </div>
+      <iframe id="frame" sandbox="allow-scripts" title="Preview" hidden></iframe>
+    </div>
+    <div class="stack" id="drawView" hidden>
+      <canvas id="pad" width="900" height="700"></canvas>
+      <div class="row">
+        <input type="color" id="color" value="#111111" aria-label="Rang" style="width:54px;height:44px">
+        <button class="btn" id="padClear">Saaf karein</button>
+        <button class="btn" id="padSave">Download</button>
+        <button class="btn primary" id="padAsk">Dreamy se poochho</button>
+      </div>
+    </div>
   </div>
 </dialog>
 
 <div id="toast" role="status" hidden></div>
 
-<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
 
 <script type="module">
-/* ================= FIREBASE CONFIG (Dreamy - dream-319e5) ================= */
+/* ================= CONFIG — sirf yahi badalna hai ================= */
+// Firebase web config (ye public hota hai; suraksha firestore.rules se aati hai)
 const firebaseConfig = {
   apiKey: "AIzaSyCHImlZq39h8k_IsArYqrK7EloT6-a7HDM",
   authDomain: "dream-319e5.firebaseapp.com",
@@ -340,171 +378,47 @@ const firebaseConfig = {
   messagingSenderId: "127347908288",
   appId: "1:127347908288:web:2d0b70e3cb27a2ebac1725"
 };
+
 const ADMIN_EMAIL = "healthguru046@gmail.com";
-const FB_VERSION = "10.14.1";
-/* ========================================================================== */
+const MAX_QA = 50;                       // isse zyada par sabse purana sawal-jawab delete
+const TEST_MODEL = "gemini-3.5-flash-lite";
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+const LOGO_URL = "";                     // apna licensed logo: file repo me daalein, yahan "logo.png" likhein
+const FB_VERSION = "13.5.1";
+/* ================================================================= */
 
-const GEMINI_MODEL = "gemini-3.5-flash-lite";
-const MAX_QUESTIONS = 50; // Strict rolling cap: 50 user questions max
-const KEY_STORAGE = "dreamy_gemini_api_key";
-const CHAT_STORAGE = "dreamy_chats_guest_v2";
-let activeTool = null; // null | "image" | "video" | "music" | "canvas"
-let pendingAttachment = null; // { kind: "image"|"pdf"|"text", name, size, mimeType, base64?, text?, previewUrl? }
+const $ = id => document.getElementById(id);
 const store = {
-  get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch{ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} },
-  rawGet(k){ try{ return localStorage.getItem(k) || ""; }catch{ return ""; } },
-  rawSet(k, v){ try{ localStorage.setItem(k, v); }catch{} },
-  remove(k){ try{ localStorage.removeItem(k); }catch{} }
+  get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{} }
 };
-
-const ICON = {send:'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+const ICON = {
+  send:'<svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
   sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>',
-  moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>',
+  moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.500 4a7 7 0 0 0 10.5 10.500z"/></svg>',
   copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>',
   redo:'<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6M20 5v6h-6"/></svg>',
-  up:'<svg viewBox="0 0 24 24"><path d="M7 10v10H4V10zM7 10l4-7c2 0 3 1.5 2.5 4L13 9h5.5a2 2 0 0 1 2 2.4l-1.5 7a2 2 0 0 1-2 1.6H7"/></svg>',
-  down:'<svg viewBox="0 0 24 24"><path d="M17 14V4h3v10zM17 14l-4 7c-2 0-3-1.5-2.5-4L11 15H5.5a2 2 0 0 1-2-2.4L5 5.6A2 2 0 0 1 7 4h10"/></svg>',
-  speak:'<svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg>',
+  up:'<svg viewBox="0 0 24 24"><path d="M7 10v10H4V10zM7 10l4-7c2 0 3 1.500 2.500 4L13 9h5.500a2 2 0 0 1 2 2.400l-1.500 7a2 2 0 0 1-2 1.600H7"/></svg>',
+  down:'<svg viewBox="0 0 24 24"><path d="M17 14V4h3v10zM17 14l-4 7c-2 0-3-1.500-2.500-4L11 15H5.500a2 2 0 0 1-2-2.400L5 5.600A2 2 0 0 1 7 4h10"/></svg>',
+  speak:'<svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.500 8.500a5 5 0 0 1 0 7M18.500 6a9 9 0 0 1 0 12"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
 };
 
-let apiKey = store.rawGet(KEY_STORAGE).trim();
-let chats = store.get(CHAT_STORAGE, []);
-let current = null, busy = false, skipReveal = false, pendingChat = null;
-let fb = null, user = null, cloudLoaded = 0;
+let fb = null, user = null, chats = [], current = null, busy = false, skipReveal = false;
 
 /* ---------- Helpers ---------- */
 let toastTimer;
-function toast(msg){
-  const t = $("toast"); t.textContent = msg; t.hidden = false;
+  function toast(msg){
+    const t = $("toast"); t.textContent = msg; t.hidden = false;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3200);
 }
+const today = () => new Date().toLocaleDateString("en-CA");
+const isAdmin = () => !!user && user.emailVerified && user.email?.toLowerCase() === ADMIN_EMAIL;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const isAdmin = () => !!user && user.email?.toLowerCase() === ADMIN_EMAIL;
-
 async function copyText(text){
-  try{
-    if (navigator.clipboard && window.isSecureContext){
-      await navigator.clipboard.writeText(text);
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); ta.remove();
-    }
-    toast("Copy ho gaya ✅");
-  }catch{
-    toast("Copy nahi ho paya, text ko long-press karein.");
-  }
+  try{ await navigator.clipboard.writeText(text); toast("Copy ho gaya ✅"); }
+  catch{ toast("Copy nahi ho paya, text ko long-press karein."); }
 }
-
-function askConfirm(title, msg, onOk){
-  const dlg = $("confirmDlg");
-  $("confirmTitle").textContent = title;
-  $("confirmMsg").textContent = msg;
-  const ok = $("confirmOk"), cancel = $("confirmCancel");
-  const done = () => dlg.close();
-  ok.onclick = () => { done(); onOk(); };
-  cancel.onclick = done;
-  dlg.showModal();
-}
-
-/* ---------- 50-Question Rolling History Cap (Phone Storage Protection) ---------- */
-function countTotalQuestions(list = chats){
-  let n = 0;
-  for (const c of list){
-    if (!Array.isArray(c.messages)) continue;
-    for (const m of c.messages){ if (m.role === "user") n++; }
-  }
-  return n;
-}
-
-function updateAutoCleanUI(){
-  const total = countTotalQuestions();
-  $("autoCleanBadge").textContent = `🧹 Auto-clean: ${total}/${MAX_QUESTIONS} sawal`;
-  $("settingsCleanInfo").textContent = `🧹 Auto-clean: ${total}/${MAX_QUESTIONS} sawal saved (50 ke baad purane apne aap delete ho jate hain)`;
-}
-
-function enforceQuestionLimit(){
-  // Sort newest first so we keep the latest 50 questions
-  chats.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  let total = countTotalQuestions();
-  const removedIds = [];
-  const modifiedChats = [];
-
-  // Delete oldest questions/chats until total <= MAX_QUESTIONS
-  for (let i = chats.length - 1; i >= 0 && total > MAX_QUESTIONS; i--){
-    const c = chats[i];
-    if (!Array.isArray(c.messages) || c.messages.length === 0){
-      removedIds.push(c.id);
-      chats.splice(i, 1);
-      continue;
-    }
-    let changed = false;
-    while (c.messages.length > 0 && total > MAX_QUESTIONS){
-      const first = c.messages.shift();
-      if (first.role === "user"){
-        total--;
-        // Also drop paired AI reply right after it if present
-        if (c.messages[0]?.role === "model") c.messages.shift();
-      }
-      changed = true;
-    }
-    if (c.messages.length === 0){
-      removedIds.push(c.id);
-      if (current === c) current = null;
-      chats.splice(i, 1);
-    } else if (changed){
-      modifiedChats.push(c);
-    }
-  }
-  updateAutoCleanUI();
-  return { removedIds, modifiedChats };
-}
-
-/* ---------- Lock Screen Logic (Strict BYOK) ---------- */
-function syncLockUI(){
-  const unlocked = !!apiKey;
-  $("lockScreen").hidden = unlocked;
-  $("app").hidden = !unlocked;
-  if (!unlocked) $("lockKeyInput").value = "";
-}
-
-function unlockWithKey(){
-  const val = $("lockKeyInput").value.trim();
-  if (!val || val.length < 15){
-    toast("Kripya sahi Gemini API key paste karein.");
-    return;
-  }
-  apiKey = val;
-  store.rawSet(KEY_STORAGE, apiKey);
-  syncLockUI();
-  toast("Dreamy unlock ho gaya! ✅");
-}
-
-function lockAndClearKey(){
-  askConfirm("API Key Badlein / Lock", "Aapki saved Gemini API key remove hokar app wapas lock ho jayega. Pakka karein?", () => {
-apiKey = "";
-    store.remove(KEY_STORAGE);
-    stopSpeaking();
-    stopListening();
-    closeDrawer();
-    $("settingsDlg").close();
-    syncLockUI();
-    toast("App lock ho gaya. Nayi key dalein.");
-  });
-}
-
-$("toggleKeyEye").onclick = () => {
-  const inp = $("lockKeyInput");
-  inp.type = inp.type === "password" ? "text" : "password";
-};
-$("unlockBtn").onclick = unlockWithKey;
-$("lockKeyInput").addEventListener("keydown", e => { if (e.key === "Enter") unlockWithKey(); });
-$("headerKeyBtn").onclick = lockAndClearKey;
-$("sidebarLockBtn").onclick = lockAndClearKey;
-$("settingsKeyBtn").onclick = lockAndClearKey;
 
 /* ---------- Theme & UI ---------- */
 function setTheme(t){
@@ -519,16 +433,17 @@ const closeDrawer = () => document.body.classList.remove("drawer");
 $("menuBtn").onclick = () => document.body.classList.toggle(wide() ? "collapsed" : "drawer");
 $("scrim").onclick = closeDrawer;
 $("themeBtn").onclick = $("themeBtn2").onclick = toggleTheme;
-$("settingsBtn").onclick = () => { closeDrawer(); updateAutoCleanUI(); $("settingsDlg").showModal(); };
+$("settingsBtn").onclick = () => { closeDrawer(); $("settingsDlg").showModal(); };
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
-$("mode").value = store.get("dreamy_mode", "smart");
-$("mode").onchange = e => store.set("dreamy_mode", e.target.value);
+$("mode").value = store.get("dreamy_model", MODELS[0]);
+if (!MODELS.includes($("mode").value)) $("mode").value = MODELS[0];
+$("mode").onchange = e => store.set("dreamy_model", e.target.value);
 
-/* ---------- Markdown ---------- */
+/* ---------- Markdown (hamesha sanitize) ---------- */
 function renderMarkdown(el, text){
   if (!window.marked || !window.DOMPurify){ el.style.whiteSpace = "pre-wrap"; el.textContent = text; return; }
   el.style.whiteSpace = "";
-  el.innerHTML = DOMPurify.sanitize(marked.parse(text, { gfm:true, breaks:true }), { FORBID_TAGS:["style","form","input","button"], FORBID_ATTR:["style"] });
+  el.innerHTML = DOMPurify.sanitize(marked.parse(text, { gfm:true, breaks:true }), { FORBID_TAGS:["style","form","input","button","img","video","audio","iframe"], FORBID_ATTR:["style"] });
   el.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
   el.querySelectorAll("table").forEach(t => { const w = document.createElement("div"); w.className = "table"; t.replaceWith(w); w.append(t); });
   el.querySelectorAll("pre").forEach(pre => {
@@ -537,305 +452,34 @@ function renderMarkdown(el, text){
     const box = document.createElement("div"); box.className = "codebox";
     const head = document.createElement("div"); head.className = "codehead";
     const label = document.createElement("span"); label.textContent = lang;
-    const btnGroup = document.createElement("div"); btnGroup.style.display = "flex"; btnGroup.style.gap = "4px";
-    const raw = code.textContent;
-    if (/^(html|xml|svg|css|js|javascript)$/i.test(lang) || raw.includes("<html") || raw.includes("<div")){
-      const cvBtn = document.createElement("button"); cvBtn.textContent = "🖌️ Canvas";
-      cvBtn.onclick = () => openCanvas(raw);
-      btnGroup.append(cvBtn);
-    }
     const btn = document.createElement("button"); btn.textContent = "Copy";
+    const raw = code.textContent;
     btn.onclick = async () => { await copyText(raw); btn.textContent = "Copied ✓"; setTimeout(() => btn.textContent = "Copy", 1500); };
-    btnGroup.append(btn);
-    head.append(label, btnGroup); pre.replaceWith(box); box.append(head, pre);
+    const open = document.createElement("button"); open.textContent = "Canvas";
+    open.onclick = () => openCanvas(raw);
+    head.append(label, open, btn); pre.replaceWith(box); box.append(head, pre);
     if (window.hljs && !el.dataset.typing) hljs.highlightElement(code);
   });
 }
-/* ---------- Multimodal Attachments & Creative Studio Tools ---------- */
-const TOOL_META = {
-  image:  { label: "🎨 Create Image", placeholder: "Kaisa image banana hai? Describe karein..." },
-  video:  { label: "🎬 Create Video", placeholder: "Video ka topic ya idea likhein..." },
-  music:  { label: "🎵 Create Music", placeholder: "Gaane ka mood, topic ya genre likhein..." },
-  canvas: { label: "🖌️ Canvas Code", placeholder: "Kaisa webpage / app / game banana hai?" }
-};
 
-function formatBytes(b){
-  if (b < 1024) return b + " B";
-  if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
-  return (b / 1048576).toFixed(1) + " MB";
-}
-
-function renderAttachBar(){
-  const bar = $("attachPreview");
-  bar.textContent = "";
-  const hasAny = !!pendingAttachment || !!activeTool;
-  bar.hidden = !hasAny;
-
-  if (activeTool && TOOL_META[activeTool]){
-    const pill = document.createElement("span");
-    pill.className = "active-mode-pill";
-    pill.innerHTML = `${TOOL_META[activeTool].label} `;
-    const x = document.createElement("button"); x.type = "button"; x.textContent = "×";
-    x.setAttribute("aria-label", "Mode hatayein");
-    x.onclick = () => setTool(null);
-    pill.append(x); bar.append(pill);
-  }
-
-  if (pendingAttachment){
-    const item = document.createElement("div"); item.className = "att-item";
-    if (pendingAttachment.kind === "image" && pendingAttachment.previewUrl){
-      const img = document.createElement("img"); img.src = pendingAttachment.previewUrl; img.alt = pendingAttachment.name;
-      item.append(img);
-    } else {
-      const ico = document.createElement("div"); ico.className = "att-icon";
-      ico.textContent = pendingAttachment.kind === "pdf" ? "📕" : "📄";
-      item.append(ico);
-    }
-    const meta = document.createElement("div"); meta.className = "att-meta";
-    meta.innerHTML = `<b></b><small>${formatBytes(pendingAttachment.size)}</small>`;
-    meta.querySelector("b").textContent = pendingAttachment.name;
-    const rm = document.createElement("button"); rm.type = "button"; rm.className = "att-x"; rm.textContent = "×";
-    rm.setAttribute("aria-label", "Attachment hatayein");
-    rm.onclick = () => { pendingAttachment = null; renderAttachBar(); autosize(); };
-    item.append(meta, rm); bar.append(item);
-  }
-}
-
-function setTool(tool){
-  activeTool = activeTool === tool ? null : tool;
-  document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("active", b.dataset.tool === activeTool));
-  $("input").placeholder = activeTool && TOOL_META[activeTool] ? TOOL_META[activeTool].placeholder : "Dreamy se poochho...";
-  $("attachMenu").hidden = true;
-  renderAttachBar();
-  if (tool === "canvas" && activeTool === "canvas") toast("🖌️ Canvas mode ON! Apna app ya website describe karein.");
-}
-
-function closeAttachMenu(){ $("attachMenu").hidden = true; }
-$("plusBtn").onclick = e => { e.stopPropagation(); $("attachMenu").hidden = !$("attachMenu").hidden; };
-document.addEventListener("click", e => { if (!e.target.closest("#attachMenu") && !e.target.closest("#plusBtn")) closeAttachMenu(); });
-document.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => setTool(b.dataset.tool));
-
-const openPicker = id => { closeAttachMenu(); $(id).value = ""; $(id).click(); };
-$("mPhotoChoose").onclick = $("quickPhotoBtn").onclick = () => openPicker("photoInput");
-$("mPhotoClick").onclick = $("quickCamBtn").onclick = () => openPicker("cameraInput");
-$("mFileSelect").onclick = $("quickFileBtn").onclick = () => openPicker("fileInput");
-
-function handleFile(file){
-  if (!file) return;
-  if (file.size > 6 * 1024 * 1024){ toast("File 6 MB se chhoti rakhein."); return; }
-  const mime = file.type || "";
-  if (mime.startsWith("image/")){
-    const r = new FileReader();
-    r.onload = () => {
-      const dataUrl = String(r.result);
-      pendingAttachment = { kind:"image", name:file.name || "photo.jpg", size:file.size, mimeType:mime, base64:dataUrl.split(",")[1], previewUrl:dataUrl };
-      renderAttachBar(); autosize(); toast("📷 Photo attach ho gayi!");
-    };
-    r.readAsDataURL(file);
-  } else if (mime === "application/pdf" || /\.pdf$/i.test(file.name)){
-    const r = new FileReader();
-    r.onload = () => {
-      const dataUrl = String(r.result);
-      pendingAttachment = { kind:"pdf", name:file.name, size:file.size, mimeType:"application/pdf", base64:dataUrl.split(",")[1] };
-      renderAttachBar(); autosize(); toast("📕 PDF attach ho gayi!");
-    };
-    r.readAsDataURL(file);
-  } else {
-    const r = new FileReader();
-    r.onload = () => {
-pendingAttachment = { kind:"text", name:file.name, size:file.size, mimeType:mime || "text/plain", text:String(r.result).slice(0, 12000) };
-      renderAttachBar(); autosize(); toast("📄 File attach ho gayi!");
-    };
-    r.readAsText(file);
-  }
-}
-$("photoInput").onchange = e => handleFile(e.target.files?.[0]);
-$("cameraInput").onchange = e => handleFile(e.target.files?.[0]);
-$("fileInput").onchange = e => handleFile(e.target.files?.[0]);
-
-/* ---------- Interactive Canvas Studio ---------- */
-function setCanvasView(view){
-  const body = $("canvasBody");
-  body.classList.remove("only-code", "only-preview");
-  if (view === "code") body.classList.add("only-code");
-  if (view === "preview") body.classList.add("only-preview");
-  $("cvTabSplit").classList.toggle("active", view === "split");
-  $("cvTabCode").classList.toggle("active", view === "code");
-  $("cvTabPreview").classList.toggle("active", view === "preview");
-}
-function runCanvasPreview(){
-  $("canvasPreview").srcdoc = $("canvasCode").value || "<p style='font-family:sans-serif;padding:20px;color:#555'>Yahan aapka live preview dikhega.</p>";
-}
-function openCanvas(code = ""){
-  if (code) $("canvasCode").value = code;
-  setCanvasView(matchMedia("(max-width:720px)").matches ? "preview" : "split");
-  runCanvasPreview();
-  if (!$("canvasDlg").open) $("canvasDlg").showModal();
-}
-$("cvTabSplit").onclick = () => setCanvasView("split");
-$("cvTabCode").onclick = () => setCanvasView("code");
-$("cvTabPreview").onclick = () => { setCanvasView("preview"); runCanvasPreview(); };
-$("cvRunBtn").onclick = runCanvasPreview;
-$("cvCopyBtn").onclick = () => copyText($("canvasCode").value);
-$("cvAskBtn").onclick = () => { $("canvasDlg").close(); activeTool = "canvas"; document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("active", b.dataset.tool === "canvas")); renderAttachBar(); $("input").focus(); };
-
-/* ---------- Direct Gemini REST API Call (Multimodal + Creative Modes + 503 Auto-Retry) ---------- */
-class Friendly extends Error {}
-const SYSTEM_PROMPTS = {
-  fast: "Tum Dreamy ho, ek friendly AI dost. User ko Hinglish ya user ki bhasha mein short, seedha aur fast jawab do.",
-  smart: "Tum Dreamy ho, ek smart aur helpful AI dost. User ko clear, balanced aur aasaan Hinglish (ya user ki bhasha) mein jawab do.",
-  deep: "Tum Dreamy ho, ek expert AI mentor. User ko detail mein, step-by-step aur examples ke saath samjhao."
-};
-const TOOL_INSTRUCTIONS = {
-  image: "\n[MODE: CREATE IMAGE] User ke idea ke liye ek detailed, photorealistic ya artistic **AI Image Generation Prompt** (English mein, camera angle, lighting, style, aspect ratio ke saath) aur short Hinglish explanation do taaki user ise Imagen, Midjourney ya Gemini mein seedha paste kar sake.",
-  video: "\n[MODE: CREATE VIDEO] User ke topic par complete **Video Concept**, **Scene-by-Scene Storyboard** (0-5s, 5-15s, etc.), **Dialogue/Voiceover**, aur ek **Veo-ready Video Generation Prompt** bana kar do.",
-  music: "\n[MODE: CREATE MUSIC] User ke topic par **Song Title**, **BPM & Chords/Mood**, original **Lyrics** (Verse, Chorus, Hook), aur ek **Suno AI-ready Music Style Prompt** bana kar do.",
-  canvas: "\n[MODE: CANVAS] User ke request ke liye ek complete, clean, runnable **single-file HTML/CSS/JS** code block (` ```html ... ``` `) bana kar do taaki woh seedha Dreamy Canvas mein live preview ho sake."
-};
-
-async function callGemini(prompt, history, mode, attachment = null, tool = null, attempt = 0){
-  if (!apiKey) throw new Friendly("🔑 API key missing hai. Kripya apni key dalein.");
-  if (!navigator.onLine) throw new Friendly("📡 Aap offline lag rahe hain. Internet check karke dubara try karein.");
-
-  const userParts = [{ text: prompt || "Is attached file/photo ko explain karo." }];
-  if (attachment){
-    if (attachment.kind === "image" || attachment.kind === "pdf"){
-      userParts.push({ inline_data: { mime_type: attachment.mimeType, data: attachment.base64 } });
-    } else if (attachment.kind === "text"){
-      userParts.push({ text: `\n\n--- Attached File: ${attachment.name} ---\n${attachment.text}` });
-    }
-  }
-
-  const contents = [
-    ...history.map(m => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] })),
-    { role: "user", parts: userParts }
-  ];
-
-  const sysText = (SYSTEM_PROMPTS[mode] || SYSTEM_PROMPTS.smart) + (tool && TOOL_INSTRUCTIONS[tool] ? TOOL_INSTRUCTIONS[tool] : "");
-  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 60000);
-  try{
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: sysText }] },
-        contents
-      }),
-      signal: ctrl.signal
-    });
-    const data = await res.json().catch(() => null);
-
-    // 503 High Demand Auto-Retry (up to 2 retries with 2s delay)
-    if (res.status === 503 && attempt < 2){
-      toast(`⏳ Server busy (503), auto-retry ${attempt + 1}/2...`);
-      await new Promise(r => setTimeout(r, 2000));
-      return callGemini(prompt, history, mode, attachment, tool, attempt + 1);
-    }
-
-    if (res.status === 429) throw new Friendly("⏳ Aapki Gemini key ki limit (429) temporarily poori ho gayi hai. 1-2 minute baad try karein.");
-    if (res.status === 400 || res.status === 403){
-      const detail = data?.error?.message || "Invalid API key.";
-      throw new Friendly(`🔑 API Key Error: ${detail}\n\nUpar '🔑 Key' button se sahi Gemini API key dalein.`);
-    }
-    if (!res.ok) throw new Friendly(`😕 Error (${res.status}): ${data?.error?.message || "Jawab nahi mil paya."}`);
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!reply) throw new Friendly("😕 Is sawal ka jawab generate nahi ho paya. Thoda alag tarike se poochhein.");
-    return reply;
-  }catch(e){
-    if (e instanceof Friendly) throw e;
-    throw new Friendly(e.name === "AbortError" ? "⌛ Jawab aane mein bahut time lag gaya. Dobara try karein." : "📡 Network error. Internet check karke dobara try karein.");
-  }finally{ clearTimeout(timer); }
-}
-
-function setBusy(v){
-  busy = v;
-  $("send").innerHTML = v ? '<span class="spin"></span>' : ICON.send;
-  $("send").disabled = v || (!$("input").value.trim() && !pendingAttachment);
-}
-
-async function respond(chat, attachment = null, tool = null){
-  setBusy(true); pendingChat = chat; stopSpeaking(); renderChat();
-  const msgs = chat.messages;
-  const prompt = msgs[msgs.length - 1].text;
-  const history = msgs.slice(0, -1).filter(m => !m.error).slice(-10).map(m => ({ role:m.role, text:m.text.slice(0, 4000) }));
-  const mode = $("mode").value;
-  let reply;
-  try{
-    const text = await callGemini(prompt, history, mode, attachment, tool);
-    reply = { role:"model", text };
-  }catch(e){
-    console.warn(e);
-    reply = { role:"model", error:true, text:e instanceof Friendly ? e.message : "😕 Kuch gadbad ho gayi. Dobara try karein." };
-  }
-  pendingChat = null;
-  if (chats.includes(chat)){
-    chat.messages.push(reply); chat.updatedAt = Date.now();
-    await saveChats(chat); renderList();
-    if (current === chat){
-      renderChat();
-      const body = $("messages").lastElementChild?.querySelector(".md");
-      if (body && !reply.error){ await reveal(body, reply.text); if (current === chat) renderChat(); }
-    }
-  }
-  setBusy(false); $("typing")?.remove();
-}
-
-function send(){
-  const rawText = $("input").value.trim();
-  if ((!rawText && !pendingAttachment) || busy) return;
-  if (!apiKey){ syncLockUI(); return; }
-  stopListening();
-
-  const att = pendingAttachment;
-  const tool = activeTool;
-  pendingAttachment = null;
-  renderAttachBar();
-
-  // Save only lightweight badge in history to keep localStorage & Firestore tiny
-  const badge = att ? (att.kind === "image" ? `[📷 Photo: ${att.name}] ` : `[📄 File: ${att.name}] `) : "";
-  const toolTag = tool ? `[${TOOL_META[tool].label}] ` : "";
-  const savedText = `${toolTag}${badge}${rawText || "Is attached file/photo ko explain karo."}`.trim();
-
-  if (!current){
-    current = { id:uid(), title:savedText.slice(0, 40), messages:[], updatedAt:Date.now() };
-    chats.unshift(current);
-  }
-  current.messages.push({ role:"user", text:savedText }); current.updatedAt = Date.now();
-  $("input").value = ""; autosize();
-  saveChats(current); renderList();
-  respond(current, att, tool);
-}
-
-function regenerate(){
-  if (busy || !current || current.messages.at(-1)?.role !== "model") return;
-  current.messages.pop();
-  respond(current, null, activeTool);
-}
-
-/* ---------- Composer ---------- */
-const input = $("input");
-function autosize(){
-  input.style.height = "auto";
-  input.style.height = Math.min(input.scrollHeight, 160) + "px";
-  $("send").disabled = busy || (!input.value.trim() && !pendingAttachment);
-}
+function reveal(el, text){
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return Promise.resolve();
+  skipReveal = false; el.dataset.typing = "1";
+  const duration = Math.min(3500, Math.max(400, text.length * 8));
+  return new Promise(done => {
+    const start = performance.now(); let last = 0;
+    const step = now => {
+      const p = skipReveal || !el.isConnected ? 1 : Math.min(1, (now - start) / duration);
+      if (now - last > 50 || p === 1){
+        last = now;
+        const nearBottom = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 120;
+        renderMarkdown(el, text.slice(0, Math.ceil(text.length * p)));
+        if (nearBottom) scrollDown();
+      }
       if (p < 1) requestAnimationFrame(step); else { delete el.dataset.typing; done(); }
     };
     requestAnimationFrame(step);
   });
-}
-
-/* ---------- Inline Ad Element (After every AI Reply) ---------- */
-function createInlineAd(){
-  const a = document.createElement("a");
-  a.className = "ad-banner inline-ad";
-  a.href = "#";
-  a.target = "_blank";
-  a.rel = "noopener noreferrer";
-  a.innerHTML = `<span 
-class="ad-badge">SPONSORED</span><span class="ad-text">Chat Ad • Yahan aapka Banner Ad aayega</span><span class="ad-cta">Visit ↗</span>`;
-  return a;
 }
 
 /* ---------- Render ---------- */
@@ -848,36 +492,56 @@ function actionButton(name, label, fn){
   b.innerHTML = ICON[name]; b.title = label; b.setAttribute("aria-label", label); b.onclick = () => fn(b);
   return b;
 }
-
 function messageEl(m, index){
   const div = document.createElement("div");
   div.className = "msg " + (m.role === "user" ? "user" : "ai");
   if (m.role === "user"){
-    const b = document.createElement("div"); b.className = "bubble"; b.textContent = m.text; div.append(b); return div;
+    const b = document.createElement("div"); b.className = "bubble";
+    (m.files || []).forEach(f => b.append(attChip(f)));
+    b.append(document.createTextNode(m.text)); div.append(b); return div;
   }
   const who = document.createElement("div"); who.className = "who";
-  who.innerHTML = `<svg class="dragon-logo"><use href="#dragon-icon"/></svg><span class="grad-text">Dreamy</span>`;
+  who.innerHTML = '<span class="grad-text">✦ Dreamy</span>';
   const body = document.createElement("div"); body.className = "md"; renderMarkdown(body, m.text);
   const bar = document.createElement("div"); bar.className = "actions";
   const chat = current;
-  const rate = value => () => {
+  const rate = value => btn => {
     m.rating = m.rating === value ? null : value;
     bar.querySelectorAll("[data-r]").forEach(x => x.classList.toggle("on", x.dataset.r === m.rating));
-    saveChats(chat);
+    saveChat(chat);
   };
   const like = actionButton("up", "Like", rate("like")), dislike = actionButton("down", "Dislike", rate("dislike"));
   like.dataset.r = "like"; dislike.dataset.r = "dislike";
   if (m.rating) (m.rating === "like" ? like : dislike).classList.add("on");
   bar.append(actionButton("copy", "Copy", () => copyText(m.text)));
-  if (chat && index === chat.messages.length - 1) bar.append(actionButton("redo", "Regenerate", regenerate));
+  if (index === chat.messages.length - 1) bar.append(actionButton("redo", "Regenerate", regenerate));
   bar.append(like, dislike, actionButton("speak", "Read aloud", btn => speak(m.text, btn)));
-  div.append(who, body, bar);
-
-  // Add Sponsored Banner Ad right after every completed AI reply
-  if (!m.error) div.append(createInlineAd());
+  div.append(who);
+  if (m.noLive){
+    const w = document.createElement("div"); w.className = "warn";
+    w.textContent = "⚠️ Live search nahi chala, isliye ye jawab purani jaankari ho sakta hai. ";
+    const a = document.createElement("a"); a.textContent = "Google par live dekhein ↗"; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.href = "https://www.google.com/search?q=" + encodeURIComponent(m.noLive);
+    w.append(a); div.append(w);
+  }
+  div.append(body);
+  if (m.media) div.append(mediaEl(m));
+  if (m.sources?.length){
+    const box = document.createElement("div"); box.className = "sources";
+    m.sources.forEach(x => {
+      if (!/^https:\/\//.test(x.uri)) return;
+      const a = document.createElement("a"); a.href = x.uri; a.textContent = x.title || "Source"; a.target = "_blank"; a.rel = "noopener noreferrer"; box.append(a);
+    });
+    div.append(box);
+  }
+  if (m.suggest){ // Google Search Suggestions, alag sandbox me
+    const f = document.createElement("iframe"); f.className = "suggest"; f.title = "Google Search suggestions";
+    f.setAttribute("sandbox", "allow-popups allow-popups-to-escape-sandbox");
+    f.srcdoc = '<base target="_blank">' + m.suggest; div.append(f);
+  }
+  div.append(bar);
   return div;
 }
-
 function renderChat(){
   stopSpeaking();
   const box = $("messages"); box.textContent = "";
@@ -888,16 +552,14 @@ function renderChat(){
   if (busy && current === pendingChat) box.append(typingEl());
   scrollDown();
 }
-
 function typingEl(){
   const d = document.createElement("div"); d.className = "msg dots"; d.id = "typing";
   d.innerHTML = "<i></i><i></i><i></i>"; return d;
 }
-
 function renderList(){
   const list = $("chatList"); list.textContent = "";
-  const sorted = [...chats].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-  const isToday = c => new Date(c.updatedAt || 0).toDateString() === new Date().toDateString();
+  const sorted = [...chats].sort((a, b) => b.updatedAt - a.updatedAt);
+  const isToday = c => new Date(c.updatedAt).toDateString() === new Date().toDateString();
   [["Today", sorted.filter(isToday)], ["Previous", sorted.filter(c => !isToday(c))]].forEach(([title, items]) => {
     if (!items.length) return;
     const h = document.createElement("div"); h.className = "group"; h.textContent = title; list.append(h);
@@ -906,192 +568,328 @@ function renderList(){
       const open = document.createElement("button"); open.className = "open"; open.textContent = c.title;
       open.onclick = () => { current = c; renderList(); renderChat(); closeDrawer(); };
       const del = document.createElement("button"); del.className = "del"; del.innerHTML = ICON.trash; del.setAttribute("aria-label", "Chat delete karein");
-      del.onclick = () => askConfirm("Chat Delete", "Kya aap is chat ko delete karna chahte hain?", async () => {
-        if (user && fb){
-          try{ await fb.fs.deleteDoc(fb.fs.doc(fb.db, "users", user.uid, "chats", c.id)); }
-          catch(e){ console.warn(e); toast("Cloud se delete nahi hua."); }
-        }
-        chats = chats.filter(x => x !== c);
-        if (current === c) current = null;
-        store.set(CHAT_STORAGE, chats);
-        updateAutoCleanUI();
-        renderList(); renderChat();
-      });
+      del.onclick = () => { if (confirm("Ye chat delete karein?")) deleteChat(c); };
       row.append(open, del); list.append(row);
     });
   });
-  updateAutoCleanUI();
 }
-
-async function loadChats(){
-  const ticket = ++cloudLoaded;
-  let list = [];
-  if (user && fb){
-    try{
-      const { collection, query, orderBy, limit, getDocs } = fb.fs;
-      const snap = await getDocs(query(collection(fb.db, "users", user.uid, "chats"), orderBy("updatedAt", "desc"), limit(50)));
-      list = snap.docs.map(d => ({ ...d.data(), id: d.id }));
-    }catch(e){
-      console.warn(e);
-      toast("Cloud history load nahi hui. Local chats dikha rahe hain.");
-      list = store.get(CHAT_STORAGE, []);
-    }
-  } else {
-    list = store.get(CHAT_STORAGE, []);
-  }
-  if (ticket !== cloudLoaded) return;
-  chats = list; current = null;
-  enforceQuestionLimit();
-  renderList(); renderChat();
-}
-
-async function saveChats(changedChat = current){
-  const { removedIds, modifiedChats } = enforceQuestionLimit();
-  store.set(CHAT_STORAGE, chats);
-  if (user && fb){
-    // Sync current chat
-    if (changedChat && chats.includes(changedChat)){
-      try{
-        await fb.fs.setDoc(fb.fs.doc(fb.db, "users", user.uid, "chats", changedChat.id), {
-          title: changedChat.title,
-          updatedAt: changedChat.updatedAt,
-          messages: changedChat.messages
-        });
-      }catch(e){ console.warn("Cloud save error:", e); }
-    }
-    // Sync trimmed older chats
-    for (const mc of modifiedChats){
-      if (mc === changedChat) continue;
-      try{
-        await fb.fs.setDoc(fb.fs.doc(fb.db, "users", user.uid, "chats", mc.id), {
-          title: mc.title,
-          updatedAt: mc.updatedAt,
-          messages: mc.messages
-        });
-      }catch{}
-    }
-    // Delete pruned old chats from Firestore
-    for (const id of removedIds){
-      try{ await fb.fs.deleteDoc(fb.fs.doc(fb.db, "users", user.uid, "chats", id)); }catch{}
-    }
-  }
-}
-
 function newChat(){ current = null; renderList(); renderChat(); closeDrawer(); }
 $("newChat").onclick = newChat;
-$("clearBtn").onclick = () => {
-  $("settingsDlg").close();
-  askConfirm("Saari History Delete", "Saari saved chats hamesha ke liye delete ho jayengi. Pakka karein?", async () => {
-    if (user && fb){
-      for (const c of [...chats]){
-        try{ await fb.fs.deleteDoc(fb.fs.doc(fb.db, "users", user.uid, "chats", c.id)); }catch{}
-      }
-    }
-    chats = []; current = null; store.set(CHAT_STORAGE, []); updateAutoCleanUI(); renderList(); renderChat(); toast("History saaf ho gayi.");
+
+/* ---------- Local storage (sirf is phone par) ---------- */
+const HISTORY_KEY = "dreamy_local_history";
+const questions = () => chats.flatMap(c => c.messages.filter(m => m.role === "user").map(m => ({ c, m })));
+function trimHistory(){
+  const all = questions().sort((a, b) => a.m.t - b.m.t);
+  all.slice(0, Math.max(0, all.length - MAX_QA)).forEach(({ c, m }) => {
+    const i = c.messages.indexOf(m);
+    c.messages.splice(i, c.messages[i + 1]?.role === "model" ? 2 : 1);
   });
-};
+  chats = chats.filter(c => c.messages.length);
+  if (current && !chats.includes(current)) current = null;
+}
+function persist(){
+  try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(chats)); }
+  catch{ toast("Phone ki storage full hai, history save nahi hui."); }
+  $("saved").textContent = `Saved locally: ${questions().length} / ${MAX_QA}`;
+}
+const saveChat = () => persist();
+function loadChats(){
+  chats = store.get(HISTORY_KEY, []); current = null;
+  trimHistory(); persist(); renderList(); renderChat();
+}
+function deleteChat(chat){
+  chats = chats.filter(c => c !== chat);
+  if (current === chat) current = null;
+  persist(); renderList(); renderChat();
+}
+function clearHistory(){
+  if (!confirm("Saari chat history hamesha ke liye delete karein?")) return;
+  chats = []; current = null; persist(); renderList(); renderChat();
+  $("settingsDlg").close(); closeDrawer(); toast("History saaf ho gayi.");
+}
+$("clearBtn").onclick = $("clearSide").onclick = clearHistory;
 
-/* ---------- Direct Gemini REST API Call (with 503 Auto-Retry) ---------- */
+/* ---------- Gemini API (user ki apni key) ---------- */
+const KEY_NAME = "dreamy_gemini_api_key";
+const getKey = () => { try{ return localStorage.getItem(KEY_NAME) || "" }catch{ return "" } };
+const SYSTEM = () => "Tumhara naam Dreamy hai. Tum ek friendly aur sahi AI assistant ho. User ki bhasha (Hindi, Hinglish ya English) me Markdown use karke jawab do. " +
+  `Abhi ka date aur time: ${new Date().toLocaleString("en-IN", { dateStyle:"full", timeStyle:"short" })}. ` +
+  "Taaza jaankari wale sawal (news, score, bhav, mausam, padon par kaun hai) ke liye search tool use karo. Search na ho to saaf bolo ki jaankari purani ho sakti hai.";
 class Friendly extends Error {}
-const SYSTEM_PROMPTS = {
-  fast: "Tum Dreamy ho, ek friendly AI dost. User ko Hinglish ya user ki bhasha mein short, seedha aur fast jawab do.",
-  smart: "Tum Dreamy ho, ek smart aur helpful AI dost. User ko clear, balanced aur aasaan Hinglish (ya user ki bhasha) mein jawab do.",
-  deep: "Tum Dreamy ho, ek expert AI mentor. User ko detail mein, step-by-step aur examples ke saath samjhao."
-};
-
-async function callGemini(prompt, history, mode, attempt = 0){
-  if (!apiKey) throw new Friendly("🔑 API key missing hai. Kripya apni key dalein.");
-  if (!navigator.onLine) throw new Friendly("📡 Aap offline lag rahe hain. Internet check karke dubara try karein.");
-
-  const contents = [
-    ...history.map(m => ({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] })),
-    { role: "user", parts: [{ text: prompt }] }
-  ];
-
-  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 60000);
+const API = "https://generativelanguage.googleapis.com/v1beta/";
+async function api(key, path, body, timeout = 90000){
+  if (!navigator.onLine) throw new Friendly("📡 Aap offline hain. Internet check karke dobara try karein.");
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), timeout);
   try{
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPTS[mode] || SYSTEM_PROMPTS.smart }] },
-        contents
-      }),
-      signal: ctrl.signal
-    });
+    const res = await fetch(API + path, { method:"POST", headers:{ "Content-Type":"application/json", "x-goog-api-key":key }, body:JSON.stringify(body), signal:ctrl.signal });
     const data = await res.json().catch(() => null);
-
-    // 503 High Demand Auto-Retry (up to 2 retries with 2s delay)
-    if (res.status === 503 && attempt < 2){
-      toast(`⏳ Server busy (503), auto-retry ${attempt + 1}/2...`);
-      await new Promise(r => setTimeout(r, 2000));
-      return callGemini(prompt, history, mode, attempt + 1);
-    }
-
-    if (res.status === 429) throw new Friendly("⏳ Aapki Gemini key ki limit (429) temporarily poori ho gayi hai. 1-2 minute baad try karein.");
-    if (res.status === 400 || res.status === 403){
-      const detail = data?.error?.message || "Invalid API key.";
-      throw new Friendly(`🔑 API Key Error: ${detail}\n\nUpar '🔑 Key' button se sahi Gemini API key dalein.`);
-    }
-    if (!res.ok) throw new Friendly(`😕 Error (${res.status}): ${data?.error?.message || "Jawab nahi mil paya."}`);
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!reply) throw new Friendly("😕 Is sawal ka jawab generate nahi ho paya. Thoda alag tarike se poochhein.");
-    return reply;
+    if (res.ok) return data;
+    const detail = data?.error?.message || "";
+    let e;
+    if (res.status === 401 || /api.?key not valid|API_KEY_INVALID/i.test(detail)) e = new Friendly("🔑 API key galat hai. AI Studio se sahi key copy karein.");
+    else if (res.status === 429) e = new Friendly("⏳ Aapki key ki limit abhi poori ho gayi hai. Thodi der baad try karein.");
+    else if (res.status === 403) e = new Friendly("🔑 Is key ko is kaam ki permission nahi hai.");
+    else e = new Friendly(`😕 Gemini se error aaya (${res.status}). Thodi der me phir try karein.`);
+    e.status = res.status; e.detail = detail; throw e;
   }catch(e){
     if (e instanceof Friendly) throw e;
-    throw new Friendly(e.name === "AbortError" ? "⌛ Jawab aane mein bahut time lag gaya. Dobara try karein." : "📡 Network error. Internet check karke dobara try karein.");
+    throw new Friendly(e.name === "AbortError" ? "⌛ Bahut time lag gaya. Dobara try karein." : "📡 Connection me dikkat hai. Internet check karein.");
   }finally{ clearTimeout(timer); }
 }
+const gemini = (key, model, contents, extra = {}) =>
+  api(key, `models/${model}:generateContent`, { systemInstruction:{ parts:[{ text:SYSTEM() }] }, contents, ...extra });
 
+/* ---------- Image / Video / Music ---------- */
+const blobs = new Map(); // banayi hui files sirf tab tak, jab tak page khula hai
+const toBlob = (b64, mime) => new Blob([Uint8Array.from(atob(b64), c => c.charCodeAt(0))], { type:mime });
+async function create(kind, key, prompt){
+  let found = [], text = "";
+  try{
+    if (kind === "video"){
+      const data = await api(key, "interactions", { model:"gemini-omni-1.2-flash", input:prompt }, 420000);
+      for (const step of data?.steps || []) for (const c of step.content || []){
+        if (step.type !== "model_output") continue;
+        if (c.type === "video" && c.data) found.push(toBlob(c.data, c.mime_type || "video/mp4"));
+        else if (c.type === "video" && c.uri?.startsWith(API)){
+          const r = await fetch(c.uri, { headers:{ "x-goog-api-key":key } });
+          if (r.ok) found.push(await r.blob());
+        }
+      }
+  } else {
+      const model = kind === "image" ? "gemini-3.1-flash-lite-image" : "lyria-3-clip-preview";
+      const data = await api(key, `models/${model}:generateContent`, {
+        contents:[{ role:"user", parts:[{ text:prompt }] }],
+        generationConfig:{ responseModalities:[kind === "image" ? "IMAGE" : "AUDIO", "TEXT"] }
+      }, 180000);
+      for (const p of data?.candidates?.[0]?.content?.parts || []){
+        if (p.inlineData) found.push(toBlob(p.inlineData.data, p.inlineData.mimeType));
+        else if (p.text && !p.thought) text += p.text;
+      }
+    }
+  }catch(e){
+    if ([400, 403, 404, 429].includes(e.status) && !e.message.startsWith("🔑 API key galat"))
+      throw new Friendly(`💳 Ye feature nahi chala. Iske liye aam taur par billing wali (paid) API key chahiye.\n\nGoogle ka message: ${(e.detail || e.status).toString().slice(0, 200)}`);
+    throw e;
+  }
+  if (!found.length) throw new Friendly(text || "Kuch ban nahi paya. Prompt thoda badal kar try karein.");
+  return { found, text };
+}
+function mediaEl(m){
+  const box = document.createElement("div"); box.className = "media";
+  const items = blobs.get(m.t);
+  if (!items){ box.textContent = "(Ye file ab available nahi hai. Banate hi Download kar lein.)"; return box; }
+  items.forEach(({ url, type }) => {
+    const kind = type.split("/")[0];
+    const el = document.createElement(kind === "video" ? "video" : kind === "audio" ? "audio" : "img");
+    el.src = url; if (kind === "image") el.alt = "Banayi hui image"; else el.controls = true;
+    const a = document.createElement("a"); a.href = url; a.className = "btn";
+    a.download = "dreamy-" + m.t + "." + (type.split("/")[1] || "bin").replace("mpeg", "mp3");
+    a.textContent = "⬇ Download";
+    box.append(el, a);
+  });
+  return box;
+}
+
+/* ---------- Photo / File / Camera ---------- */
+let pending = [], making = null;
+const uploads = new Map(); // message time -> parts (sirf memory me)
+const MAX_FILE = 10 * 1024 * 1024, MAX_TOTAL = 14 * 1024 * 1024;
+const dataUrl = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(blob); });
+async function shrink(file, max, quality){
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", quality);
+}
+async function addFiles(list){
+  making = null;
+  for (const file of list){
+    if (pending.length >= 4){ toast("Ek baar me 4 files tak."); break; }
+    try{
+      const item = { name:file.name || "file", mime:file.type };
+      if (file.type.startsWith("image/")){
+        const url = await shrink(file, 1600, .85);
+        item.part = { inlineData:{ mimeType:"image/jpeg", data:url.split(",")[1] } };
+        item.thumb = await shrink(file, 120, .6);
+      } else if (/^text\/|json|xml|javascript/.test(file.type) || /\.(txt|md|csv|json|js|py|html|css|java|c|cpp|xml)$/i.test(file.name)){
+        item.part = { text:`File "${item.name}":\n${(await file.text()).slice(0, 100000)}` };
+      } else if (/^(application\/pdf|audio\/|video\/)/.test(file.type)){
+        if (file.size > MAX_FILE){ toast("File 10 MB se chhoti rakhein."); continue; }
+        item.part = { inlineData:{ mimeType:file.type, data:(await dataUrl(file)).split(",")[1] } };
+      } else { toast("Ye file type support nahi hai. PDF, text ya photo chunein."); continue; }
+      item.size = JSON.stringify(item.part).length;
+      if (pending.reduce((n, p) => n + p.size, item.size) > MAX_TOTAL){ toast("Files bahut badi ho gayi hain."); continue; }
+      pending.push(item);
+    }catch(e){ console.warn(e); toast("File padh nahi paya."); }
+  }
+  renderTray();
+}
+function attChip(f){
+  const d = document.createElement("div"); d.className = "att";
+  if (f.thumb?.startsWith("data:image/")){ const i = document.createElement("img"); i.src = f.thumb; i.alt = ""; d.append(i); }
+  const n = document.createElement("span"); n.textContent = f.name; d.append(n); return d;
+}
+const MAKE = { image:"🎨 Image banayein", video:"🎬 Video banayein", music:"🎵 Music banayein" };
+function renderTray(){
+  const tray = $("tray"); tray.textContent = "";
+  const add = (el, remove) => { const x = document.createElement("button"); x.textContent = "✕"; x.setAttribute("aria-label", "Hatayein"); x.onclick = remove; el.append(x); tray.append(el); };
+  if (making) add(attChip({ name:MAKE[making] }), () => { making = null; renderTray(); });
+  pending.forEach(p => add(attChip(p), () => { pending = pending.filter(q => q !== p); renderTray(); }));
+  input.placeholder = making ? "Batayein kya banana hai..." : "Poochho...";
+  autosize();
+}
+$("plus").onclick = () => $("plusDlg").showModal();
+document.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { $("plusDlg").close(); $(b.dataset.pick).click(); });
+["pickPhoto", "pickCamera", "pickFile"].forEach(id => $(id).onchange = e => { addFiles([...e.target.files]); e.target.value = ""; });
+document.querySelectorAll("[data-make]").forEach(b => b.onclick = () => { $("plusDlg").close(); making = b.dataset.make; pending = []; renderTray(); input.focus(); });
+
+/* ---------- Canvas ---------- */
+function showTab(draw){ $("drawView").hidden = !draw; $("codeView").hidden = draw; }
+function openCanvas(code){
+  if (typeof code === "string") $("code").value = code;
+  $("frame").hidden = true; showTab(false); $("canvasDlg").showModal();
+}
+$("openCanvas").onclick = () => { $("plusDlg").close(); openCanvas(); };
+$("tabCode").onclick = () => showTab(false); $("tabDraw").onclick = () => showTab(true);
+// allow-same-origin jaan-boojh kar nahi: preview ka code aapki API key nahi padh sakta
+$("run").onclick = () => { $("frame").hidden = false; $("frame").srcdoc = $("code").value; };
+$("codeCopy").onclick = () => copyText($("code").value);
+function download(href, name){ const a = document.createElement("a"); a.href = href; a.download = name; a.click(); }
+$("codeSave").onclick = () => { const u = URL.createObjectURL(new Blob([$("code").value], { type:"text/plain" })); download(u, /<\w+/.test($("code").value) ? "canvas.html" : "canvas.txt"); setTimeout(() => URL.revokeObjectURL(u), 5000); };
+$("codeAsk").onclick = () => {
+  if (!$("code").value.trim()) return toast("Canvas khali hai.");
+  $("canvasDlg").close(); addFiles([new File([$("code").value], "canvas.txt", { type:"text/plain" })]); input.focus();
+};
+const pad = $("pad"), pen = pad.getContext("2d");
+const clearPad = () => { pen.fillStyle = "#fff"; pen.fillRect(0, 0, pad.width, pad.height); };
+clearPad();
+let drawing = false;
+const point = e => { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; };
+pad.onpointerdown = e => { drawing = true; pad.setPointerCapture(e.pointerId); pen.strokeStyle = $("color").value; pen.lineWidth = 6; pen.lineCap = pen.lineJoin = "round"; pen.beginPath(); pen.moveTo(...point(e)); pen.lineTo(...point(e)); pen.stroke(); };
+pad.onpointermove = e => { if (drawing){ pen.lineTo(...point(e)); pen.stroke(); } };
+pad.onpointerup = pad.onpointercancel = () => drawing = false;
+$("padClear").onclick = clearPad;
+$("padSave").onclick = () => download(pad.toDataURL("image/png"), "drawing.png");
+$("padAsk").onclick = () => pad.toBlob(b => { $("canvasDlg").close(); addFiles([new File([b], "drawing.png", { type:"image/png" })]); input.focus(); });
+
+/* ---------- Lock screen ---------- */
+function showLock(changing){
+  closeDrawer(); document.querySelectorAll("dialog[open]").forEach(d => d.close());
+  stopSpeaking(); stopListening();
+  $("app").hidden = true; $("lock").hidden = false;
+  $("keyInput").value = changing ? getKey() : ""; $("keyInput").type = "password";
+  $("keyCancel").hidden = !changing; $("keyErr").textContent = "";
+}
+function showApp(){ $("lock").hidden = true; $("app").hidden = false; $("keyInput").value = ""; }
+$("eye").onclick = () => $("keyInput").type = $("keyInput").type === "password" ? "text" : "password";
+$("keyForm").onsubmit = async e => {
+  e.preventDefault();
+  const key = $("keyInput").value.trim(), btn = $("unlockBtn"), err = $("keyErr");
+  if (!key || /[^\x21-\x7e]/.test(key)){ err.textContent = "Sahi API key paste karein (bina space ke)."; return; }
+  btn.disabled = true; btn.textContent = "Key check ho rahi hai..."; err.textContent = "";
+  try{
+    try{ await gemini(key, TEST_MODEL, [{ role:"user", parts:[{ text:"Hi" }] }]); }
+    catch(x){ if (x.status !== 429) throw x; } // 429 = key sahi hai, bas limit poori hai
+    try{ localStorage.setItem(KEY_NAME, key); }
+    catch{ throw new Friendly("Browser storage band hai. Private mode se bahar aakar try karein."); }
+    showApp(); bumpStat("unlocks"); toast("Dreamy unlock ho gayi ✨");
+  }catch(x){ err.textContent = x.message; }
+  finally{ btn.disabled = false; btn.textContent = "Save & Unlock Dreamy"; }
+};
+$("keyCancel").onclick = showApp;
+$("changeKey").onclick = () => showLock(true);
+$("deleteKey").onclick = () => {
+  if (!confirm("API key delete karein? App lock ho jayegi.")) return;
+  try{ localStorage.removeItem(KEY_NAME) }catch{}
+  showLock(false);
+};
+
+let pendingChat = null;
 function setBusy(v){
   busy = v;
   $("send").innerHTML = v ? '<span class="spin"></span>' : ICON.send;
-  $("send").disabled = v || !$("input").value.trim();
+  $("send").disabled = v || (!$("input").value.trim() && !pending.length);
 }
 
 async function respond(chat){
   setBusy(true); pendingChat = chat; stopSpeaking(); renderChat();
-  const msgs = chat.messages;
-  const prompt = msgs[msgs.length - 1].text;
-  const history = msgs.slice(0, -1).filter(m => !m.error).slice(-10).map(m => ({ role:m.role, text:m.text.slice(0, 4000) }));
-  const mode = $("mode").value;
+  const msgs = chat.messages, asked = msgs[msgs.length - 1];
+  const recent = msgs.slice(0, -1).filter(m => !m.error).slice(-10).concat(asked);
+  // sirf sabse nayi attachment dobara bhejo, taaki request chhoti rahe
+  const withFiles = [...recent].reverse().find(m => uploads.has(m.t));
+  const contents = recent.map(m => {
+    const parts = m === withFiles ? [...uploads.get(m.t)] : [];
+    const note = m.files && m !== withFiles ? ` [attached: ${m.files.map(f => f.name).join(", ")}]` : "";
+    parts.push({ text:(m.text || (m.media ? "(file banayi gayi)" : "")) + note });
+    return { role:m.role, parts };
+  });
   let reply;
   try{
-    const text = await callGemini(prompt, history, mode);
-    reply = { role:"model", text };
+    const key = getKey();
+    if (!key) throw new Friendly("🔑 API key nahi mili.");
+    if (asked.make){
+      const { found, text } = await create(asked.make, key, asked.text);
+      reply = { role:"model", text:text || "Ye lijiye ✨", media:true, t:Date.now() };
+      blobs.set(reply.t, found.map(b => ({ url:URL.createObjectURL(b), type:b.type })));
+    } else {
+      if (asked.files && !uploads.has(asked.t)) throw new Friendly("📎 File ab memory me nahi hai. Use dobara attach karein.");
+      let data, noLive;
+      try{ data = await gemini(key, $("mode").value, contents, { tools:[{ google_search:{} }] }); }
+      catch(e){
+        if (![400, 403, 429].includes(e.status)) throw e;
+        data = await gemini(key, $("mode").value, contents); noLive = asked.text.slice(0, 200);
+      }
+      const cand = data?.candidates?.[0], ground = cand?.groundingMetadata;
+      const text = (cand?.content?.parts || []).filter(p => !p.thought).map(p => p.text || "").join("");
+      if (!text.trim()) throw new Friendly("Is sawal ka jawab nahi mila. Thoda alag tarike se poochhein.");
+      reply = { role:"model", text, t:Date.now() };
+      if (noLive) reply.noLive = noLive;
+      const sources = (ground?.groundingChunks || []).map(c => c.web).filter(Boolean).slice(0, 6);
+      if (sources.length) reply.sources = sources;
+      if (ground?.searchEntryPoint?.renderedContent) reply.suggest = ground.searchEntryPoint.renderedContent;
+    }
+    bumpStat("queries");
   }catch(e){
     console.warn(e);
-    reply = { role:"model", error:true, text:e instanceof Friendly ? e.message : "😕 Kuch gadbad ho gayi. Dobara try karein." };
+    reply = { role:"model", error:true, t:Date.now(), text:e instanceof Friendly ? e.message : "😕 Kuch gadbad ho gayi. Dobara try karein." };
   }
   pendingChat = null;
-  if (chats.includes(chat)){
+  // Beech me chat ya history delete ho gayi to jawab chhod do
+  if (chats.includes(chat) && chat.messages.includes(asked)){
     chat.messages.push(reply); chat.updatedAt = Date.now();
-    await saveChats(chat); renderList();
+    trimHistory(); persist(); renderList();
     if (current === chat){
       renderChat();
       const body = $("messages").lastElementChild?.querySelector(".md");
-      if (body && !reply.error){ await reveal(body, reply.text); if (current === chat) renderChat(); }
+      if (body){ await reveal(body, reply.text); if (current === chat) renderChat(); }
     }
   }
   setBusy(false); $("typing")?.remove();
 }
 
 function send(){
-  const text = $("input").value.trim();
-  if (!text || busy) return;
-  if (!apiKey){ syncLockUI(); return; }
+  let text = $("input").value.trim();
+  if (busy || (!text && !pending.length) || (making && !text)) return;
+  if (!text) text = "Is file ke baare me batao.";
   stopListening();
   if (!current){
-current = { id:uid(), title:text.slice(0, 40), messages:[], updatedAt:Date.now() };
+    current = { id:uid(), title:text.slice(0, 40), messages:[], updatedAt:Date.now() };
     chats.unshift(current);
   }
-  current.messages.push({ role:"user", text }); current.updatedAt = Date.now();
+  const msg = { role:"user", text, t:Date.now() };
+  if (making) msg.make = making;
+  if (pending.length){
+    msg.files = pending.map(({ name, thumb }) => ({ name, thumb }));
+    uploads.set(msg.t, pending.map(p => p.part));
+  }
+  pending = []; making = null; renderTray();
+  current.messages.push(msg); current.updatedAt = Date.now();
   $("input").value = ""; autosize();
-  saveChats(current); renderList();
+  saveChat(current); renderList();
   respond(current);
 }
-
 function regenerate(){
   if (busy || !current || current.messages.at(-1)?.role !== "model") return;
   current.messages.pop();
@@ -1100,19 +898,19 @@ function regenerate(){
 
 /* ---------- Composer ---------- */
 const input = $("input");
-function autosize(){
+  function autosize(){
   input.style.height = "auto";
   input.style.height = Math.min(input.scrollHeight, 160) + "px";
-  $("send").disabled = busy || !input.value.trim();
+  $("send").disabled = busy || (!input.value.trim() && !pending.length);
 }
 input.addEventListener("input", autosize);
 input.addEventListener("keydown", e => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(pointer:fine)").matches){ e.preventDefault(); send(); }
 });
 $("send").onclick = send;
-document.querySelectorAll(".chip").forEach(c => c.onclick = () => { if (busy) return; input.value = c.dataset.p; send(); });
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => { if (busy) return; making = null; input.value = c.dataset.p; send(); });
 
-/* ---------- Voice Input ---------- */
+/* ---------- Voice input ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, voiceLang = store.get("dreamy_lang", "hi-IN");
 const showLang = () => $("lang").textContent = voiceLang === "hi-IN" ? "हि" : "EN";
@@ -1120,7 +918,7 @@ $("lang").onclick = () => { voiceLang = voiceLang === "hi-IN" ? "en-IN" : "hi-IN
 function stopListening(){ if (rec){ rec.onresult = null; rec.stop(); rec = null; } $("mic").classList.remove("listening"); }
 $("mic").onclick = () => {
   if (rec){ rec.stop(); return; }
-  if (!SR){ toast("Is browser mein voice input nahi hai. Chrome use karein."); return; }
+  if (!SR){ toast("Is browser me voice input nahi hai. Chrome use karein."); return; }
   stopSpeaking();
   const base = input.value ? input.value.trim() + " " : "";
   rec = new SR(); rec.lang = voiceLang; rec.interimResults = true;
@@ -1130,7 +928,7 @@ $("mic").onclick = () => {
   rec.start(); $("mic").classList.add("listening");
 };
 
-/* ---------- Read Aloud ---------- */
+/* ---------- Read aloud ---------- */
 let speakingBtn = null;
 function stopSpeaking(){ window.speechSynthesis?.cancel(); speakingBtn?.classList.remove("on"); speakingBtn = null; }
 function speak(text, btn){
@@ -1147,78 +945,72 @@ function speak(text, btn){
   });
 }
 
-/* ---------- Auth & Firebase ---------- */
+/* ---------- Auth ---------- */
 function showUser(){
   const name = user ? (user.displayName || user.email) : "Guest mode";
   $("userName").textContent = name;
-  $("userSub").textContent = user ? user.email : "Chats sirf is device par";
+  $("userSub").textContent = user ? user.email : "Login optional hai";
   $("avatar").textContent = user ? name[0].toUpperCase() : "G";
   $("authBtn").textContent = user ? "Logout" : "Sign in";
   $("adminBtn").hidden = !isAdmin();
   if (!isAdmin() && $("adminDlg").open) $("adminDlg").close();
 }
-
 $("authBtn").onclick = async () => {
   closeDrawer();
-  if (!fb){ toast("Firebase load ho raha hai, 2 second baad try karein."); return; }
-  if (user) await fb.auth.signOut(fb.authObj);
-  else $("authDlg").showModal();
+  if (!fb){ toast("Firebase abhi load nahi hua. Thodi der me try karein."); return; }
+  if (user) await fb.auth.signOut(fb.authObj); else $("authDlg").showModal();
 };
-
 const authErrors = {
   "auth/invalid-credential":"Email ya password galat hai.",
   "auth/email-already-in-use":"Is email se account pehle se hai.",
   "auth/weak-password":"Password kam se kam 6 characters ka rakhein.",
-  "auth/popup-blocked":"Popup block ho gaya. Browser mein popup allow karein.",
-  "auth/unauthorized-domain":"Is domain ko Firebase Console > Authorized domains mein add karein.",
-  "auth/operation-not-allowed":"Firebase Console mein ye sign-in method enable karein."
+  "auth/popup-blocked":"Popup block ho gaya. Popup allow karein.",
+  "auth/unauthorized-domain":"Ye domain Firebase me Authorized domains me add karein.",
+  "auth/operation-not-allowed":"Firebase Console me ye sign-in method enable karein."
 };
-
 async function tryAuth(fn){
   try{ await fn(); $("authDlg").close(); $("pass").value = ""; }
   catch(e){ if (e.code !== "auth/popup-closed-by-user") toast(authErrors[e.code] || "Sign in nahi ho paya: " + e.code); }
 }
-
 $("googleBtn").onclick = () => tryAuth(() => fb.auth.signInWithPopup(fb.authObj, new fb.auth.GoogleAuthProvider()));
 $("emailForm").onsubmit = e => { e.preventDefault(); tryAuth(() => fb.auth.signInWithEmailAndPassword(fb.authObj, $("email").value, $("pass").value)); };
 $("signupBtn").onclick = () => { if ($("emailForm").reportValidity()) tryAuth(() => fb.auth.createUserWithEmailAndPassword(fb.authObj, $("email").value, $("pass").value)); };
 
-$("adminBtn").onclick = () => {
-  closeDrawer();
-  $("sLocalChats").textContent = chats.length;
-  $("sTotalQs").textContent = `${countTotalQuestions()}/${MAX_QUESTIONS}`;
-  $("adminDlg").showModal();
-};
+/* ---------- Stats + Admin (koi sawal ya key Firebase ko nahi jaati) ---------- */
+function bumpStat(field){
+  if (!fb) return;
+  fb.fs.setDoc(fb.fs.doc(fb.db, "app_stats", "summary"), { [field]:fb.fs.increment(1) }, { merge:true }).catch(e => console.warn(e));
+}
+async function loadAdmin(){
+  if (!isAdmin()) return;
+  try{
+    const d = (await fb.fs.getDoc(fb.fs.doc(fb.db, "app_stats", "summary"))).data() || {};
+    $("sUnlocks").textContent = d.unlocks || 0; $("sQueries").textContent = d.queries || 0;
+  }catch(e){ console.warn(e); toast("Stats load nahi hue. Firestore rules check karein."); }
+}
+$("adminBtn").onclick = () => { closeDrawer(); $("adminDlg").showModal(); loadAdmin(); };
+$("refreshAdmin").onclick = loadAdmin;
 
+/* ---------- Start ---------- */
 async function initFirebase(){
   try{
     const base = `https://www.gstatic.com/firebasejs/${FB_VERSION}/firebase-`;
-    const [app, auth, fs] = await Promise.all([
-      import(base + "app.js"),
-      import(base + "auth.js"),
-      import(base + "firestore.js")
-    ]);
+    const [app, auth, fs] = await Promise.all([import(base + "app.js"), import(base + "auth.js"), import(base + "firestore.js")]);
     const instance = app.initializeApp(firebaseConfig);
-    fb = { auth, fs, authObj: auth.getAuth(instance), db: fs.getFirestore(instance) };
-    auth.onAuthStateChanged(fb.authObj, async u => {
-      const changed = (u?.uid || null) !== (user?.uid || null);
-      user = u;
-      showUser();
-      if (changed) await loadChats();
-    });
-  }catch(e){
-    console.warn("Firebase init error:", e);
-  }
+    fb = { auth, fs, authObj:auth.getAuth(instance), db:fs.getFirestore(instance) };
+    auth.onAuthStateChanged(fb.authObj, u => { user = u; showUser(); });
+  }catch(e){ console.warn(e); }
 }
-
-/* ---------- Init ---------- */
+if (LOGO_URL){
+  document.querySelectorAll("img.logo").forEach(i => i.src = LOGO_URL);
+  document.querySelectorAll(".logo-link").forEach(l => l.href = LOGO_URL);
+}
 setTheme(store.get("dreamy_theme", "dark"));
-showLang(); setBusy(false); showUser();
-enforceQuestionLimit();
-renderList(); renderChat(); syncLockUI(); initFirebase();
+showLang(); setBusy(false); showUser(); loadChats();
+getKey() ? showApp() : showLock(false);
+initFirebase();
 addEventListener("offline", () => toast("📡 Aap offline ho gaye."));
 addEventListener("online", () => toast("✅ Wapas online!"));
 </script>
 </body>
 </html>
-```
